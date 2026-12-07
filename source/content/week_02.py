@@ -4,7 +4,7 @@ WEEK = {
  "week": 2,
  "title": "Rice, jet fuel, and the Nile",
  "subtitle": "Crime and Row Reduction",
- "overview": r"""A linear system asks for numbers that satisfy several straight-line rules at once: kilograms of fertilizer that deliver exactly the nitrogen, phosphate, and potash a rice field needs; coefficients that balance every atom in a chemical reaction; river flows that add up at every junction. Row reduction answers all three questions the same way. Write the system as an augmented matrix, use row operations (which never change the solution set) to reach echelon form, and read off the answer. The pivot columns tell you which unknowns are determined. Every column without a pivot is a free variable, and each free variable is a genuine choice: a different blend of fertilizers, a different scale for the same reaction, a different split of an unmeasured loss. A row that reads $0=b$ with $b\neq0$ says the rules contradict each other and nothing satisfies them all. So the echelon form answers the three basic questions about any system: does it have a solution, and if so, exactly one or infinitely many?""",
+ "overview": r"""A linear system asks for numbers that satisfy several straight-line rules at once. This week they are kilograms of fertilizer that deliver exactly the nitrogen, phosphate, and potash a rice field needs; coefficients that balance every atom in a chemical reaction; and river flows that add up at every junction. Row reduction answers all three questions the same way. Write the system as an augmented matrix, use row operations (which never change the solution set) to reach echelon form, and read off the answer. The pivot columns tell you which unknowns are determined. Every column without a pivot is a free variable, and each free variable is a genuine choice: a different blend of fertilizers, a different scale for the same reaction, a different split of an unmeasured loss. A row that reads $0=b$ with $b\neq0$ says the rules contradict each other and nothing satisfies them all. So the echelon form answers the three basic questions about any system: does it have a solution, and if so, exactly one or infinitely many?""",
  "skills": [
   "Write a real-world problem as a linear system and as an augmented matrix, naming the unknowns and their units",
   "Row reduce to echelon and reduced echelon form, and identify pivot and free variables",
@@ -78,18 +78,18 @@ P(
  ],
  reflection="A farmer has only urea and 10:26:26. Can the blend meet 150 : 50 : 50 exactly? Could it meet a recommendation of 150 : 60 : 40? Answer with the augmented matrix.",
  discussionSolution=r"Yes for 150 : 50 : 50, no for 150 : 60 : 40. With only $u$ and $c$, the rows read $0.46u+0.10c=150$, $0.26c=50$, and $0.26c=50$: consistent, with $c\approx192.31$ and $u\approx284.28$. For 150 : 60 : 40 the last two rows become $0.26c=60$ and $0.26c=40$; subtracting gives $0=20$, an inconsistent system. The complex supplies phosphate and potash in a fixed 1 : 1 ratio, so it cannot meet any target with a different ratio.",
- figure={"file": "w02-p1", "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level near 284 kg; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at c = 192.3 kg, where the shaded range of admissible blends ends.",
-         "caption": r"The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill $0\le c\le192.3$ kg/ha."},
+ figure={"file": "w02-p1", "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at the same value of c, where the shaded range of admissible blends ends.",
+         "caption": r"The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill the shaded interval of $c$."},
 ),
 P(
  title="Balancing the combustion of jet fuel",
  region="Global", place="ICAO Carbon Emissions Calculator", lat=None, lon=None,
- context="The International Civil Aviation Organization (ICAO) estimates a flight’s carbon dioxide from the fuel it burns, using a single constant: 3.157 tonnes of CO₂ for every tonne of aviation fuel. Where can such a number come from? Burning a hydrocarbon turns its carbon into CO₂ and its hydrogen into water, and a balanced equation must have the same number of each kind of atom on both sides. Balancing is a homogeneous linear system with more unknowns than equations, so its solutions form a family. Modeling jet fuel as one hydrocarbon, how much oxygen does combustion need, how much CO₂ does it make per kilogram, and how does that compare with ICAO’s constant?",
+ context="The International Civil Aviation Organization (ICAO) estimates a flight’s carbon dioxide from the fuel it burns, using a single constant: 3.157 metric tons of CO₂ for every metric ton of aviation fuel. Where can such a number come from? Burning a hydrocarbon turns its carbon into CO₂ and its hydrogen into water, and a balanced equation must have the same number of each kind of atom on both sides. Balancing is a homogeneous linear system with more unknowns than equations, so its solutions form a family. Modeling jet fuel as one hydrocarbon, how much oxygen does combustion need, how much CO₂ does it make per kilogram, and how does that compare with ICAO’s constant?",
  model="ICAO’s constant and the atomic weights are published; treating jet fuel as pure dodecane, C₁₂H₂₆, burned completely is the model.",
  sources=["icao_v3", "ciaaw"],
  modelSpec={
   "data": [
-   "ICAO: 3.157 tonnes of CO₂ produced by burning a tonne of aviation fuel",
+   "ICAO: 3.157 metric tons of CO₂ produced by burning a metric ton (tonne) of aviation fuel",
    "Conventional atomic weights within the CIAAW intervals: H 1.008, C 12.011, O 15.999",
   ],
   "assume": [
@@ -132,8 +132,8 @@ P(
  ],
  reflection=r"Suppose the fuel were a ring-shaped hydrocarbon, C₁₂H₂₄, instead. Without row reducing again, predict whether its CO₂ per kilogram is closer to ICAO’s constant, then check.",
  discussionSolution=r"Closer. C₁₂H₂₄ has the same carbon with less hydrogen, so a kilogram of it holds more carbon. Balancing gives $\mathrm{C_{12}H_{24}}+18\,\mathrm{O_2}\to12\,\mathrm{CO_2}+12\,\mathrm{H_2O}$, and $\dfrac{12(44.009)}{12(12.011)+24(1.008)}=\dfrac{528.108}{168.324}\approx3.14$ kg of CO₂ per kilogram, within 0.6% of 3.157.",
- figure={"file": "w02-p2", "alt": "A bar chart of atoms on each side of the balanced equation 2 C12H26 + 37 O2 -> 24 CO2 + 26 H2O: 24 carbon, 52 hydrogen, and 74 oxygen atoms on the left, matching 24, 52, and 74 on the right; a second panel shows the solution line t(1, 18.5, 12, 13) with the point t = 2 marked.",
-         "caption": r"The model: every balanced equation is a multiple of $(1,\tfrac{37}{2},12,13)$; $t=2$ gives the smallest whole numbers, with the same count of each atom on both sides."},
+ figure={"file": "w02-p2", "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
+         "caption": r"The model: one row per element and one column per substance. Balanced equations are the vectors in $\operatorname{Nul}A$, a line through the origin."},
 ),
 P(
  title="Following the Nile from swamp to desert",
@@ -154,7 +154,7 @@ P(
   "model": [
    r"Unknowns (km³/yr): $L$ Sudd loss, $S$ Sobat inflow, $E$ loss between Malakal and Dongola",
    r"Upper reach: $33.1-L+S=29.6$; lower reach: $29.6+50.1+10.6-E=82.7$",
-   r"Augmented matrix, columns $L,S,E$: $\left[\begin{array}{ccc|c}-1&1&0&-3.5\\0&0&-1&-7.6\end{array}\right]$",
+   r"Augmented matrix, columns $L,S,E$: $\left[\begin{array}{ccc|c}-1&1&0&29.6-33.1\\0&0&-1&82.7-29.6-50.1-10.6\end{array}\right]$",
   ],
  },
  work=[

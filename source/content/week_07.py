@@ -71,14 +71,14 @@ P(
   r"Reality check: the code spends 3 of every 7 bits on checking, a rate of $4/7$, and corrects any single error. It cannot handle two errors: their syndrome is the sum of two columns, which equals some third column, so the decoder would ‘fix’ the wrong bit. Hamming’s paper also describes an eighth check bit that detects such double errors.",
  ],
  reflection=r"Why did Hamming choose positions 1, 2, and 4 for the check bits? What property of the columns of $H$ makes single-error correction possible?",
- discussionSolution=r"Because the columns of $H$ are the numbers 1 to 7 in binary, all different and all nonzero. Distinct nonzero columns mean every single flip produces a different, nonzero syndrome, so the syndrome identifies the position. The columns for 1, 2, and 4 are the standard basis vectors, so each check bit appears in exactly one check and can be set independently, which makes encoding easy.",
- figure={"file": "w07-p1", "alt": "Three overlapping circles, one per parity check, with the seven positions placed in the regions: positions 1, 2, and 4 each in one circle only, 3, 5, and 6 in two circles, and 7 in all three. A received word with an error in position 6 has checks 2 and 3 failing, which isolates position 6.",
+ discussionSolution=r"Because the columns of $H$ are the numbers 1 to 7 in binary, all different and all nonzero. Distinct nonzero columns mean every single flip produces a different, nonzero syndrome, so the syndrome identifies the position. The columns for 1, 2, and 4 are the standard basis vectors, so each check bit appears in exactly one check and can be set independently. Encoding needs no row reduction: each check bit is chosen to make its own check even.",
+ figure={"file": "w07-p1", "alt": "Three overlapping circles, one per parity check, with the seven positions placed in the regions: positions 1, 2, and 4 each in one circle only, 3, 5, and 6 in two circles, and 7 in all three.",
          "caption": r"The model: each parity check is a circle; position $j$ sits in the circles given by the binary digits of $j$. Failed checks locate a single error."},
 ),
 P(
  title="Tides at Monterey as coordinates in a function space",
  region="North America", place="Monterey Bay, California", lat=36.605, lon=-121.888,
- context="Tide tables for Monterey Bay, just south of Santa Cruz, are computed by NOAA from harmonic constituents: steady oscillations at astronomical frequencies, each with its own amplitude and phase. The two largest at Monterey are M2, the principal lunar tide with a period of about 12.4 hours, and K1, a daily tide. A tide curve is a function of time, and functions can be added and scaled just like arrows, so they form a vector space. In that space, cosines and sines at the constituent speeds form a basis, and a tide’s amplitudes and phases become coordinates. How many dimensions do NOAA’s six listed constituents span, what are the M2 coordinates, and what height do M2 and K1 predict 12 hours later?",
+ context="Tide tables for Monterey Bay, just south of Santa Cruz, are computed by NOAA from harmonic constituents: steady oscillations at astronomical frequencies, each with its own amplitude and phase. The two largest at Monterey are M2, the principal lunar tide with a period of about 12.4 hours, and K1, a daily tide. A tide curve is a function of time, and functions can be added and scaled like arrows, so they form a vector space. In that space, cosines and sines at the constituent speeds form a basis, and a tide’s amplitudes and phases become coordinates. How many dimensions do NOAA’s six listed constituents span, what are the M2 coordinates, and what height do M2 and K1 predict 12 hours later?",
  model="The amplitudes, phases, and speeds are published by NOAA; keeping only constituents and measuring time from the epoch of the local phases are simplifications.",
  sources=["noaa_harcon"],
  modelSpec={
@@ -137,8 +137,7 @@ P(
  sources=["noaa_ozone_q8"],
  modelSpec={
   "data": [
-   r"Polar Cycle 2: $\mathrm{ClO+ClO\to(ClO)_2}$; $\mathrm{(ClO)_2+sunlight\to ClOO+Cl}$; $\mathrm{ClOO\to Cl+O_2}$; $\mathrm{Cl+O_3\to ClO+O_2}$ (the last step twice)",
-   "Net result (NOAA): two ozone molecules destroyed and three oxygen molecules created",
+   r"Polar Cycle 2: $\mathrm{ClO+ClO\to(ClO)_2}$; $\mathrm{(ClO)_2+sunlight\to ClOO+Cl}$; $\mathrm{ClOO\to Cl+O_2}$; $\mathrm{Cl+O_3\to ClO+O_2}$",
    "Single chlorine atom: can destroy thousands of ozone molecules before reacting with another gas",
   ],
   "assume": [
@@ -153,7 +152,7 @@ P(
  work=[
   r"Write the four reaction vectors and check that each balances chlorine and oxygen atoms.",
   r"Row reduce $N_{\text{Cl}}$ and find a basis for $\operatorname{Nul}N_{\text{Cl}}$.",
-  r"Before (a): from the published cycle, predict how many times the last reaction runs for each time the first one runs.",
+  r"Before (a): count the ClO molecules that the first reaction uses, and predict how many times the last reaction must run for each time the first one runs.",
   r"Compute $N\mathbf x$ for your null-space vector and read off the net reaction.",
   r"After (c): find a vector $\mathbf y$ with $\mathbf y^TN=\mathbf 0$ that counts chlorine atoms, and explain what it means.",
  ],
@@ -181,8 +180,8 @@ P(
  ],
  reflection=r"NOAA also describes Cycle 1: $\mathrm{ClO+O\to Cl+O_2}$ and $\mathrm{Cl+O_3\to ClO+O_2}$, with net $\mathrm{O+O_3\to2O_2}$. Set up its matrix for the species (Cl, ClO, O, O₃, O₂). What is the null space of its chlorine rows?",
  discussionSolution=r"The reaction vectors are $(1,-1,-1,0,1)$ and $(-1,1,0,-1,1)$. The chlorine rows are $\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$, whose null space is spanned by $(1,1)$: run each reaction once. The net is $(0,0,-1,-1,2)$, that is, $\mathrm{O+O_3\to2O_2}$, matching NOAA. Its rank is 1, again one less than the number of chlorine species, because chlorine atoms are conserved.",
- figure={"file": "w07-p3", "alt": "A cycle diagram: ClO pairs into (ClO)2, sunlight splits (ClO)2 into ClOO and Cl, ClOO splits into Cl and O2, and each Cl reacts with O3 to make ClO and O2, closing the loop; arrows are labeled with the weights 1, 1, 1, 2 of the null-space vector, and the net 2 O3 to 3 O2 is shown at the center.",
-         "caption": r"The model: the null-space vector $(1,1,1,2)$ runs each reaction just often enough to return every chlorine species. Net: $\mathrm{2O_3\to3O_2}$."},
+ figure={"file": "w07-p3", "alt": "A cycle diagram: ClO pairs into (ClO)2, sunlight splits (ClO)2 into ClOO and Cl, ClOO splits into Cl and O2, and Cl reacts with O3 to make ClO and O2, closing the loop; the arrows are labeled with unknown weights x1 to x4.",
+         "caption": r"The model: a cycle runs reaction $j$ a number $x_j$ of times, with weights that return every chlorine species: $N_{\text{Cl}}\mathbf x=\mathbf 0$."},
 ),
  ],
 }

@@ -229,8 +229,9 @@ D["w08-p3-a"] = ecs[1]
 v2 = (Ecal - ecs[0]*eye(2)).nullspace()[0]
 ang = atan2(v2[1], v2[0]) / deg
 D["w08-p3-b"] = ang if N(ang) >= 0 else ang + 180
-D["w08-p3-c"] = sqrt(ecs[1]) - sqrt(ecs[0])
+D["w08-p3-c"] = v2[0]**2 / v2.dot(v2)  # share of x-polarized light along the optic axis
 assert abs(N(sqrt(ecs[1])) - 1.658) < 0.001 and abs(N(sqrt(ecs[0])) - 1.486) < 0.001
+assert abs(N(sqrt(ecs[1]) - sqrt(ecs[0])) - 0.172) < 0.0005 and abs(N(D["w08-p3-c"]) - 0.75) < 0.0005
 
 # ---------------------------------------------------------------- Week 9
 dd = Q(85, 100)

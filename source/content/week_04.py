@@ -4,7 +4,7 @@ WEEK = {
  "week": 4,
  "title": "Color, telescopes, and a sundial",
  "subtitle": "The Picture of a Linear Map",
- "overview": r"""A linear transformation $T$ respects addition and scaling: $T(c\mathbf u+d\mathbf v)=cT(\mathbf u)+dT(\mathbf v)$. That one rule means $T$ is completely known once you know what it does to the standard basis vectors, and its matrix simply lists those images as columns: $A=[\,T(\mathbf e_1)\ \cdots\ T(\mathbf e_n)\,]$. A color screen is built this way: the light from any mix of red, green, and blue is that mix of the light from each primary, so the matrix that converts screen colors to the standard XYZ color space has the three primaries as its columns. Geometry supplies more examples. Rotations, such as the change from Earth-centered coordinates to a telescope’s local east-north-up frame, preserve lengths and angles, and doing one rotation after another multiplies their matrices. Projections, such as sunlight casting a shadow on flat ground, flatten space: every vector along the sun’s rays maps to zero, and the kernel of a transformation records exactly that lost information.""",
+ "overview": r"""A linear transformation $T$ respects addition and scaling: $T(c\mathbf u+d\mathbf v)=cT(\mathbf u)+dT(\mathbf v)$. That one rule means $T$ is completely known once you know what it does to the standard basis vectors, and its matrix lists those images as its columns: $A=[\,T(\mathbf e_1)\ \cdots\ T(\mathbf e_n)\,]$. A color screen is built this way. The light from any mix of red, green, and blue is that mix of the light from each primary, so the matrix that converts screen colors to the standard XYZ color space has the three primaries as its columns. Geometry supplies more examples. Rotations, such as the change from Earth-centered coordinates to a telescope’s local east-north-up frame, preserve lengths and angles, and doing one rotation after another multiplies their matrices. Projections, such as sunlight casting a shadow on flat ground, flatten space: every vector along the sun’s rays maps to zero, and the kernel of a transformation records exactly that lost information.""",
  "skills": [
   "Check whether a transformation is linear, and find its standard matrix from the images of the basis vectors",
   "Apply rotation and projection matrices in two and three dimensions, and interpret their columns",
@@ -26,7 +26,7 @@ WEEK = {
 P(
  title="How a screen turns red, green, and blue into a color",
  region="Global", place="sRGB color standard (W3C CSS Color 4)", lat=None, lon=None,
- context="Every color on a web page is specified as amounts of red, green, and blue light. To compare colors across devices, the World Wide Web Consortium’s color standard converts these amounts, measured in linear light, to the CIE XYZ color space with a single 3 by 3 matrix, and the middle coordinate, Y, is the luminance, the brightness the eye perceives. Because light adds, the conversion is linear: the matrix’s columns are the XYZ values of pure red, green, and blue. What color does full red, green, and blue make, how bright is a given mixture, and which changes of mixture leave brightness unchanged?",
+ context="Every color on a web page is specified as amounts of red, green, and blue light. To compare colors across devices, the World Wide Web Consortium’s color standard converts these amounts, measured in linear light, to the CIE XYZ color space with a single 3 by 3 matrix. The middle coordinate, Y, is the luminance: the brightness the eye perceives. Because light adds, the conversion is linear: the matrix’s columns are the XYZ values of pure red, green, and blue. What color does full red, green, and blue make, how bright is a given mixture, and which changes of mixture leave brightness unchanged?",
  model="The conversion matrix and the D65 white point are published by the W3C; working directly in linear light, before the screen’s nonlinear encoding, is the model.",
  sources=["w3c_conv"],
  modelSpec={
@@ -34,7 +34,6 @@ P(
    r"lin_sRGB_to_XYZ row $X$: $\tfrac{506752}{1228815},\ \tfrac{87881}{245763},\ \tfrac{12673}{70218}$",
    r"Row $Y$: $\tfrac{87098}{409605},\ \tfrac{175762}{245763},\ \tfrac{12673}{175545}$",
    r"Row $Z$: $\tfrac{7918}{409605},\ \tfrac{87881}{737289},\ \tfrac{1001167}{1053270}$",
-   r"D65 white: $\big(0.3127/0.3290,\ 1,\ (1-0.3127-0.3290)/0.3290\big)$",
   ],
   "assume": [
    "Amounts $(r,g,b)$ are linear-light values between 0 and 1. Screens store gamma-encoded values, which must be converted to linear light first; that step is not linear.",
@@ -54,7 +53,7 @@ P(
   Q(r"Find the $X$ coordinate of $T(1,1,1)$, the color made by full linear red, green, and blue.",
     "506752/1228815+87881/245763+12673/70218", "",
     [r"$T(1,1,1)=T(\mathbf e_1)+T(\mathbf e_2)+T(\mathbf e_3)$: add the three columns.",
-     r"The $X$ coordinate is the sum of the first row. Compare with the D65 white point."]),
+     r"The $X$ coordinate is the sum of the first row of $M$. Size check: a little below 1."]),
   Q(r"Find the luminance $Y$ of the linear-light color $(r,g,b)=(0.8,\,0.4,\,0.1)$.",
     "87098/409605*0.8+175762/245763*0.4+12673/175545*0.1", "",
     [r"$Y$ is the second row of $M$ times the column $(0.8,0.4,0.1)$.",
@@ -66,7 +65,7 @@ P(
  ],
  solution=[
   r"Columns: by linearity $T(r,g,b)=rT(\mathbf e_1)+gT(\mathbf e_2)+bT(\mathbf e_3)$, so the columns of $M$ are the XYZ values of pure red, green, and blue light. Red’s column is $(0.4124,0.2126,0.0193)$.",
-  r"White (a): $X=\tfrac{506752}{1228815}+\tfrac{87881}{245763}+\tfrac{12673}{70218}\approx0.4124+0.3576+0.1805=0.9505$. With $Y=1$ and $Z\approx1.0891$, this is the D65 white point, $0.3127/0.3290\approx0.9505$: the matrix is built so that equal full amounts of the primaries give the standard white.",
+  r"White (a): $X=\tfrac{506752}{1228815}+\tfrac{87881}{245763}+\tfrac{12673}{70218}\approx0.4124+0.3576+0.1805=0.9505$. With $Y=1$ and $Z\approx1.0891$, this is the D65 white point that the W3C standard defines, $\big(0.3127/0.3290,\ 1,\ (1-0.3127-0.3290)/0.3290\big)\approx(0.9505,\ 1,\ 1.0891)$: the matrix is built so that equal full amounts of the primaries give the standard white.",
   r"Luminance (b): $Y=0.2126(0.8)+0.7152(0.4)+0.0722(0.1)\approx0.1701+0.2861+0.0072=0.4634$.",
   r"Kernel (c): $0.2126(0.1)-0.7152(0.05)+0.0722b=0$ gives $b=(0.03576-0.02126)/0.0722\approx0.2008$ (exactly 0.20079 with the fractions).",
   r"Geometry: $L$ has rank 1, so $\ker L$ is a plane through the origin in $\mathbb R^3$, the plane perpendicular to $(0.2126,0.7152,0.0722)$. Any change of mixture in that plane leaves luminance fixed, which is why a gray-scale version of an image can hide differences in color.",
@@ -74,7 +73,7 @@ P(
  ],
  reflection=r"$L$ maps $\mathbb R^3$ to $\mathbb R$. Is it one-to-one? Is it onto? What does each answer mean for a printer that only knows the luminance of a color?",
  discussionSolution=r"It is onto but not one-to-one. Onto: every brightness $y$ is reached, for example by $(y/0.2126,0,0)$. Not one-to-one: $\ker L$ is a whole plane, so infinitely many colors share each luminance. A printer that knows only luminance cannot recover the color: it can print the gray, not the hue.",
- figure={"file": "w04-p1", "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum reaching the D65 white point. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, 0.2008) lying in it.",
+ figure={"file": "w04-p1", "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum drawn as a fourth vector. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, b) lying in it.",
          "caption": r"The model: the columns of $M$ are the primaries, and their sum is white (left). The kernel of the luminance map is a plane (right)."},
 ),
 P(
@@ -112,7 +111,7 @@ P(
     "16*(-sin(-67.755*pi/180))", "km",
     [r"East has local components $(1,0,0)$, so its Earth-frame vector is the first row of $R$.",
      r"Multiply $-\sin\lambda$ by 16, with $\lambda=-67.755^\circ$."]),
-  Q(r"Multiply $R_1R_3$ and find the entry in row 2, column 1 of the product. (It should agree with $-\sin\varphi\cos\lambda$.)",
+  Q(r"Multiply $R_1R_3$ and find the entry in row 2, column 1 of the product. (Compare it with the entry of $R$ in the same position.)",
     "-sin(-23.029*pi/180)*cos(-67.755*pi/180)", "",
     [r"Row 2 of $R_1$ is $(0,\sin\varphi,\cos\varphi)$; column 1 of $R_3$ is $(-\sin\lambda,-\cos\lambda,0)$.",
      r"Their dot product is $-\sin\varphi\cos\lambda$. Evaluate with $\varphi=-23.029^\circ$, $\lambda=-67.755^\circ$."]),
@@ -181,7 +180,7 @@ P(
  ],
  reflection=r"Is the shadow map $P$ one-to-one? Is it onto $\mathbb R^3$? What is its rank, and what does that say about recovering a building’s shape from its shadow?",
  discussionSolution=r"Neither. Its kernel is the line spanned by $\mathbf s$, so it is not one-to-one, and every shadow lies in the plane $z=0$, so it is not onto $\mathbb R^3$. Its rank is 2: three dimensions are flattened to two. A single shadow cannot recover a shape, because moving any point along the sun’s rays leaves the shadow unchanged; shadows at two different times of day can.",
- figure={"file": "w04-p3", "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle of about 24 degrees east of north.",
+ figure={"file": "w04-p3", "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle theta east of north.",
          "caption": r"The model: sunlight projects each point along $\mathbf s$ onto the ground. The kernel of $P$ is the line of the sun’s rays. Not to scale."},
 ),
  ],

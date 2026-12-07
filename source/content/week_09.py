@@ -4,7 +4,7 @@ WEEK = {
  "week": 9,
  "title": "Web pages, sunflowers, and lakes",
  "subtitle": "The Powers and the Glory",
- "overview": r"""Many systems step forward in time by the same rule, $\mathbf x_{k+1}=A\mathbf x_k$, so $\mathbf x_k=A^k\mathbf x_0$, and the question becomes what high powers of a matrix do. Eigenvectors answer it. If $A$ has $n$ independent eigenvectors, it is diagonalizable: $A=PDP^{-1}$, with the eigenvectors as the columns of $P$ and the eigenvalues on the diagonal of $D$. Then $A^k=PD^kP^{-1}$, and powers of a diagonal matrix are easy. In words: write the starting vector as a combination of eigenvectors, and each piece simply gets multiplied by its own eigenvalue at every step. The eigenvalue largest in size eventually dominates. That one idea explains why a random surfer’s chance of being on each web page settles down (Google’s PageRank), why ratios of Fibonacci numbers approach the golden ratio, and how pollution drains through a chain of lakes, a fast mode and a slow mode at once. A Markov matrix, whose columns are probabilities, always has the eigenvalue 1, and its eigenvector is the long-run distribution.""",
+ "overview": r"""Many systems step forward in time by the same rule, $\mathbf x_{k+1}=A\mathbf x_k$, so $\mathbf x_k=A^k\mathbf x_0$, and the question becomes what high powers of a matrix do. Eigenvectors answer it. If $A$ has $n$ independent eigenvectors, it is diagonalizable: $A=PDP^{-1}$, with the eigenvectors as the columns of $P$ and the eigenvalues on the diagonal of $D$. Then $A^k=PD^kP^{-1}$, and a power of a diagonal matrix raises each diagonal entry to that power. In words: write the starting vector as a combination of eigenvectors, and each piece is multiplied by its own eigenvalue at every step. The eigenvalue largest in size eventually dominates. That one idea explains why a random surfer’s chance of being on each web page settles down (Google’s PageRank) and why ratios of Fibonacci numbers approach the golden ratio. It also shows how pollution drains through a chain of lakes, in a fast mode and a slow mode at once. A Markov matrix, whose columns are probabilities, always has the eigenvalue 1, and its eigenvector is the long-run distribution.""",
  "skills": [
   "Diagonalize a matrix, $A=PDP^{-1}$, when it has enough independent eigenvectors, and compute $A^k=PD^kP^{-1}$",
   "Solve a discrete dynamical system $\\mathbf x_{k+1}=A\\mathbf x_k$ by writing $\\mathbf x_0$ in terms of eigenvectors",
@@ -15,7 +15,7 @@ WEEK = {
   r"If $\mathbf v_1,\dots,\mathbf v_n$ are independent eigenvectors of $A$ with eigenvalues $\lambda_1,\dots,\lambda_n$, then $A=PDP^{-1}$ with $P=[\,\mathbf v_1\ \cdots\ \mathbf v_n\,]$ and $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, and $A^k=PD^kP^{-1}$",
   r"If $\mathbf x_0=c_1\mathbf v_1+\dots+c_n\mathbf v_n$, then $A^k\mathbf x_0=c_1\lambda_1^k\mathbf v_1+\dots+c_n\lambda_n^k\mathbf v_n$",
   r"An $n\times n$ matrix with $n$ distinct eigenvalues is diagonalizable",
-  r"A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1; if all its entries are positive, there is a unique steady state with entries adding to 1, and $A^k\mathbf x_0$ approaches it for every starting $\mathbf x_0$ whose entries add to 1",
+  r"A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1. If all its entries are positive, there is a unique steady state with entries adding to 1, and $A^k\mathbf x_0$ approaches it for every starting $\mathbf x_0$ whose entries add to 1",
  ],
  "theory": [
   ("4.3 Diagonalization, similarity, and powers of a matrix", ULA + "sec-eigen-diag.html"),
@@ -74,8 +74,8 @@ P(
  ],
  reflection=r"Why does setting $d<1$ guarantee a unique steady state, even for a web where some pages have no outgoing links or the web splits into separate pieces?",
  discussionSolution=r"With $d<1$, every entry of $G$ is at least $(1-d)/4>0$: from any page the surfer can reach any page in one click. A Markov matrix with all entries positive has a single steady state with positive entries, and every other eigenvalue is smaller than 1 in size (Perron’s theorem). Without the jumps ($d=1$), a web in two pieces would have two independent steady states, and a page with no outgoing links would leak probability.",
- figure={"file": "w09-p1", "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks (0.37, 0.20, 0.39, 0.04), with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, shrinking by a factor of about 0.6 each click.",
-         "caption": r"The model: the four-page web, with circle areas proportional to PageRank (the steady state of $G$); the right panel shows convergence at the rate $|\lambda|\approx0.60$."},
+ figure={"file": "w09-p1", "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, falling along a straight line.",
+         "caption": r"The model: the four-page web, with circle areas proportional to PageRank (the steady state of $G$); the right panel shows the distance shrinking by a constant factor $|\lambda|$ per click."},
 ),
 P(
  title="Fibonacci spirals in Manchester’s sunflowers",
@@ -126,7 +126,7 @@ P(
  ],
  reflection=r"Lucas numbers satisfy the same recurrence but start $L_1=1$, $L_2=3$. Using the eigenvectors, what is $\lim L_{n+1}/L_n$, and why must it be the same as for Fibonacci numbers?",
  discussionSolution=r"Also $\varphi$. Any starting vector that is not a multiple of the eigenvector $(\psi,1)$ has a nonzero $\varphi$-component, and after many steps that component dominates because $|\varphi|>|\psi|$. The starting values change only the constants, not the eigenvalues, so every such sequence grows by the factor $\varphi$ in the long run.",
- figure={"file": "w09-p2", "alt": "Left: a model seed head of 500 dots placed at successive angles of 137.5 degrees with radius growing like the square root of the seed number, in which spiral arms are visible. Right: the ratios of consecutive Fibonacci numbers, 1, 2, 1.5, 1.67, 1.6, and so on, approaching the dashed line at 1.618.",
+ figure={"file": "w09-p2", "alt": "Left: a model seed head of 500 dots, each turned by the same angle from the one before, with radius growing like the square root of the seed number, in which spiral arms are visible. Right: the ratios of consecutive Fibonacci numbers, 1, 2, 1.5, 1.67, 1.6, and so on, approaching a dashed line at the golden ratio.",
          "caption": r"The model: seeds turned by $360^\circ(1-1/\varphi)$ form Fibonacci spirals (left); $F_{n+1}/F_n\to\varphi$, the dominant eigenvalue (right)."},
 ),
 P(
@@ -172,15 +172,15 @@ P(
  ],
  solution=[
   r"Matrix: each year Michigan keeps $1-1/99$ of its pollutant and sends $1/99$ to Huron; Huron keeps $1-1/22$ and sends the rest downstream. Nothing flows back, so the top-right entry is 0 and $A$ is triangular; its eigenvalues are the diagonal entries, $\lambda_1=98/99\approx0.9899$ and $\lambda_2=21/22\approx0.9545$.",
-  r"Eigenvectors (a): for $\lambda_2$, $(0,1)$ (pollutant only in Huron just drains out). For $\lambda_1$: $\tfrac{1}{99}+\big(\tfrac{21}{22}-\tfrac{98}{99}\big)r=0$ gives $r=\tfrac{1/99}{77/2178}=\tfrac{2}{7}\approx0.2857$, so $(7,2)$ is an eigenvector: in the slow mode Huron holds 2/7 as much as Michigan, and both shrink together by 1% a year.",
+  r"Eigenvectors (a): for $\lambda_2$, $(0,1)$ (pollutant only in Huron drains out and never returns). For $\lambda_1$: $\tfrac{1}{99}+\big(\tfrac{21}{22}-\tfrac{98}{99}\big)r=0$ gives $r=\tfrac{1/99}{77/2178}=\tfrac{2}{7}\approx0.2857$, so $(7,2)$ is an eigenvector: in the slow mode Huron holds 2/7 as much as Michigan, and both shrink together by 1% a year.",
   r"Twenty years (b): $(1,0)=\tfrac17(7,2)-\tfrac27(0,1)$, so $h_k=\tfrac27[(98/99)^k-(21/22)^k]$ and $h_{20}=\tfrac27(0.8162-0.3944)\approx0.1205$: about 12% of the pollutant is in Huron.",
-  r"Peak (c): $(\lambda_1/\lambda_2)^k=\ln\lambda_2/\ln\lambda_1$ gives $k=\dfrac{\ln(\ln\lambda_2/\ln\lambda_1)}{\ln(\lambda_1/\lambda_2)}\approx41.9$ years, when $h\approx0.146$. Before then Huron receives more than it loses; afterwards the fast mode has died away and Huron simply follows Michigan’s slow decline.",
+  r"Peak (c): $(\lambda_1/\lambda_2)^k=\ln\lambda_2/\ln\lambda_1$ gives $k=\dfrac{\ln(\ln\lambda_2/\ln\lambda_1)}{\ln(\lambda_1/\lambda_2)}\approx41.9$ years, when $h\approx0.146$. Before then Huron receives more than it loses; afterwards the fast mode has died away and Huron follows Michigan’s slow decline.",
   r"Reality check: the slow eigenvalue, Michigan’s, controls the overall time scale: after 99 years about $(98/99)^{99}\approx37\%$ remains in Michigan. That matches the definition of retention time, and the model’s main simplification, a pollutant that never settles or breaks down, makes this an upper bound for most real substances.",
  ],
  reflection=r"Suppose the same pollutant entered only Lake Huron instead. Using the eigenvectors, describe what happens in each lake, and which eigenvalue now matters.",
  discussionSolution=r"Then $(m_0,h_0)=(0,1)$ is itself the eigenvector for $\lambda_2=21/22$, so Michigan stays clean and Huron’s share is $(21/22)^k$: about 4.5% leaves each year, and it falls to half in about 15 years. Only the fast eigenvalue matters, because the starting vector has no component along the slow mode.",
- figure={"file": "w09-p3", "alt": "The fractions of the pollutant in Lake Michigan and Lake Huron over 150 years after it enters Lake Michigan: Michigan’s fraction decays slowly from 1, while Huron’s rises from 0 to a peak of about 0.15 near year 42 and then decays alongside Michigan, at about 2/7 of its level.",
-         "caption": r"The model: $m_k$ and $h_k$ from $\mathbf x_k=A^k(1,0)$. After the fast mode fades, $h_k\approx\tfrac27m_k$, the slow eigenvector’s ratio."},
+ figure={"file": "w09-p3", "alt": "The fractions of the pollutant in Lake Michigan and Lake Huron over 150 years after it enters Lake Michigan: Michigan’s fraction decays slowly from 1, while Huron’s rises from 0 to a single peak and then decays alongside Michigan, at a fixed fraction of its level.",
+         "caption": r"The model: $m_k$ and $h_k$ from $\mathbf x_k=A^k(1,0)$. After the fast mode fades, $h_k$ stays a fixed fraction of $m_k$: the ratio in the slow eigenvector."},
 ),
  ],
 }

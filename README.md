@@ -30,7 +30,7 @@ python3 serve.py --open
 
 ## Student tools
 
-The answer checker, hints, solutions, and local progress work exactly as in the Math 23B site. Progress is stored under its own key (`math21-rows-columns-v1`), so sibling sites do not overwrite each other on the same `github.io` origin. A few answers are checked to a stated precision (one or three decimal places, or the nearest hundred); each such box says so. Multiple-choice parts are graded by the option chosen.
+The answer checker, hints, solutions, and local progress work exactly as in the Math 23B site. Progress is stored under its own key (`math21-rows-columns-v1`), so sibling sites do not overwrite each other on the same `github.io` origin. A few answers are checked to a stated precision (one or three decimal places, the nearest whole number, or the nearest hundred); each such box says so. Multiple-choice parts are graded by the option chosen.
 
 ## Source and rebuild
 

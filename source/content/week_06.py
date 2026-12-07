@@ -4,7 +4,7 @@ WEEK = {
  "week": 6,
  "title": "Crystals, oximeters, and an ocean triangle",
  "subtitle": "One Hundred Years of Determinants",
- "overview": r"""The determinant of a square matrix is one number with two meanings. Geometrically, $|\det A|$ is the factor by which $A$ scales areas (in two dimensions) or volumes (in three), so the determinant of three edge vectors is the volume of the box they span: the unit cell of a crystal, or the slab between Earth’s center and three islands. Algebraically, $\det A\neq0$ exactly when $A$ is invertible. Row operations change the determinant in predictable ways: swapping rows flips its sign, scaling a row scales it, and adding a multiple of one row to another (or one column to another) leaves it unchanged, which is why a crystal can be described by differently shaped cells of the same volume. Cramer’s rule writes the solution of $A\mathbf x=\mathbf b$ as ratios of determinants. Its practical lesson is about sensitivity: when $\det A$ is small compared with the entries, the columns are nearly dependent and small measurement errors become large errors in $\mathbf x$, which is why a pulse oximeter uses red and infrared light rather than two similar colors.""",
+ "overview": r"""The determinant of a square matrix is one number with two meanings. Geometrically, $|\det A|$ is the factor by which $A$ scales areas (in two dimensions) or volumes (in three). So the determinant of three edge vectors is the volume of the box they span: the unit cell of a crystal, or the slab between Earth’s center and three islands. Algebraically, $\det A\neq0$ exactly when $A$ is invertible. Row operations change the determinant in predictable ways: swapping rows flips its sign, scaling a row scales it, and adding a multiple of one row to another (or one column to another) leaves it unchanged. That last rule is why a crystal can be described by differently shaped cells of the same volume. Cramer’s rule writes the solution of $A\mathbf x=\mathbf b$ as ratios of determinants. Its practical lesson is about sensitivity: when $\det A$ is small compared with the entries, the columns are nearly dependent and small measurement errors become large errors in $\mathbf x$. That is why a pulse oximeter uses red and infrared light rather than two similar colors.""",
  "skills": [
   "Compute determinants by cofactor expansion and by row reduction",
   "Use how row and column operations change a determinant, and $\\det(AB)=\\det A\\det B$",
@@ -53,11 +53,11 @@ P(
   Q(r"Find the volume of the unit cell, $|\det[\,\mathbf a\ \mathbf b\ \mathbf c\,]|$, in cubic ångströms.",
     "5.670*15.201*6.533*sin(118.60*pi/180)", "Å³",
     [r"The matrix is nearly diagonal: expand along the second row or column, which has a single nonzero entry $b$.",
-     r"The determinant simplifies to $a\,b\,c\sin\beta$. Compare with the published 494.4 Å³."], decimals=1),
+     r"The determinant simplifies to $a\,b\,c\sin\beta$. Compare with the published 494.4 Å³."]),
   Q(r"Find the density of gypsum predicted by the cell, $\rho=ZM/(N_AV)$, in g/cm³.",
     "4*(40.078+32.06+4*15.999+2*(2*1.008+15.999))/(6.02214076e23*5.670*15.201*6.533*sin(118.60*pi/180)*1e-24)", "g/cm³",
     [r"$M(\mathrm{CaSO_4\cdot2H_2O})=40.078+32.06+4(15.999)+2(18.015)$ g/mol.",
-     r"Convert $V$ to cm³ with $10^{-24}$. Size check: a little more than twice water’s density."]),
+     r"Convert $V$ to cm³ with $10^{-24}$. Size check: a little more than twice water’s density."], decimals=3),
   Q(r"The same crystal can be built from the cell with edges $\mathbf a$, $\mathbf b$, and $\mathbf c'=\mathbf c+2\mathbf a$. Find the angle $\beta'$ between $\mathbf a$ and $\mathbf c'$, in degrees.",
     "atan(6.533*sin(118.60*pi/180)/(6.533*cos(118.60*pi/180)+2*5.670))*180/pi", "degrees",
     [r"$\mathbf c'=(c\cos\beta+2a,\ 0,\ c\sin\beta)$; its angle from the $x$-axis is $\arctan\big(c\sin\beta/(c\cos\beta+2a)\big)$, and the denominator is positive.",
@@ -71,7 +71,7 @@ P(
  ],
  reflection=r"Which describes the crystal better, the cell with $\beta=118.6^\circ$ or the one with $\beta'=34.9^\circ$? Both have the same volume; what would you use to choose?",
  discussionSolution=r"The one with $\beta=118.6^\circ$, by convention: crystallographers choose the cell with the shortest edges and angles as close to $90^\circ$ as possible, which shows the symmetry of the atoms most clearly. The determinant cannot decide between them, because every choice of edges that generates the same lattice has the same $|\det|$: that is exactly why the volume, and hence the density, does not depend on the choice.",
- figure={"file": "w06-p1", "alt": "A side view, looking along b, of the slanted unit cell: the vector a horizontal, c leaning back at 118.6 degrees, and the dashed vector c’ = c + 2a leaning forward at about 34.9 degrees; the two parallelograms spanned by (a, c) and (a, c’) have the same base and height, hence the same area.",
+ figure={"file": "w06-p1", "alt": "A side view, looking along b, of the slanted unit cell: the vector a horizontal, c leaning back at 118.6 degrees, and the dashed vector c’ = c + 2a leaning forward at a smaller angle beta’; the two parallelograms spanned by (a, c) and (a, c’) have the same base and height, hence the same area.",
          "caption": r"The model, seen along $\mathbf b$: cells spanned by $(\mathbf a,\mathbf c)$ and $(\mathbf a,\mathbf c+2\mathbf a)$ have the same base and height, so the same determinant."},
 ),
 P(
@@ -130,7 +130,7 @@ P(
 P(
  title="How much of Earth does the Polynesian Triangle cover?",
  region="Oceania", place="Polynesian Triangle, Pacific Ocean", lat=-14.0, lon=-150.0,
- context="Polynesia is a huge triangle of the Pacific Ocean, with its apex at Hawaiʻi and its other corners at Aotearoa (New Zealand) and Rapa Nui (Easter Island), the home of Polynesian peoples and cultures. How much of Earth’s surface lies inside it? A flat map distorts so large a region, but three dimensions do not: the vectors from Earth’s center to the three corners span a slanted box whose volume is a determinant, and a classical formula turns that determinant and three dot products into the area of the triangle on the sphere. Using Honolulu, Hanga Roa, and Auckland as corners, what is the determinant, what area does the triangle enclose, and what fraction of Earth is that?",
+ context="Polynesia is a huge triangle of the Pacific Ocean, with its apex at Hawaiʻi and its other corners at Aotearoa (New Zealand) and Rapa Nui (Easter Island), the home of Polynesian peoples and cultures. How much of Earth’s surface lies inside it? A flat map distorts so large a region, but three dimensions do not. The vectors from Earth’s center to the three corners span a slanted box whose volume is a determinant, and a classical formula turns that determinant and three dot products into the area of the triangle on the sphere. Using Honolulu, Hanga Roa, and Auckland as corners, what is the determinant, what area does the triangle enclose, and what fraction of Earth is that?",
  model="The corners’ coordinates and Earth’s radius are published; a spherical Earth and triangles with great-circle sides are the model.",
  sources=["britannica_polynesia", "wiki_coords", "nasa_earth"],
  modelSpec={

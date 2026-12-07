@@ -1042,7 +1042,7 @@
    "week": 2,
    "title": "Rice, jet fuel, and the Nile",
    "subtitle": "Crime and Row Reduction",
-   "overview": "A linear system asks for numbers that satisfy several straight-line rules at once: kilograms of fertilizer that deliver exactly the nitrogen, phosphate, and potash a rice field needs; coefficients that balance every atom in a chemical reaction; river flows that add up at every junction. Row reduction answers all three questions the same way. Write the system as an augmented matrix, use row operations (which never change the solution set) to reach echelon form, and read off the answer. The pivot columns tell you which unknowns are determined. Every column without a pivot is a free variable, and each free variable is a genuine choice: a different blend of fertilizers, a different scale for the same reaction, a different split of an unmeasured loss. A row that reads $0=b$ with $b\\neq0$ says the rules contradict each other and nothing satisfies them all. So the echelon form answers the three basic questions about any system: does it have a solution, and if so, exactly one or infinitely many?",
+   "overview": "A linear system asks for numbers that satisfy several straight-line rules at once. This week they are kilograms of fertilizer that deliver exactly the nitrogen, phosphate, and potash a rice field needs; coefficients that balance every atom in a chemical reaction; and river flows that add up at every junction. Row reduction answers all three questions the same way. Write the system as an augmented matrix, use row operations (which never change the solution set) to reach echelon form, and read off the answer. The pivot columns tell you which unknowns are determined. Every column without a pivot is a free variable, and each free variable is a genuine choice: a different blend of fertilizers, a different scale for the same reaction, a different split of an unmeasured loss. A row that reads $0=b$ with $b\\neq0$ says the rules contradict each other and nothing satisfies them all. So the echelon form answers the three basic questions about any system: does it have a solution, and if so, exactly one or infinitely many?",
    "skills": [
     "Write a real-world problem as a linear system and as an augmented matrix, naming the unknowns and their units",
     "Row reduce to echelon and reduced echelon form, and identify pivot and free variables",
@@ -1165,8 +1165,8 @@
      "discussionSolution": "Yes for 150 : 50 : 50, no for 150 : 60 : 40. With only $u$ and $c$, the rows read $0.46u+0.10c=150$, $0.26c=50$, and $0.26c=50$: consistent, with $c\\approx192.31$ and $u\\approx284.28$. For 150 : 60 : 40 the last two rows become $0.26c=60$ and $0.26c=40$; subtracting gives $0=20$, an inconsistent system. The complex supplies phosphate and potash in a fixed 1 : 1 ratio, so it cannot meet any target with a different ratio.",
      "figure": {
       "file": "w02-p1",
-      "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level near 284 kg; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at c = 192.3 kg, where the shaded range of admissible blends ends.",
-      "caption": "The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill $0\\le c\\le192.3$ kg/ha."
+      "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at the same value of c, where the shaded range of admissible blends ends.",
+      "caption": "The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill the shaded interval of $c$."
      },
      "extension": false,
      "id": "w02-p1"
@@ -1177,7 +1177,7 @@
      "place": "ICAO Carbon Emissions Calculator",
      "lat": null,
      "lon": null,
-     "context": "The International Civil Aviation Organization (ICAO) estimates a flight’s carbon dioxide from the fuel it burns, using a single constant: 3.157 tonnes of CO₂ for every tonne of aviation fuel. Where can such a number come from? Burning a hydrocarbon turns its carbon into CO₂ and its hydrogen into water, and a balanced equation must have the same number of each kind of atom on both sides. Balancing is a homogeneous linear system with more unknowns than equations, so its solutions form a family. Modeling jet fuel as one hydrocarbon, how much oxygen does combustion need, how much CO₂ does it make per kilogram, and how does that compare with ICAO’s constant?",
+     "context": "The International Civil Aviation Organization (ICAO) estimates a flight’s carbon dioxide from the fuel it burns, using a single constant: 3.157 metric tons of CO₂ for every metric ton of aviation fuel. Where can such a number come from? Burning a hydrocarbon turns its carbon into CO₂ and its hydrogen into water, and a balanced equation must have the same number of each kind of atom on both sides. Balancing is a homogeneous linear system with more unknowns than equations, so its solutions form a family. Modeling jet fuel as one hydrocarbon, how much oxygen does combustion need, how much CO₂ does it make per kilogram, and how does that compare with ICAO’s constant?",
      "model": "ICAO’s constant and the atomic weights are published; treating jet fuel as pure dodecane, C₁₂H₂₆, burned completely is the model.",
      "sources": [
       "icao_v3",
@@ -1185,7 +1185,7 @@
      ],
      "modelSpec": {
       "data": [
-       "ICAO: 3.157 tonnes of CO₂ produced by burning a tonne of aviation fuel",
+       "ICAO: 3.157 metric tons of CO₂ produced by burning a metric ton (tonne) of aviation fuel",
        "Conventional atomic weights within the CIAAW intervals: H 1.008, C 12.011, O 15.999"
       ],
       "assume": [
@@ -1257,8 +1257,8 @@
      "discussionSolution": "Closer. C₁₂H₂₄ has the same carbon with less hydrogen, so a kilogram of it holds more carbon. Balancing gives $\\mathrm{C_{12}H_{24}}+18\\,\\mathrm{O_2}\\to12\\,\\mathrm{CO_2}+12\\,\\mathrm{H_2O}$, and $\\dfrac{12(44.009)}{12(12.011)+24(1.008)}=\\dfrac{528.108}{168.324}\\approx3.14$ kg of CO₂ per kilogram, within 0.6% of 3.157.",
      "figure": {
       "file": "w02-p2",
-      "alt": "A bar chart of atoms on each side of the balanced equation 2 C12H26 + 37 O2 -> 24 CO2 + 26 H2O: 24 carbon, 52 hydrogen, and 74 oxygen atoms on the left, matching 24, 52, and 74 on the right; a second panel shows the solution line t(1, 18.5, 12, 13) with the point t = 2 marked.",
-      "caption": "The model: every balanced equation is a multiple of $(1,\\tfrac{37}{2},12,13)$; $t=2$ gives the smallest whole numbers, with the same count of each atom on both sides."
+      "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
+      "caption": "The model: one row per element and one column per substance. Balanced equations are the vectors in $\\operatorname{Nul}A$, a line through the origin."
      },
      "extension": false,
      "id": "w02-p2"
@@ -1287,7 +1287,7 @@
       "model": [
        "Unknowns (km³/yr): $L$ Sudd loss, $S$ Sobat inflow, $E$ loss between Malakal and Dongola",
        "Upper reach: $33.1-L+S=29.6$; lower reach: $29.6+50.1+10.6-E=82.7$",
-       "Augmented matrix, columns $L,S,E$: $\\left[\\begin{array}{ccc|c}-1&1&0&-3.5\\\\0&0&-1&-7.6\\end{array}\\right]$"
+       "Augmented matrix, columns $L,S,E$: $\\left[\\begin{array}{ccc|c}-1&1&0&29.6-33.1\\\\0&0&-1&82.7-29.6-50.1-10.6\\end{array}\\right]$"
       ]
      },
      "work": [
@@ -1364,7 +1364,7 @@
    "week": 3,
    "title": "Medals, hydrogen, and an earthquake",
    "subtitle": "Pride and Independence",
-   "overview": "A vector is a list of numbers that describes one thing: the grams of each metal in a medal, the moles of each substance a reaction uses or makes, the east, north, and up components of a motion. A linear combination $c_1\\mathbf v_1+\\dots+c_k\\mathbf v_k$ builds new vectors from old ones, and the matrix-vector product $A\\mathbf x$ is exactly the linear combination of the columns of $A$ with weights $\\mathbf x$. So asking whether $A\\mathbf x=\\mathbf b$ has a solution is the same as asking whether $\\mathbf b$ lies in the span of the columns: can this pile of metal be used up exactly as medals, can this net reaction be built from these steps, does this motion lie in the fault plane? Vectors are linearly dependent when one of them is a combination of the others, so it adds nothing new to the span. The number of independent vectors in a set measures how many genuinely different directions it contains, and it is the number of pivots when the vectors are the columns of a matrix.",
+   "overview": "A vector is a list of numbers that describes one thing: the grams of each metal in a medal, the moles of each substance a reaction uses or makes, the east, north, and up components of a motion. A linear combination $c_1\\mathbf v_1+\\dots+c_k\\mathbf v_k$ builds new vectors from old ones, and the matrix-vector product $A\\mathbf x$ is exactly the linear combination of the columns of $A$ with weights $\\mathbf x$. So asking whether $A\\mathbf x=\\mathbf b$ has a solution is the same as asking whether $\\mathbf b$ lies in the span of the columns. Can this pile of metal be used up exactly as medals? Can this net reaction be built from these steps? Does this motion lie in the fault plane? Vectors are linearly dependent when one of them is a combination of the others, so it adds nothing new to the span. The number of independent vectors in a set measures how many genuinely different directions it contains, and it is the number of pivots when the vectors are the columns of a matrix.",
    "skills": [
     "Compute linear combinations of vectors, and interpret $A\\mathbf x$ as a linear combination of the columns of $A$",
     "Decide whether a vector is in the span of a set of vectors by solving $A\\mathbf x=\\mathbf b$",
@@ -1410,7 +1410,7 @@
      "place": "Paris, France",
      "lat": 48.86,
      "lon": 2.35,
-     "context": "Each of the 5,084 medals made for the Paris 2024 Olympic and Paralympic Games has a hexagon of iron from the Eiffel Tower at its center. According to the organizers, a gold medal weighs 529 g, a silver 525 g, and a bronze 455 g, and the iron piece is 18 g; news reports add that the gold medals are silver plated with 6 g of gold. Each kind of medal is a vector of grams of gold, silver, bronze alloy, and iron, and a batch of medals is a linear combination of three such vectors. How much silver does a batch need, how many medals of each kind can a stock of metal make, and when can a stock not be used up exactly?",
+     "context": "Each of the 5,084 medals made for the Paris 2024 Olympic and Paralympic Games has a hexagon of iron from the Eiffel Tower at its center. According to the organizers, a gold medal weighs 529 g, a silver 525 g, and a bronze 455 g, and the iron piece is 18 g. News reports add that the gold medals are silver plated with 6 g of gold. Each kind of medal is a vector of grams of gold, silver, bronze alloy, and iron, and a batch of medals is a linear combination of three such vectors. How much silver does a batch need, how many medals of each kind can a stock of metal make, and when can a stock not be used up exactly?",
      "model": "The medal masses, the iron piece, and the gold plating are published; splitting each medal into exactly four materials, and the batches of metal, are modeling choices.",
      "sources": [
       "ioc_medals",
@@ -1589,7 +1589,7 @@
      "discussionSolution": "Yes: $-3\\mathbf r_1+\\mathbf r_2+4\\mathbf r_3=(3,3,-3,-9,0,0)+(0,-1,-1,1,1,0)+(-4,0,4,8,0,-2)=(-1,2,0,0,1,-2)$, which is exactly $\\mathrm{CH_4+2O_2\\to CO_2+2H_2O}$. A negative weight means running a reaction backward: here reforming runs in reverse three times ($\\mathrm{CO+3H_2\\to CH_4+H_2O}$). Being in the span only says that the atom bookkeeping can be assembled from these steps; it says nothing about whether a real reactor would run that combination.",
      "figure": {
       "file": "w03-p2",
-      "alt": "A grid with one row per substance (CH4, H2O, CO, H2, CO2, O2) and one column per reaction vector r1, r2, r3, r1 + r2, and r3 + r2, with negative entries shaded blue (used) and positive entries shaded orange (made); in r1 + r2 and r3 + r2 the CO entry is zero.",
+      "alt": "A grid with one row per substance (CH4, H2O, CO, H2, CO2, O2) and one column per reaction vector r1, r2, r3, and r1 + r2, with negative entries shaded blue (used) and positive entries shaded orange (made); in r1 + r2 the CO entry is zero.",
       "caption": "The model: each reaction is a column vector of moles used (negative) and made (positive); adding columns runs reactions in sequence."
      },
      "extension": false,
@@ -1694,7 +1694,7 @@
    "week": 4,
    "title": "Color, telescopes, and a sundial",
    "subtitle": "The Picture of a Linear Map",
-   "overview": "A linear transformation $T$ respects addition and scaling: $T(c\\mathbf u+d\\mathbf v)=cT(\\mathbf u)+dT(\\mathbf v)$. That one rule means $T$ is completely known once you know what it does to the standard basis vectors, and its matrix simply lists those images as columns: $A=[\\,T(\\mathbf e_1)\\ \\cdots\\ T(\\mathbf e_n)\\,]$. A color screen is built this way: the light from any mix of red, green, and blue is that mix of the light from each primary, so the matrix that converts screen colors to the standard XYZ color space has the three primaries as its columns. Geometry supplies more examples. Rotations, such as the change from Earth-centered coordinates to a telescope’s local east-north-up frame, preserve lengths and angles, and doing one rotation after another multiplies their matrices. Projections, such as sunlight casting a shadow on flat ground, flatten space: every vector along the sun’s rays maps to zero, and the kernel of a transformation records exactly that lost information.",
+   "overview": "A linear transformation $T$ respects addition and scaling: $T(c\\mathbf u+d\\mathbf v)=cT(\\mathbf u)+dT(\\mathbf v)$. That one rule means $T$ is completely known once you know what it does to the standard basis vectors, and its matrix lists those images as its columns: $A=[\\,T(\\mathbf e_1)\\ \\cdots\\ T(\\mathbf e_n)\\,]$. A color screen is built this way. The light from any mix of red, green, and blue is that mix of the light from each primary, so the matrix that converts screen colors to the standard XYZ color space has the three primaries as its columns. Geometry supplies more examples. Rotations, such as the change from Earth-centered coordinates to a telescope’s local east-north-up frame, preserve lengths and angles, and doing one rotation after another multiplies their matrices. Projections, such as sunlight casting a shadow on flat ground, flatten space: every vector along the sun’s rays maps to zero, and the kernel of a transformation records exactly that lost information.",
    "skills": [
     "Check whether a transformation is linear, and find its standard matrix from the images of the basis vectors",
     "Apply rotation and projection matrices in two and three dimensions, and interpret their columns",
@@ -1730,7 +1730,7 @@
      "place": "sRGB color standard (W3C CSS Color 4)",
      "lat": null,
      "lon": null,
-     "context": "Every color on a web page is specified as amounts of red, green, and blue light. To compare colors across devices, the World Wide Web Consortium’s color standard converts these amounts, measured in linear light, to the CIE XYZ color space with a single 3 by 3 matrix, and the middle coordinate, Y, is the luminance, the brightness the eye perceives. Because light adds, the conversion is linear: the matrix’s columns are the XYZ values of pure red, green, and blue. What color does full red, green, and blue make, how bright is a given mixture, and which changes of mixture leave brightness unchanged?",
+     "context": "Every color on a web page is specified as amounts of red, green, and blue light. To compare colors across devices, the World Wide Web Consortium’s color standard converts these amounts, measured in linear light, to the CIE XYZ color space with a single 3 by 3 matrix. The middle coordinate, Y, is the luminance: the brightness the eye perceives. Because light adds, the conversion is linear: the matrix’s columns are the XYZ values of pure red, green, and blue. What color does full red, green, and blue make, how bright is a given mixture, and which changes of mixture leave brightness unchanged?",
      "model": "The conversion matrix and the D65 white point are published by the W3C; working directly in linear light, before the screen’s nonlinear encoding, is the model.",
      "sources": [
       "w3c_conv"
@@ -1739,8 +1739,7 @@
       "data": [
        "lin_sRGB_to_XYZ row $X$: $\\tfrac{506752}{1228815},\\ \\tfrac{87881}{245763},\\ \\tfrac{12673}{70218}$",
        "Row $Y$: $\\tfrac{87098}{409605},\\ \\tfrac{175762}{245763},\\ \\tfrac{12673}{175545}$",
-       "Row $Z$: $\\tfrac{7918}{409605},\\ \\tfrac{87881}{737289},\\ \\tfrac{1001167}{1053270}$",
-       "D65 white: $\\big(0.3127/0.3290,\\ 1,\\ (1-0.3127-0.3290)/0.3290\\big)$"
+       "Row $Z$: $\\tfrac{7918}{409605},\\ \\tfrac{87881}{737289},\\ \\tfrac{1001167}{1053270}$"
       ],
       "assume": [
        "Amounts $(r,g,b)$ are linear-light values between 0 and 1. Screens store gamma-encoded values, which must be converted to linear light first; that step is not linear."
@@ -1765,7 +1764,7 @@
        "tolerance": 1e-05,
        "hints": [
         "$T(1,1,1)=T(\\mathbf e_1)+T(\\mathbf e_2)+T(\\mathbf e_3)$: add the three columns.",
-        "The $X$ coordinate is the sum of the first row. Compare with the D65 white point."
+        "The $X$ coordinate is the sum of the first row of $M$. Size check: a little below 1."
        ],
        "id": "w04-p1-a",
        "label": "a"
@@ -1799,7 +1798,7 @@
      ],
      "solution": [
       "Columns: by linearity $T(r,g,b)=rT(\\mathbf e_1)+gT(\\mathbf e_2)+bT(\\mathbf e_3)$, so the columns of $M$ are the XYZ values of pure red, green, and blue light. Red’s column is $(0.4124,0.2126,0.0193)$.",
-      "White (a): $X=\\tfrac{506752}{1228815}+\\tfrac{87881}{245763}+\\tfrac{12673}{70218}\\approx0.4124+0.3576+0.1805=0.9505$. With $Y=1$ and $Z\\approx1.0891$, this is the D65 white point, $0.3127/0.3290\\approx0.9505$: the matrix is built so that equal full amounts of the primaries give the standard white.",
+      "White (a): $X=\\tfrac{506752}{1228815}+\\tfrac{87881}{245763}+\\tfrac{12673}{70218}\\approx0.4124+0.3576+0.1805=0.9505$. With $Y=1$ and $Z\\approx1.0891$, this is the D65 white point that the W3C standard defines, $\\big(0.3127/0.3290,\\ 1,\\ (1-0.3127-0.3290)/0.3290\\big)\\approx(0.9505,\\ 1,\\ 1.0891)$: the matrix is built so that equal full amounts of the primaries give the standard white.",
       "Luminance (b): $Y=0.2126(0.8)+0.7152(0.4)+0.0722(0.1)\\approx0.1701+0.2861+0.0072=0.4634$.",
       "Kernel (c): $0.2126(0.1)-0.7152(0.05)+0.0722b=0$ gives $b=(0.03576-0.02126)/0.0722\\approx0.2008$ (exactly 0.20079 with the fractions).",
       "Geometry: $L$ has rank 1, so $\\ker L$ is a plane through the origin in $\\mathbb R^3$, the plane perpendicular to $(0.2126,0.7152,0.0722)$. Any change of mixture in that plane leaves luminance fixed, which is why a gray-scale version of an image can hide differences in color.",
@@ -1809,7 +1808,7 @@
      "discussionSolution": "It is onto but not one-to-one. Onto: every brightness $y$ is reached, for example by $(y/0.2126,0,0)$. Not one-to-one: $\\ker L$ is a whole plane, so infinitely many colors share each luminance. A printer that knows only luminance cannot recover the color: it can print the gray, not the hue.",
      "figure": {
       "file": "w04-p1",
-      "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum reaching the D65 white point. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, 0.2008) lying in it.",
+      "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum drawn as a fourth vector. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, b) lying in it.",
       "caption": "The model: the columns of $M$ are the primaries, and their sum is white (left). The kernel of the luminance map is a plane (right)."
      },
      "extension": false,
@@ -1874,7 +1873,7 @@
        "label": "b"
       },
       {
-       "prompt": "Multiply $R_1R_3$ and find the entry in row 2, column 1 of the product. (It should agree with $-\\sin\\varphi\\cos\\lambda$.)",
+       "prompt": "Multiply $R_1R_3$ and find the entry in row 2, column 1 of the product. (Compare it with the entry of $R$ in the same position.)",
        "expected": "-sin(-23.029*pi/180)*cos(-67.755*pi/180)",
        "units": "",
        "kind": "number",
@@ -1991,7 +1990,7 @@
      "discussionSolution": "Neither. Its kernel is the line spanned by $\\mathbf s$, so it is not one-to-one, and every shadow lies in the plane $z=0$, so it is not onto $\\mathbb R^3$. Its rank is 2: three dimensions are flattened to two. A single shadow cannot recover a shape, because moving any point along the sun’s rays leaves the shadow unchanged; shadows at two different times of day can.",
      "figure": {
       "file": "w04-p3",
-      "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle of about 24 degrees east of north.",
+      "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle theta east of north.",
       "caption": "The model: sunlight projects each point along $\\mathbf s$ onto the ground. The kernel of $P$ is the line of the sun’s rays. Not to scale."
      },
      "extension": false,
@@ -2003,7 +2002,7 @@
    "week": 5,
    "title": "Salts, prints, and scanners",
    "subtitle": "The Return of the Inverse",
-   "overview": "Matrices can be added, scaled, and multiplied, and multiplication is composition: $AB\\mathbf x$ means do $B$, then $A$, as when a photo’s colors pass from screen primaries to XYZ and then on to the lighting a print is judged under. A square matrix $A$ is invertible when some matrix $A^{-1}$ undoes it, $A^{-1}A=AA^{-1}=I$, and then $A\\mathbf x=\\mathbf b$ has exactly one solution, $\\mathbf x=A^{-1}\\mathbf b$, for every right-hand side. That is what makes an inverse useful in practice: compute it once, then turn any target into a recipe, such as grams of salts for an oral rehydration solution, or any measurement into a cause. The invertible matrix theorem ties together many equivalent conditions: $A$ is invertible exactly when it has a pivot in every row and column, when its columns are independent, and when $A\\mathbf x=\\mathbf 0$ has only the zero solution. Failure is just as informative. A CT scanner whose measurements only add up rows and columns of an image has a non-invertible matrix, and some images are invisible to it until a new direction of measurement is added.",
+   "overview": "Matrices can be added, scaled, and multiplied, and multiplication is composition: $AB\\mathbf x$ means do $B$, then $A$, as when a photo’s colors pass from screen primaries to XYZ and then on to the lighting a print is judged under. A square matrix $A$ is invertible when some matrix $A^{-1}$ undoes it, $A^{-1}A=AA^{-1}=I$, and then $A\\mathbf x=\\mathbf b$ has exactly one solution, $\\mathbf x=A^{-1}\\mathbf b$, for every right-hand side. That is what makes an inverse useful in practice: compute it once, then turn any target into a recipe, such as grams of salts for an oral rehydration solution, or any measurement into a cause. The invertible matrix theorem ties together many equivalent conditions: $A$ is invertible exactly when it has a pivot in every row and column, when its columns are independent, and when $A\\mathbf x=\\mathbf 0$ has only the zero solution. Failure is as informative. A CT scanner whose measurements only add up rows and columns of an image has a non-invertible matrix, and some images are invisible to it until a new direction of measurement is added.",
    "skills": [
     "Multiply matrices and interpret the product as a composition, checking dimensions and order",
     "Find the inverse of a square matrix (for example by row reducing $[\\,A\\mid I\\,]$) and use it to solve $A\\mathbf x=\\mathbf b$",
@@ -2121,7 +2120,7 @@
      "discussionSolution": "No. Any recipe gives chloride $=$ sodium $+$ potassium $-3\\times$citrate, because every ingredient is electrically neutral. With the other four targets fixed, chloride must be $75+20-30=65$, not 70, so the $5\\times4$ system is inconsistent. To change the chloride independently, another ingredient (for example sodium bicarbonate, which adds sodium without chloride) would be needed, adding a column to $A$.",
      "figure": {
       "file": "w05-p1",
-      "alt": "Bars comparing the five ion concentrations from the published recipe (74.1, 64.6, 20.1, 9.9, 74.9 mmol per liter) with the published targets (75, 65, 20, 10, 75), each target drawn with a plus or minus 10 percent band; every recipe bar falls inside its band.",
+      "alt": "Bars comparing the five ion concentrations from the published recipe with the published targets (75, 65, 20, 10, 75 mmol per liter), each target drawn with a plus or minus 10 percent band; every recipe bar falls inside its band.",
       "caption": "The model: $A\\mathbf g$ for the published recipe against the targets and their ±10% tolerance."
      },
      "extension": false,
@@ -2141,15 +2140,14 @@
      "modelSpec": {
       "data": [
        "D65_to_D50, rows: $(1.04793,\\ 0.02295,\\ -0.05019)$, $(0.02963,\\ 0.99043,\\ -0.01707)$, $(-0.00924,\\ 0.01506,\\ 0.75187)$ (full digits on the source card)",
-       "D50_to_D65, row 1: $(0.95547,\\ -0.02310,\\ 0.06326)$",
-       "D65 white $\\mathbf w_{65}=(0.95046,\\,1,\\,1.08906)$; D50 white $\\mathbf w_{50}=(0.96430,\\,1,\\,0.82510)$",
+       "D65 white $\\mathbf w_{65}=(0.95046,\\,1,\\,1.08906)$",
        "lin_sRGB_to_XYZ, column 2 (pure green): $(0.35758,\\ 0.71517,\\ 0.11919)$"
       ],
       "assume": [
        "Adaptation is a single linear map of XYZ colors, as in the standard (the Bradford method)."
       ],
       "model": [
-       "$A$ = D65_to_D50, $B$ = D50_to_D65, $M$ = lin_sRGB_to_XYZ",
+       "$A$ = D65_to_D50 and $M$ = lin_sRGB_to_XYZ; the W3C also publishes $B$ = D50_to_D65, meant to be $A^{-1}$ (on the source card)",
        "Pipeline from linear screen colors to XYZ under D50: $\\mathbf x\\mapsto A(M\\mathbf x)=(AM)\\mathbf x$"
       ]
      },
@@ -2168,7 +2166,7 @@
        "tolerance": 1e-05,
        "hints": [
         "The third coordinate is row 3 of $A$ times $\\mathbf w_{65}$.",
-        "Compare your answer with the $Z$ coordinate of $\\mathbf w_{50}$."
+        "Size check: the D50 light is warmer (less blue), so expect a $Z$ well below the 1.089 of D65 white."
        ],
        "id": "w05-p2-a",
        "label": "a"
@@ -2187,14 +2185,14 @@
        "label": "b"
       },
       {
-       "prompt": "If $B$ is really $A^{-1}$, then $(A^{-1})_{11}=B_{11}$. Compute the entry in row 1, column 1 of $BA$ to confirm it equals 1, then give $(A^{-1})_{11}$.",
+       "prompt": "Use technology, or row reduce $[\\,A\\mid I\\,]$, to find $A^{-1}$. What is its entry in row 1, column 1? (Then compare $A^{-1}$ with the published $B$ on the source card.)",
        "expected": "0.955473421488075",
        "units": "",
        "kind": "number",
        "tolerance": 1e-05,
        "hints": [
-        "Row 1 of $B$ times column 1 of $A$ should give 1, and row 1 of $B$ times the other columns of $A$ should give 0.",
-        "Once $BA=I$ is confirmed, $A^{-1}=B$, so read off $B_{11}$."
+        "Enter $A$ with all the digits on the source card and use an inverse command, or row reduce $[\\,A\\mid I\\,]$ to $[\\,I\\mid A^{-1}\\,]$.",
+        "$A$ is close to the identity matrix, so expect an entry a little below 1. Check: row 1 of your $A^{-1}$ times column 1 of $A$ must give 1."
        ],
        "id": "w05-p2-c",
        "label": "c"
@@ -2204,14 +2202,14 @@
       "White (a): $A\\mathbf w_{65}=(0.96430,\\ 1.00000,\\ 0.82510)=\\mathbf w_{50}$ to five places; the third coordinate is $-0.00924(0.95046)+0.01506+0.75187(1.08906)\\approx0.8251$. Adaptation maps the screen’s white to the paper’s white, which is its defining property.",
       "Order: $M$ is $3\\times3$ from linear RGB to XYZ (D65), and $A$ acts on XYZ, so the pipeline applies $M$ first and $A$ second; the composite is $AM$. $MA$ would feed XYZ values into a matrix that expects RGB amounts.",
       "Green (b): $(AM)_{12}=1.04793(0.35758)+0.02295(0.71517)-0.05019(0.11919)\\approx0.37472+0.01641-0.00598=0.3852$. Under D50 the green primary has a larger $X$ value than under D65 (0.3576), while white’s $Z$ falls from 1.089 to 0.825: colors that look the same under the warmer D50 light have relatively more $X$ and less $Z$.",
-      "Inverse (c): row 1 of $B$ times the columns of $A$ gives $1.00000$, $0.00000$, $0.00000$ to the printed precision, and the same holds for the other rows, so $BA=I$ and $B=A^{-1}$; in particular $(A^{-1})_{11}=0.95547$.",
+      "Inverse (c): row reducing $[\\,A\\mid I\\,]$, or an inverse command, gives $A^{-1}$ with first row $(0.95547,\\ -0.02310,\\ 0.06326)$, so $(A^{-1})_{11}\\approx0.95547$. This is the first row of the published D50_to_D65 matrix $B$ to five places, and the other rows agree too: $B$ really is $A^{-1}$. Check: row 1 of $B$ times the columns of $A$ gives $1.00000$, $0.00000$, $0.00000$.",
       "Reality check: the published matrices are inverses only up to rounding in their last digits, which is far below what the eye can see. The linear model of adaptation is the standard’s own simplification; real visual adaptation is not exactly linear."
      ],
      "reflection": "To show a D50 print preview on a D65 screen, software must go from XYZ under D50 back to linear screen RGB. Which product of $A$, $B$, $M$, and $M^{-1}$ does it use, and in which order?",
      "discussionSolution": "$M^{-1}B$: first $B=A^{-1}$ takes XYZ under D50 back to XYZ under D65, then $M^{-1}$ takes XYZ to linear RGB. It undoes $AM$ in reverse order, since $(AM)^{-1}=M^{-1}A^{-1}=M^{-1}B$.",
      "figure": {
       "file": "w05-p2",
-      "alt": "A pipeline diagram: linear screen RGB goes through M to XYZ under D65, then through A to XYZ under D50; arrows back show B = A inverse and M inverse. Below, the white points D65 (0.950, 1, 1.089) and D50 (0.964, 1, 0.825) with A mapping one to the other.",
+      "alt": "A pipeline diagram: linear screen RGB goes through M to XYZ under D65, then through A to XYZ under D50; arrows back show B = A inverse and M inverse. Below, the D65 white point (0.950, 1, 1.089), which A maps to the white of D50 light.",
       "caption": "The model: matrix products as a pipeline. $AM$ goes forward; $(AM)^{-1}=M^{-1}B$ comes back."
      },
      "extension": false,
@@ -2223,7 +2221,7 @@
      "place": "EMI Central Research Laboratories, London",
      "lat": 51.51,
      "lon": -0.13,
-     "context": "Godfrey Hounsfield won the 1979 Nobel Prize in Physiology or Medicine for developing computer-assisted tomography at EMI in London. A CT scanner sends X-ray beams through a slice of the body and measures how much each beam is weakened. Each measurement is the sum of the attenuation of the small squares, or pixels, along the beam, so reconstructing the image means solving a linear system. In a model slice of just four pixels, beams along the two rows and the two columns give four equations in four unknowns. Is that enough, which images can it not tell apart, and what does one diagonal beam add?",
+     "context": "Godfrey Hounsfield won the 1979 Nobel Prize in Physiology or Medicine for developing computer-assisted tomography at EMI in London. A CT scanner sends X-ray beams through a slice of the body and measures how much each beam is weakened. Each measurement is the sum of the attenuation of the small squares, or pixels, along the beam, so reconstructing the image means solving a linear system. In a model slice of only four pixels, beams along the two rows and the two columns give four equations in four unknowns. Is that enough, which images can it not tell apart, and what does one diagonal beam add?",
      "model": "The CT principle is published; the four-pixel slice and its attenuation values are an illustrative model.",
      "sources": [
       "nobel_hounsfield"
@@ -2235,7 +2233,7 @@
       "assume": [
        "The slice is a $2\\times2$ grid of 1 cm pixels with attenuation coefficients $\\mu_1,\\mu_2$ (top row) and $\\mu_3,\\mu_4$ (bottom row), in cm⁻¹.",
        "A beam’s measurement is the sum of path length times attenuation over the pixels it crosses; a diagonal beam crosses $\\mu_1$ and $\\mu_4$ with path $\\sqrt2$ cm in each.",
-       "Illustrative true values: $\\mu_1=\\mu_2=\\mu_3=0.19$ and $\\mu_4=0.40$ cm⁻¹ (a denser spot in one corner)."
+       "The measurements below are illustrative, not from a real scan: a uniform slice with one denser pixel."
       ],
       "model": [
        "Rows and columns: $\\mu_1+\\mu_2=r_1$, $\\mu_3+\\mu_4=r_2$, $\\mu_1+\\mu_3=c_1$, $\\mu_2+\\mu_4=c_2$, so $S\\boldsymbol\\mu=\\mathbf m$ with $S=\\begin{bmatrix}1&1&0&0\\\\0&0&1&1\\\\1&0&1&0\\\\0&1&0&1\\end{bmatrix}$",
@@ -2300,14 +2298,14 @@
       "Rank (a): row reduction leaves three pivots, so $\\operatorname{rank}S=3$ and the null space is one-dimensional.",
       "Null space (b): $a+b=0$, $c+d=0$, $a+c=0$ give $b=-a$, $c=-a$, $d=a$, so the null space is spanned by the checkerboard $(1,-1,-1,1)$. Adding any multiple of it changes the image without changing any row or column sum.",
       "Diagonal beam (c): the row and column equations give $\\mu_2=0.38-\\mu_1$, $\\mu_3=0.38-\\mu_1$, $\\mu_4=0.59-\\mu_3=0.21+\\mu_1$. The diagonal gives $\\mu_1+\\mu_4=0.59$, so $2\\mu_1+0.21=0.59$, $\\mu_1=0.19$, and $\\mu_4=0.40$ cm⁻¹. The checkerboard adds $+1$ to both $\\mu_1$ and $\\mu_4$, so the diagonal sees it: the new $5\\times4$ matrix has rank 4.",
-      "Reality check: the reconstruction recovers the denser corner exactly because the data have no noise. Real scanners measure many beams at many angles, far more equations than pixels, and solve them in the least-squares sense, which is the subject of Week 10."
+      "Reality check: the reconstruction recovers the slice behind the measurements, $0.19$ cm⁻¹ in three pixels and $0.40$ in the denser one, exactly because the data have no noise. Real scanners measure many beams at many angles, far more equations than pixels, and solve them in the least-squares sense, which is the subject of Week 10."
      ],
      "reflection": "Would a second diagonal beam, through $\\mu_2$ and $\\mu_3$, have worked instead of the first? What about a beam that passes through the top row twice?",
      "discussionSolution": "The other diagonal works too: the checkerboard gives $-1-1=-2\\neq0$ along it, so it is not invisible. A second pass along the top row does not help: it repeats the equation $\\mu_1+\\mu_2=r_1$, adding a dependent row that cannot raise the rank. A new beam helps exactly when the null-space pattern gives a nonzero sum along it.",
      "figure": {
       "file": "w05-p3",
-      "alt": "Left: a 2 by 2 grid of pixels mu1 to mu4 with horizontal and vertical beams and a diagonal beam through mu1 and mu4. Right: the checkerboard pattern plus, minus, minus, plus, whose row and column sums are all zero but whose diagonal sum is 2.",
-      "caption": "The model: row and column beams cannot see the checkerboard in $\\operatorname{Nul}S$ (right); a diagonal beam can."
+      "alt": "Left: a 2 by 2 grid of pixels mu1 to mu4 with two horizontal beams, two vertical beams, and a diagonal beam through mu1 and mu4. Right: the same grid with each pixel unknown and the five measurements: row sums 0.38 and 0.59, column sums 0.38 and 0.59, and the diagonal 0.59 times the square root of 2.",
+      "caption": "The model: each beam measures a sum of attenuations along its path. Four row and column beams give four equations in four unknowns; the diagonal beam adds a fifth."
      },
      "extension": false,
      "id": "w05-p3"
@@ -2318,7 +2316,7 @@
    "week": 6,
    "title": "Crystals, oximeters, and an ocean triangle",
    "subtitle": "One Hundred Years of Determinants",
-   "overview": "The determinant of a square matrix is one number with two meanings. Geometrically, $|\\det A|$ is the factor by which $A$ scales areas (in two dimensions) or volumes (in three), so the determinant of three edge vectors is the volume of the box they span: the unit cell of a crystal, or the slab between Earth’s center and three islands. Algebraically, $\\det A\\neq0$ exactly when $A$ is invertible. Row operations change the determinant in predictable ways: swapping rows flips its sign, scaling a row scales it, and adding a multiple of one row to another (or one column to another) leaves it unchanged, which is why a crystal can be described by differently shaped cells of the same volume. Cramer’s rule writes the solution of $A\\mathbf x=\\mathbf b$ as ratios of determinants. Its practical lesson is about sensitivity: when $\\det A$ is small compared with the entries, the columns are nearly dependent and small measurement errors become large errors in $\\mathbf x$, which is why a pulse oximeter uses red and infrared light rather than two similar colors.",
+   "overview": "The determinant of a square matrix is one number with two meanings. Geometrically, $|\\det A|$ is the factor by which $A$ scales areas (in two dimensions) or volumes (in three). So the determinant of three edge vectors is the volume of the box they span: the unit cell of a crystal, or the slab between Earth’s center and three islands. Algebraically, $\\det A\\neq0$ exactly when $A$ is invertible. Row operations change the determinant in predictable ways: swapping rows flips its sign, scaling a row scales it, and adding a multiple of one row to another (or one column to another) leaves it unchanged. That last rule is why a crystal can be described by differently shaped cells of the same volume. Cramer’s rule writes the solution of $A\\mathbf x=\\mathbf b$ as ratios of determinants. Its practical lesson is about sensitivity: when $\\det A$ is small compared with the entries, the columns are nearly dependent and small measurement errors become large errors in $\\mathbf x$. That is why a pulse oximeter uses red and infrared light rather than two similar colors.",
    "skills": [
     "Compute determinants by cofactor expansion and by row reduction",
     "Use how row and column operations change a determinant, and $\\det(AB)=\\det A\\det B$",
@@ -2394,7 +2392,6 @@
         "The matrix is nearly diagonal: expand along the second row or column, which has a single nonzero entry $b$.",
         "The determinant simplifies to $a\\,b\\,c\\sin\\beta$. Compare with the published 494.4 Å³."
        ],
-       "decimals": 1,
        "id": "w06-p1-a",
        "label": "a"
       },
@@ -2408,6 +2405,7 @@
         "$M(\\mathrm{CaSO_4\\cdot2H_2O})=40.078+32.06+4(15.999)+2(18.015)$ g/mol.",
         "Convert $V$ to cm³ with $10^{-24}$. Size check: a little more than twice water’s density."
        ],
+       "decimals": 3,
        "id": "w06-p1-b",
        "label": "b"
       },
@@ -2435,7 +2433,7 @@
      "discussionSolution": "The one with $\\beta=118.6^\\circ$, by convention: crystallographers choose the cell with the shortest edges and angles as close to $90^\\circ$ as possible, which shows the symmetry of the atoms most clearly. The determinant cannot decide between them, because every choice of edges that generates the same lattice has the same $|\\det|$: that is exactly why the volume, and hence the density, does not depend on the choice.",
      "figure": {
       "file": "w06-p1",
-      "alt": "A side view, looking along b, of the slanted unit cell: the vector a horizontal, c leaning back at 118.6 degrees, and the dashed vector c’ = c + 2a leaning forward at about 34.9 degrees; the two parallelograms spanned by (a, c) and (a, c’) have the same base and height, hence the same area.",
+      "alt": "A side view, looking along b, of the slanted unit cell: the vector a horizontal, c leaning back at 118.6 degrees, and the dashed vector c’ = c + 2a leaning forward at a smaller angle beta’; the two parallelograms spanned by (a, c) and (a, c’) have the same base and height, hence the same area.",
       "caption": "The model, seen along $\\mathbf b$: cells spanned by $(\\mathbf a,\\mathbf c)$ and $(\\mathbf a,\\mathbf c+2\\mathbf a)$ have the same base and height, so the same determinant."
      },
      "extension": false,
@@ -2537,7 +2535,7 @@
      "place": "Polynesian Triangle, Pacific Ocean",
      "lat": -14.0,
      "lon": -150.0,
-     "context": "Polynesia is a huge triangle of the Pacific Ocean, with its apex at Hawaiʻi and its other corners at Aotearoa (New Zealand) and Rapa Nui (Easter Island), the home of Polynesian peoples and cultures. How much of Earth’s surface lies inside it? A flat map distorts so large a region, but three dimensions do not: the vectors from Earth’s center to the three corners span a slanted box whose volume is a determinant, and a classical formula turns that determinant and three dot products into the area of the triangle on the sphere. Using Honolulu, Hanga Roa, and Auckland as corners, what is the determinant, what area does the triangle enclose, and what fraction of Earth is that?",
+     "context": "Polynesia is a huge triangle of the Pacific Ocean, with its apex at Hawaiʻi and its other corners at Aotearoa (New Zealand) and Rapa Nui (Easter Island), the home of Polynesian peoples and cultures. How much of Earth’s surface lies inside it? A flat map distorts so large a region, but three dimensions do not. The vectors from Earth’s center to the three corners span a slanted box whose volume is a determinant, and a classical formula turns that determinant and three dot products into the area of the triangle on the sphere. Using Honolulu, Hanga Roa, and Auckland as corners, what is the determinant, what area does the triangle enclose, and what fraction of Earth is that?",
      "model": "The corners’ coordinates and Earth’s radius are published; a spherical Earth and triangles with great-circle sides are the model.",
      "sources": [
       "britannica_polynesia",
@@ -2739,10 +2737,10 @@
       "Reality check: the code spends 3 of every 7 bits on checking, a rate of $4/7$, and corrects any single error. It cannot handle two errors: their syndrome is the sum of two columns, which equals some third column, so the decoder would ‘fix’ the wrong bit. Hamming’s paper also describes an eighth check bit that detects such double errors."
      ],
      "reflection": "Why did Hamming choose positions 1, 2, and 4 for the check bits? What property of the columns of $H$ makes single-error correction possible?",
-     "discussionSolution": "Because the columns of $H$ are the numbers 1 to 7 in binary, all different and all nonzero. Distinct nonzero columns mean every single flip produces a different, nonzero syndrome, so the syndrome identifies the position. The columns for 1, 2, and 4 are the standard basis vectors, so each check bit appears in exactly one check and can be set independently, which makes encoding easy.",
+     "discussionSolution": "Because the columns of $H$ are the numbers 1 to 7 in binary, all different and all nonzero. Distinct nonzero columns mean every single flip produces a different, nonzero syndrome, so the syndrome identifies the position. The columns for 1, 2, and 4 are the standard basis vectors, so each check bit appears in exactly one check and can be set independently. Encoding needs no row reduction: each check bit is chosen to make its own check even.",
      "figure": {
       "file": "w07-p1",
-      "alt": "Three overlapping circles, one per parity check, with the seven positions placed in the regions: positions 1, 2, and 4 each in one circle only, 3, 5, and 6 in two circles, and 7 in all three. A received word with an error in position 6 has checks 2 and 3 failing, which isolates position 6.",
+      "alt": "Three overlapping circles, one per parity check, with the seven positions placed in the regions: positions 1, 2, and 4 each in one circle only, 3, 5, and 6 in two circles, and 7 in all three.",
       "caption": "The model: each parity check is a circle; position $j$ sits in the circles given by the binary digits of $j$. Failed checks locate a single error."
      },
      "extension": false,
@@ -2754,7 +2752,7 @@
      "place": "Monterey Bay, California",
      "lat": 36.605,
      "lon": -121.888,
-     "context": "Tide tables for Monterey Bay, just south of Santa Cruz, are computed by NOAA from harmonic constituents: steady oscillations at astronomical frequencies, each with its own amplitude and phase. The two largest at Monterey are M2, the principal lunar tide with a period of about 12.4 hours, and K1, a daily tide. A tide curve is a function of time, and functions can be added and scaled just like arrows, so they form a vector space. In that space, cosines and sines at the constituent speeds form a basis, and a tide’s amplitudes and phases become coordinates. How many dimensions do NOAA’s six listed constituents span, what are the M2 coordinates, and what height do M2 and K1 predict 12 hours later?",
+     "context": "Tide tables for Monterey Bay, just south of Santa Cruz, are computed by NOAA from harmonic constituents: steady oscillations at astronomical frequencies, each with its own amplitude and phase. The two largest at Monterey are M2, the principal lunar tide with a period of about 12.4 hours, and K1, a daily tide. A tide curve is a function of time, and functions can be added and scaled like arrows, so they form a vector space. In that space, cosines and sines at the constituent speeds form a basis, and a tide’s amplitudes and phases become coordinates. How many dimensions do NOAA’s six listed constituents span, what are the M2 coordinates, and what height do M2 and K1 predict 12 hours later?",
      "model": "The amplitudes, phases, and speeds are published by NOAA; keeping only constituents and measuring time from the epoch of the local phases are simplifications.",
      "sources": [
       "noaa_harcon"
@@ -2852,8 +2850,7 @@
      ],
      "modelSpec": {
       "data": [
-       "Polar Cycle 2: $\\mathrm{ClO+ClO\\to(ClO)_2}$; $\\mathrm{(ClO)_2+sunlight\\to ClOO+Cl}$; $\\mathrm{ClOO\\to Cl+O_2}$; $\\mathrm{Cl+O_3\\to ClO+O_2}$ (the last step twice)",
-       "Net result (NOAA): two ozone molecules destroyed and three oxygen molecules created",
+       "Polar Cycle 2: $\\mathrm{ClO+ClO\\to(ClO)_2}$; $\\mathrm{(ClO)_2+sunlight\\to ClOO+Cl}$; $\\mathrm{ClOO\\to Cl+O_2}$; $\\mathrm{Cl+O_3\\to ClO+O_2}$",
        "Single chlorine atom: can destroy thousands of ozone molecules before reacting with another gas"
       ],
       "assume": [
@@ -2868,7 +2865,7 @@
      "work": [
       "Write the four reaction vectors and check that each balances chlorine and oxygen atoms.",
       "Row reduce $N_{\\text{Cl}}$ and find a basis for $\\operatorname{Nul}N_{\\text{Cl}}$.",
-      "Before (a): from the published cycle, predict how many times the last reaction runs for each time the first one runs.",
+      "Before (a): count the ClO molecules that the first reaction uses, and predict how many times the last reaction must run for each time the first one runs.",
       "Compute $N\\mathbf x$ for your null-space vector and read off the net reaction.",
       "After (c): find a vector $\\mathbf y$ with $\\mathbf y^TN=\\mathbf 0$ that counts chlorine atoms, and explain what it means."
      ],
@@ -2925,8 +2922,8 @@
      "discussionSolution": "The reaction vectors are $(1,-1,-1,0,1)$ and $(-1,1,0,-1,1)$. The chlorine rows are $\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}$, whose null space is spanned by $(1,1)$: run each reaction once. The net is $(0,0,-1,-1,2)$, that is, $\\mathrm{O+O_3\\to2O_2}$, matching NOAA. Its rank is 1, again one less than the number of chlorine species, because chlorine atoms are conserved.",
      "figure": {
       "file": "w07-p3",
-      "alt": "A cycle diagram: ClO pairs into (ClO)2, sunlight splits (ClO)2 into ClOO and Cl, ClOO splits into Cl and O2, and each Cl reacts with O3 to make ClO and O2, closing the loop; arrows are labeled with the weights 1, 1, 1, 2 of the null-space vector, and the net 2 O3 to 3 O2 is shown at the center.",
-      "caption": "The model: the null-space vector $(1,1,1,2)$ runs each reaction just often enough to return every chlorine species. Net: $\\mathrm{2O_3\\to3O_2}$."
+      "alt": "A cycle diagram: ClO pairs into (ClO)2, sunlight splits (ClO)2 into ClOO and Cl, ClOO splits into Cl and O2, and Cl reacts with O3 to make ClO and O2, closing the loop; the arrows are labeled with unknown weights x1 to x4.",
+      "caption": "The model: a cycle runs reaction $j$ a number $x_j$ of times, with weights that return every chlorine species: $N_{\\text{Cl}}\\mathbf x=\\mathbf 0$."
      },
      "extension": false,
      "id": "w07-p3"
@@ -2937,7 +2934,7 @@
    "week": 8,
    "title": "Molecules, turtles, and Viking crystals",
    "subtitle": "The Eigen of Innocence",
-   "overview": "An eigenvector of a square matrix $A$ is a nonzero vector that $A$ only stretches: $A\\mathbf v=\\lambda\\mathbf v$, with the stretch factor $\\lambda$ called the eigenvalue. Eigenvectors are the directions in which a complicated linear map acts simply, and in applications they are the natural ‘modes’ of a system. A vibrating carbon dioxide molecule moves in patterns that keep their shape while oscillating, and those patterns are eigenvectors of its spring matrix. A turtle population, projected year by year with a stage matrix, settles into a fixed mix of stages that shrinks or grows by the same factor every year: the dominant eigenvector and eigenvalue. And a calcite crystal splits light into two beams polarized along the eigenvectors of its optical matrix. To find eigenvalues, solve the characteristic equation $\\det(A-\\lambda I)=0$; to find eigenvectors, find the null space of $A-\\lambda I$ for each eigenvalue. Symmetric matrices, like the crystal’s, always have real eigenvalues and perpendicular eigenvectors.",
+   "overview": "An eigenvector of a square matrix $A$ is a nonzero vector that $A$ only stretches: $A\\mathbf v=\\lambda\\mathbf v$, with the stretch factor $\\lambda$ called the eigenvalue. Eigenvectors are the directions in which a complicated linear map only stretches, and in applications they are the natural ‘modes’ of a system. A vibrating carbon dioxide molecule moves in patterns that keep their shape while oscillating, and those patterns are eigenvectors of its spring matrix. A turtle population, projected year by year with a stage matrix, settles into a fixed mix of stages that shrinks or grows by the same factor every year: the dominant eigenvector and eigenvalue. And a calcite crystal splits light into two beams polarized along the eigenvectors of its optical matrix. To find eigenvalues, solve the characteristic equation $\\det(A-\\lambda I)=0$; to find eigenvectors, find the null space of $A-\\lambda I$ for each eigenvalue. Symmetric matrices, like the crystal’s, always have real eigenvalues and perpendicular eigenvectors.",
    "skills": [
     "Check whether a vector is an eigenvector, and find eigenvalues from the characteristic equation $\\det(A-\\lambda I)=0$",
     "Find a basis for each eigenspace as the null space of $A-\\lambda I$",
@@ -3060,8 +3057,8 @@
      "discussionSolution": "Because $A$ itself is not symmetric, but $K$ and $M$ are: for $K\\mathbf v=\\lambda M\\mathbf v$, symmetry gives $(\\lambda_i-\\lambda_j)\\mathbf v_i^TM\\mathbf v_j=0$. Check: $(1,0,-1)^TM(1,c,1)=m_O+0-m_O=0$. With the masses weighted in, the modes are independent motions that do not exchange energy.",
      "figure": {
       "file": "w08-p1",
-      "alt": "The three normal modes of the model CO2 molecule drawn as arrows on three dots, oxygen, carbon, oxygen: translation with three equal arrows; the symmetric stretch with the oxygens moving apart and the carbon still; and the antisymmetric stretch with both oxygens moving one way and the carbon moving 2.66 times as far the other way. The measured frequencies 1333 and 2349 per centimeter label the two stretches.",
-      "caption": "The model: the eigenvectors of $M^{-1}K$ are the normal modes; arrow lengths are the eigenvector entries."
+      "alt": "The three normal modes of the model CO2 molecule drawn as arrows on three dots, oxygen, carbon, oxygen: translation with three equal arrows; the symmetric stretch with the oxygens moving apart and the carbon still; and the antisymmetric stretch with both oxygens moving one way and the carbon moving the other way, by an amount marked with a question mark. The measured frequencies 1333 and 2349 per centimeter label the two stretches.",
+      "caption": "The model: the eigenvectors of $M^{-1}K$ are the normal modes; arrows show the eigenvector entries, and the carbon’s entry in the antisymmetric mode is part (b)."
      },
      "extension": false,
      "id": "w08-p1"
@@ -3072,7 +3069,7 @@
      "place": "Atlantic loggerhead turtles, southeastern United States",
      "lat": 31.0,
      "lon": -80.5,
-     "context": "Loggerhead sea turtles live for decades, and the large juveniles and subadults at sea are often caught in shrimp trawls. In 1994, Larry Crowder and colleagues modeled the southeastern U.S. population with five life stages, from eggs and hatchlings to breeding adults, and a matrix that says how many turtles in each stage survive, grow into the next stage, or reproduce each year. Multiplying by the matrix moves the population one year forward. After many years the population settles into a fixed mix of stages that changes by the same factor every year: an eigenvector and its eigenvalue. Is the published stage mix an eigenvector, is the population shrinking or growing, and how fast?",
+     "context": "Loggerhead sea turtles live for decades, and the large juveniles and subadults at sea are often caught in shrimp trawls. In 1994, Larry Crowder and colleagues modeled the southeastern U.S. population with five life stages, from eggs and hatchlings to breeding adults. Their matrix says how many turtles in each stage survive, grow into the next stage, or reproduce each year. Multiplying by the matrix moves the population one year forward. After many years the population settles into a fixed mix of stages that changes by the same factor every year: an eigenvector and its eigenvalue. Is the published stage mix an eigenvector, is the population shrinking or growing, and how fast?",
      "model": "The stage matrix and the stable stage distribution are published by Crowder et al.; a constant matrix with no year-to-year variation is the model.",
      "sources": [
       "crowder1994"
@@ -3112,14 +3109,14 @@
        "label": "a"
       },
       {
-       "prompt": "The dominant eigenvalue of $A$ is $\\lambda\\approx0.95158$. By what percentage does the population shrink each year, $100(1-\\lambda)$?",
+       "prompt": "Use technology to find the dominant eigenvalue $\\lambda$ of $A$ (an eigenvalue command, or the power method). By what percentage does the population shrink each year, $100(1-\\lambda)$?",
        "expected": "100*(1-0.9515817368321541)",
        "units": "%",
        "kind": "number",
        "tolerance": 1e-05,
        "hints": [
-        "Confirm $\\lambda$ with the power method or your answer to (a).",
-        "Compare with the paper’s reported 4.96% per year."
+        "With the power method, multiply a starting vector by $A$ many times; the ratio of the totals in successive years settles at $\\lambda$. Starting from $\\mathbf w$ makes it settle quickly.",
+        "Your answer to (a) is already close to $\\lambda$, but the answer here needs $\\lambda$ to four decimal places. Then compare with the paper’s reported 4.96% per year."
        ],
        "id": "w08-p2-b",
        "label": "b"
@@ -3139,18 +3136,18 @@
       }
      ],
      "solution": [
-      "Entries: 0.703 is the chance a small juvenile survives and stays a small juvenile; 0.047, that it survives and grows into a large juvenile; 61.896, the expected number of female eggs and hatchlings an adult produces in a year (the counts are of females).",
+      "Entries: 0.703 is the chance that a small juvenile survives and stays a small juvenile, and 0.047 the chance that it survives and grows into a large juvenile. The entry 61.896 is the expected number of eggs and hatchlings an adult produces in a year (all counts are of females).",
       "Eigenvector check (a): $A\\mathbf w\\approx(0.2259,\\,0.6164,\\,0.0983,\\,0.0069,\\,0.0030)$, and the ratios to $\\mathbf w$ are $0.947,\\ 0.9515,\\ 0.952,\\ 0.951,\\ 0.953$, all nearly equal. So $\\mathbf w$ is an eigenvector up to the rounding of its four-digit entries, with eigenvalue about $0.95$. Computing the eigenvector directly gives $(0.2385,0.6477,0.1033,0.0073,0.0031)$, the published distribution.",
-      "Decline (b): $\\lambda\\approx0.95158$, so the population shrinks by about $4.84\\%$ per year, close to the paper’s reported 4.96%; the printed entries are rounded to three or four digits, which may account for part of the small difference. The prediction holds: every ratio in (a) is below 1.",
+      "Decline (b): an eigenvalue command, or the power method started from $\\mathbf w$, gives $\\lambda\\approx0.95158$, so the population shrinks by about $4.84\\%$ per year. That is close to the paper’s reported 4.96%; the printed entries are rounded to three or four digits, which may account for part of the small difference. The prediction holds: every ratio in (a) is below 1.",
       "Halving time (c): $t=\\ln0.5/\\ln0.95158\\approx13.97$ years. Starting from 1000 adults, the power method’s year-to-year ratio settles at 0.9516 after a few decades, once the initial mix has given way to the stable one.",
-      "Reality check: 89% of the stable population is eggs, hatchlings, and small juveniles, while adults are only 0.3%, matching the long, slow life of a sea turtle. The model’s power is in comparison: the paper uses it to estimate the effect of turtle excluder devices in shrimp trawls, which raise the survival of large juveniles, subadults, and adults, and finds that seasonal rules could turn the decline into growth of about 3.6% per year."
+      "Reality check: 89% of the stable population is eggs, hatchlings, and small juveniles, while adults are only 0.3%, matching the long, slow life of a sea turtle. The model’s power is in comparison: the paper uses it to estimate the effect of turtle excluder devices in shrimp trawls, which raise the survival of large juveniles, subadults, and adults. It finds that seasonal rules could turn the decline into growth of about 3.6% per year."
      ],
      "reflection": "Why does almost any starting population, even 1000 adults and nothing else, end up in the same mix of stages? What would make this fail?",
      "discussionSolution": "Write the starting vector in terms of eigenvectors: $\\mathbf n_0=c_1\\mathbf v_1+c_2\\mathbf v_2+\\dots$. After $t$ years it is $c_1\\lambda_1^t\\mathbf v_1+c_2\\lambda_2^t\\mathbf v_2+\\dots$, and because $|\\lambda_1|$ is strictly larger than every other $|\\lambda_i|$, the first term dominates: the mix approaches $\\mathbf v_1$. This fails only if $c_1=0$, which cannot happen for a population with nonnegative counts here, or if another eigenvalue had the same size as $\\lambda_1$.",
      "figure": {
       "file": "w08-p2",
-      "alt": "Left: the share of the population in each of the five stages over 60 years, starting from 1000 adults, settling to the stable distribution of about 24, 65, 10, 0.7, and 0.3 percent. Right: the total population on a logarithmic scale, which after the first decades falls along a straight line whose slope corresponds to a factor of 0.952 per year.",
-      "caption": "The model: repeated multiplication by $A$ (the power method) settles into the dominant eigenvector, after which the population shrinks by $\\lambda\\approx0.952$ each year."
+      "alt": "Left: the share of the population in each of the five stages over 60 years, starting from 1000 adults, settling to the stable distribution of about 24, 65, 10, 0.7, and 0.3 percent. Right: the total population on a logarithmic scale, which after the first decades falls along a straight line: the same factor every year.",
+      "caption": "The model: repeated multiplication by $A$ (the power method) settles into the dominant eigenvector, after which the population shrinks by the same factor $\\lambda$ each year."
      },
      "extension": false,
      "id": "w08-p2"
@@ -3161,7 +3158,7 @@
      "place": "Helgustaðir, Iceland (Iceland spar)",
      "lat": 65.03,
      "lon": -13.93,
-     "context": "Iceland spar, a clear form of calcite, splits a beam of light in two, so anything seen through it appears doubled. The two beams are polarized in perpendicular directions and travel at different speeds, with refractive indices 1.658 and 1.486. In 2011, research published in the Proceedings of the Royal Society A suggested that Vikings may have used Iceland spar to navigate at sea, as the ‘sunstone’ of the Icelandic sagas. Inside the crystal, a symmetric matrix links light’s electric field to the material’s response, and the two special directions are its eigenvectors, perpendicular because the matrix is symmetric. Given the matrix measured in a rotated frame, what are the indices and in which direction does the crystal’s optic axis lie?",
+     "context": "Iceland spar, a clear form of calcite, splits a beam of light in two, so anything seen through it appears doubled. The two beams are polarized in perpendicular directions and travel at different speeds, so the crystal has two refractive indices. In 2011, research published in the Proceedings of the Royal Society A suggested that Vikings may have used Iceland spar to navigate at sea, as the ‘sunstone’ of the Icelandic sagas. Inside the crystal, a symmetric matrix links light’s electric field to the material’s response, and the two special directions are its eigenvectors, perpendicular because the matrix is symmetric. Given the matrix measured in a rotated frame, what are the indices, in which direction does the crystal’s optic axis lie, and how does polarized light split between the two beams?",
      "model": "The refractive indices of calcite are published; describing light crossing a thin slice by a $2\\times2$ symmetric matrix in that slice’s plane is the model.",
      "sources": [
       "mindat_calcite",
@@ -3169,7 +3166,7 @@
      ],
      "modelSpec": {
       "data": [
-       "Calcite (Iceland spar): $n_\\omega=1.658$, $n_\\varepsilon=1.486$; maximum birefringence 0.172 (Mindat)",
+       "Calcite (Iceland spar): two refractive indices, $n_\\omega$ and $n_\\varepsilon$ (values on the source card); maximum birefringence $n_\\omega-n_\\varepsilon=0.172$ (Mindat)",
        "Royal Society, 2011: Iceland spar could well be the material of the sagas’ ‘sunstone’"
       ],
       "assume": [
@@ -3177,15 +3174,16 @@
        "$E$ is given in lab coordinates, rounded to four decimals: $E=\\begin{bmatrix}2.3434&-0.2342\\\\-0.2342&2.6138\\end{bmatrix}$."
       ],
       "model": [
-       "Eigenvalues of $E$: $\\lambda=n^2$; eigenvectors: the two polarization directions",
-       "The eigenvector for $n_\\varepsilon^2$ (the smaller eigenvalue) points along the optic axis; the one for $n_\\omega^2$ is perpendicular to it"
+       "Eigenvalues of $E$: $\\lambda=n^2$; unit eigenvectors: the two polarization directions",
+       "The eigenvector for $n_\\varepsilon^2$ (the smaller eigenvalue) points along the optic axis; the one for $n_\\omega^2$ is perpendicular to it",
+       "Light polarized along a unit vector $\\mathbf p$ splits between the two beams: writing $\\mathbf p=c_1\\mathbf u_1+c_2\\mathbf u_2$ in the basis of unit eigenvectors, the beams carry the shares $c_1^2$ and $c_2^2$ of its intensity"
       ]
      },
      "work": [
       "Write the characteristic equation $\\lambda^2-(\\operatorname{tr}E)\\lambda+\\det E=0$ and solve it.",
       "Before (b): predict how many degrees apart the two eigenvectors are, without computing them.",
       "Find an eigenvector for each eigenvalue by solving $(E-\\lambda I)\\mathbf v=\\mathbf 0$, and check that they are perpendicular.",
-      "After (c): compare the indices you found with Mindat’s values and explain any difference in the fourth decimal."
+      "After (a): take square roots of both eigenvalues, compare them with Mindat’s indices and birefringence on the source card, and explain any difference in the fourth decimal."
      ],
      "questions": [
       {
@@ -3196,7 +3194,7 @@
        "tolerance": 1e-05,
        "hints": [
         "$\\operatorname{tr}E=4.9572$ and $\\det E=2.3434(2.6138)-0.2342^2$.",
-        "Use the quadratic formula. Size check: it should be close to $1.658^2$."
+        "Use the quadratic formula. Size check: its square root is a refractive index, between 1.4 and 1.7."
        ],
        "decimals": 3,
        "id": "w08-p3-a",
@@ -3217,33 +3215,33 @@
        "label": "b"
       },
       {
-       "prompt": "Find the birefringence $n_\\omega-n_\\varepsilon=\\sqrt{\\lambda_1}-\\sqrt{\\lambda_2}$ given by the eigenvalues of $E$.",
-       "expected": "sqrt(((2.3434+2.6138)+sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)-sqrt(((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)",
+       "prompt": "Light polarized along the $x$-axis, $\\mathbf p=\\mathbf e_1$, enters the slice. What share of its intensity goes into the beam polarized along the optic axis?",
+       "expected": "1/(1+((2.3434-((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)/0.2342)^2)",
        "units": "",
        "kind": "number",
        "tolerance": 1e-05,
        "hints": [
-        "Take square roots of the two eigenvalues and subtract.",
-        "Compare with Mindat’s maximum birefringence, 0.172."
+        "The unit eigenvectors are perpendicular, so the coordinate of $\\mathbf e_1$ along the unit optic-axis vector $\\mathbf u$ is the dot product $\\mathbf e_1\\cdot\\mathbf u$, the first entry of $\\mathbf u$.",
+        "With the optic axis at angle $\\theta$ from the $x$-axis, $\\mathbf u=(\\cos\\theta,\\sin\\theta)$, so the share is $\\cos^2\\theta$; the two shares add to 1."
        ],
-       "decimals": 3,
        "id": "w08-p3-c",
        "label": "c"
       }
      ],
      "solution": [
       "Characteristic equation: $\\operatorname{tr}E=4.9572$ and $\\det E=6.12518-0.05485=6.07033$, so $\\lambda=\\tfrac12\\big(4.9572\\pm\\sqrt{24.5738-24.2813}\\big)=\\tfrac12(4.9572\\pm0.5408)$.",
-      "Eigenvalues (a): $\\lambda_1\\approx2.7490$ and $\\lambda_2\\approx2.2082$. Their square roots are $1.6580$ and $1.4860$: the two refractive indices.",
+      "Eigenvalues (a): $\\lambda_1\\approx2.7490$ and $\\lambda_2\\approx2.2082$, both positive, as squares of refractive indices must be.",
       "Optic axis (b): for $\\lambda_2$, $v_2/v_1=(2.3434-2.2082)/0.2342\\approx0.5774=\\tan30.0^\\circ$, so the optic axis lies at $30.0^\\circ$ from the $x$-axis. The other eigenvector is at $120^\\circ$: the prediction of $90^\\circ$ apart holds, because $E$ is symmetric.",
-      "Birefringence (c): $1.6580-1.4860\\approx0.172$, matching Mindat’s value.",
+      "Indices: $\\sqrt{2.7490}\\approx1.6580$ and $\\sqrt{2.2082}\\approx1.4860$ match Mindat’s $n_\\omega=1.658$ and $n_\\varepsilon=1.486$, and their difference, $0.172$, is Mindat’s maximum birefringence.",
+      "Splitting the light (c): the unit eigenvectors are $\\mathbf u=(\\cos30.0^\\circ,\\sin30.0^\\circ)$ along the optic axis and $\\mathbf u_\\perp=(-\\sin30.0^\\circ,\\cos30.0^\\circ)$. Since they are perpendicular unit vectors, $\\mathbf e_1=(\\mathbf e_1\\cdot\\mathbf u)\\mathbf u+(\\mathbf e_1\\cdot\\mathbf u_\\perp)\\mathbf u_\\perp=0.866\\,\\mathbf u-0.500\\,\\mathbf u_\\perp$, so the optic-axis beam carries $\\cos^2 30.0^\\circ\\approx0.750$ of the intensity and the other beam $0.250$.",
       "Reality check: the indices agree with the published values to the precision of the rounded matrix, and the eigenvectors are perpendicular as they must be for a symmetric matrix. The two perpendicular polarizations are why a crystal of Iceland spar shows two images that change brightness as it is turned in polarized skylight, the effect a navigator would use."
      ],
-     "reflection": "If the matrix were measured in a frame rotated by a different angle, which of your three answers would change and which would stay the same? Why?",
-     "discussionSolution": "Only the angle in (b) would change. Rotating the frame replaces $E$ by $RER^T$ with $R$ a rotation, a similar matrix with the same trace, determinant, and characteristic equation, hence the same eigenvalues, the same indices, and the same birefringence. The eigenvectors rotate with the frame, so the optic axis’s angle measured from the new $x$-axis changes.",
+     "reflection": "If the matrix were measured in a frame rotated by a different angle, with the polarizer still along the new $x$-axis, which of your three answers would change and which would stay the same? Why?",
+     "discussionSolution": "The eigenvalue in (a) stays the same; the angle in (b) and the share in (c) change. Rotating the frame replaces $E$ by $RER^T$ with $R$ a rotation, a similar matrix with the same trace, determinant, and characteristic equation, hence the same eigenvalues, the same indices, and the same birefringence. The eigenvectors rotate with the frame, so the optic axis’s angle from the new $x$-axis changes, and with it the share $\\cos^2\\theta$ of $x$-polarized light. That dependence on angle is what makes the two images change brightness as the crystal turns.",
      "figure": {
       "file": "w08-p3",
-      "alt": "The ellipse x transpose E x = 1 in the plane, tilted so that its short and long axes lie along the eigenvectors of E at 120 and 30 degrees, with the optic axis (the eigenvector of the smaller eigenvalue) drawn as an arrow at 30 degrees and the perpendicular polarization at 120 degrees.",
-      "caption": "The model: the eigenvectors of the symmetric matrix $E$ are the axes of the ellipse $\\mathbf x^TE\\mathbf x=1$ and are perpendicular; the optic axis is at $30^\\circ$."
+      "alt": "The ellipse x transpose E x = 1 in the plane, tilted so that its long and short axes lie along the two perpendicular eigenvectors of E, with the optic axis (the eigenvector of the smaller eigenvalue, along the long axis) drawn as an arrow and the perpendicular polarization drawn as a second arrow.",
+      "caption": "The model: the eigenvectors of the symmetric matrix $E$ are the axes of the ellipse $\\mathbf x^TE\\mathbf x=1$ and are perpendicular; the optic axis lies along the eigenvector for the smaller eigenvalue."
      },
      "extension": false,
      "id": "w08-p3"
@@ -3254,7 +3252,7 @@
    "week": 9,
    "title": "Web pages, sunflowers, and lakes",
    "subtitle": "The Powers and the Glory",
-   "overview": "Many systems step forward in time by the same rule, $\\mathbf x_{k+1}=A\\mathbf x_k$, so $\\mathbf x_k=A^k\\mathbf x_0$, and the question becomes what high powers of a matrix do. Eigenvectors answer it. If $A$ has $n$ independent eigenvectors, it is diagonalizable: $A=PDP^{-1}$, with the eigenvectors as the columns of $P$ and the eigenvalues on the diagonal of $D$. Then $A^k=PD^kP^{-1}$, and powers of a diagonal matrix are easy. In words: write the starting vector as a combination of eigenvectors, and each piece simply gets multiplied by its own eigenvalue at every step. The eigenvalue largest in size eventually dominates. That one idea explains why a random surfer’s chance of being on each web page settles down (Google’s PageRank), why ratios of Fibonacci numbers approach the golden ratio, and how pollution drains through a chain of lakes, a fast mode and a slow mode at once. A Markov matrix, whose columns are probabilities, always has the eigenvalue 1, and its eigenvector is the long-run distribution.",
+   "overview": "Many systems step forward in time by the same rule, $\\mathbf x_{k+1}=A\\mathbf x_k$, so $\\mathbf x_k=A^k\\mathbf x_0$, and the question becomes what high powers of a matrix do. Eigenvectors answer it. If $A$ has $n$ independent eigenvectors, it is diagonalizable: $A=PDP^{-1}$, with the eigenvectors as the columns of $P$ and the eigenvalues on the diagonal of $D$. Then $A^k=PD^kP^{-1}$, and a power of a diagonal matrix raises each diagonal entry to that power. In words: write the starting vector as a combination of eigenvectors, and each piece is multiplied by its own eigenvalue at every step. The eigenvalue largest in size eventually dominates. That one idea explains why a random surfer’s chance of being on each web page settles down (Google’s PageRank) and why ratios of Fibonacci numbers approach the golden ratio. It also shows how pollution drains through a chain of lakes, in a fast mode and a slow mode at once. A Markov matrix, whose columns are probabilities, always has the eigenvalue 1, and its eigenvector is the long-run distribution.",
    "skills": [
     "Diagonalize a matrix, $A=PDP^{-1}$, when it has enough independent eigenvectors, and compute $A^k=PD^kP^{-1}$",
     "Solve a discrete dynamical system $\\mathbf x_{k+1}=A\\mathbf x_k$ by writing $\\mathbf x_0$ in terms of eigenvectors",
@@ -3265,7 +3263,7 @@
     "If $\\mathbf v_1,\\dots,\\mathbf v_n$ are independent eigenvectors of $A$ with eigenvalues $\\lambda_1,\\dots,\\lambda_n$, then $A=PDP^{-1}$ with $P=[\\,\\mathbf v_1\\ \\cdots\\ \\mathbf v_n\\,]$ and $D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$, and $A^k=PD^kP^{-1}$",
     "If $\\mathbf x_0=c_1\\mathbf v_1+\\dots+c_n\\mathbf v_n$, then $A^k\\mathbf x_0=c_1\\lambda_1^k\\mathbf v_1+\\dots+c_n\\lambda_n^k\\mathbf v_n$",
     "An $n\\times n$ matrix with $n$ distinct eigenvalues is diagonalizable",
-    "A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1; if all its entries are positive, there is a unique steady state with entries adding to 1, and $A^k\\mathbf x_0$ approaches it for every starting $\\mathbf x_0$ whose entries add to 1"
+    "A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1. If all its entries are positive, there is a unique steady state with entries adding to 1, and $A^k\\mathbf x_0$ approaches it for every starting $\\mathbf x_0$ whose entries add to 1"
    ],
    "theory": [
     [
@@ -3373,8 +3371,8 @@
      "discussionSolution": "With $d<1$, every entry of $G$ is at least $(1-d)/4>0$: from any page the surfer can reach any page in one click. A Markov matrix with all entries positive has a single steady state with positive entries, and every other eigenvalue is smaller than 1 in size (Perron’s theorem). Without the jumps ($d=1$), a web in two pieces would have two independent steady states, and a page with no outgoing links would leak probability.",
      "figure": {
       "file": "w09-p1",
-      "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks (0.37, 0.20, 0.39, 0.04), with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, shrinking by a factor of about 0.6 each click.",
-      "caption": "The model: the four-page web, with circle areas proportional to PageRank (the steady state of $G$); the right panel shows convergence at the rate $|\\lambda|\\approx0.60$."
+      "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, falling along a straight line.",
+      "caption": "The model: the four-page web, with circle areas proportional to PageRank (the steady state of $G$); the right panel shows the distance shrinking by a constant factor $|\\lambda|$ per click."
      },
      "extension": false,
      "id": "w09-p1"
@@ -3463,7 +3461,7 @@
      "discussionSolution": "Also $\\varphi$. Any starting vector that is not a multiple of the eigenvector $(\\psi,1)$ has a nonzero $\\varphi$-component, and after many steps that component dominates because $|\\varphi|>|\\psi|$. The starting values change only the constants, not the eigenvalues, so every such sequence grows by the factor $\\varphi$ in the long run.",
      "figure": {
       "file": "w09-p2",
-      "alt": "Left: a model seed head of 500 dots placed at successive angles of 137.5 degrees with radius growing like the square root of the seed number, in which spiral arms are visible. Right: the ratios of consecutive Fibonacci numbers, 1, 2, 1.5, 1.67, 1.6, and so on, approaching the dashed line at 1.618.",
+      "alt": "Left: a model seed head of 500 dots, each turned by the same angle from the one before, with radius growing like the square root of the seed number, in which spiral arms are visible. Right: the ratios of consecutive Fibonacci numbers, 1, 2, 1.5, 1.67, 1.6, and so on, approaching a dashed line at the golden ratio.",
       "caption": "The model: seeds turned by $360^\\circ(1-1/\\varphi)$ form Fibonacci spirals (left); $F_{n+1}/F_n\\to\\varphi$, the dominant eigenvalue (right)."
      },
      "extension": false,
@@ -3545,17 +3543,17 @@
      ],
      "solution": [
       "Matrix: each year Michigan keeps $1-1/99$ of its pollutant and sends $1/99$ to Huron; Huron keeps $1-1/22$ and sends the rest downstream. Nothing flows back, so the top-right entry is 0 and $A$ is triangular; its eigenvalues are the diagonal entries, $\\lambda_1=98/99\\approx0.9899$ and $\\lambda_2=21/22\\approx0.9545$.",
-      "Eigenvectors (a): for $\\lambda_2$, $(0,1)$ (pollutant only in Huron just drains out). For $\\lambda_1$: $\\tfrac{1}{99}+\\big(\\tfrac{21}{22}-\\tfrac{98}{99}\\big)r=0$ gives $r=\\tfrac{1/99}{77/2178}=\\tfrac{2}{7}\\approx0.2857$, so $(7,2)$ is an eigenvector: in the slow mode Huron holds 2/7 as much as Michigan, and both shrink together by 1% a year.",
+      "Eigenvectors (a): for $\\lambda_2$, $(0,1)$ (pollutant only in Huron drains out and never returns). For $\\lambda_1$: $\\tfrac{1}{99}+\\big(\\tfrac{21}{22}-\\tfrac{98}{99}\\big)r=0$ gives $r=\\tfrac{1/99}{77/2178}=\\tfrac{2}{7}\\approx0.2857$, so $(7,2)$ is an eigenvector: in the slow mode Huron holds 2/7 as much as Michigan, and both shrink together by 1% a year.",
       "Twenty years (b): $(1,0)=\\tfrac17(7,2)-\\tfrac27(0,1)$, so $h_k=\\tfrac27[(98/99)^k-(21/22)^k]$ and $h_{20}=\\tfrac27(0.8162-0.3944)\\approx0.1205$: about 12% of the pollutant is in Huron.",
-      "Peak (c): $(\\lambda_1/\\lambda_2)^k=\\ln\\lambda_2/\\ln\\lambda_1$ gives $k=\\dfrac{\\ln(\\ln\\lambda_2/\\ln\\lambda_1)}{\\ln(\\lambda_1/\\lambda_2)}\\approx41.9$ years, when $h\\approx0.146$. Before then Huron receives more than it loses; afterwards the fast mode has died away and Huron simply follows Michigan’s slow decline.",
+      "Peak (c): $(\\lambda_1/\\lambda_2)^k=\\ln\\lambda_2/\\ln\\lambda_1$ gives $k=\\dfrac{\\ln(\\ln\\lambda_2/\\ln\\lambda_1)}{\\ln(\\lambda_1/\\lambda_2)}\\approx41.9$ years, when $h\\approx0.146$. Before then Huron receives more than it loses; afterwards the fast mode has died away and Huron follows Michigan’s slow decline.",
       "Reality check: the slow eigenvalue, Michigan’s, controls the overall time scale: after 99 years about $(98/99)^{99}\\approx37\\%$ remains in Michigan. That matches the definition of retention time, and the model’s main simplification, a pollutant that never settles or breaks down, makes this an upper bound for most real substances."
      ],
      "reflection": "Suppose the same pollutant entered only Lake Huron instead. Using the eigenvectors, describe what happens in each lake, and which eigenvalue now matters.",
      "discussionSolution": "Then $(m_0,h_0)=(0,1)$ is itself the eigenvector for $\\lambda_2=21/22$, so Michigan stays clean and Huron’s share is $(21/22)^k$: about 4.5% leaves each year, and it falls to half in about 15 years. Only the fast eigenvalue matters, because the starting vector has no component along the slow mode.",
      "figure": {
       "file": "w09-p3",
-      "alt": "The fractions of the pollutant in Lake Michigan and Lake Huron over 150 years after it enters Lake Michigan: Michigan’s fraction decays slowly from 1, while Huron’s rises from 0 to a peak of about 0.15 near year 42 and then decays alongside Michigan, at about 2/7 of its level.",
-      "caption": "The model: $m_k$ and $h_k$ from $\\mathbf x_k=A^k(1,0)$. After the fast mode fades, $h_k\\approx\\tfrac27m_k$, the slow eigenvector’s ratio."
+      "alt": "The fractions of the pollutant in Lake Michigan and Lake Huron over 150 years after it enters Lake Michigan: Michigan’s fraction decays slowly from 1, while Huron’s rises from 0 to a single peak and then decays alongside Michigan, at a fixed fraction of its level.",
+      "caption": "The model: $m_k$ and $h_k$ from $\\mathbf x_k=A^k(1,0)$. After the fast mode fades, $h_k$ stays a fixed fraction of $m_k$: the ratio in the slow eigenvector."
      },
      "extension": false,
      "id": "w09-p3"
@@ -3566,7 +3564,7 @@
    "week": 10,
    "title": "Planets, seasons, and a World Cup group",
    "subtitle": "Remembrance of Things Projected",
-   "overview": "Real data rarely satisfy a model exactly, so $A\\mathbf x=\\mathbf b$ often has no solution. Least squares asks for the next best thing: the $\\hat{\\mathbf x}$ that makes $A\\hat{\\mathbf x}$ as close as possible to $\\mathbf b$. Geometry gives the answer. The closest point to $\\mathbf b$ in the column space of $A$ is the orthogonal projection $\\hat{\\mathbf b}$, characterized by the error $\\mathbf b-\\hat{\\mathbf b}$ being perpendicular to every column. Writing that perpendicularity as equations gives the normal equations $A^TA\\hat{\\mathbf x}=A^T\\mathbf b$. When the columns are orthogonal, the projection splits into independent pieces, each coefficient a single ratio $\\mathbf b\\cdot\\mathbf a_j/\\mathbf a_j\\cdot\\mathbf a_j$, which is why sampled cosines and sines make fitting a seasonal cycle so easy. The method fits a straight line to Kepler’s planets on log–log axes, separates a city’s average temperature from its yearly swing, and rates World Cup teams from their goal differences, where a rank-deficient $A^TA$ needs one extra condition before the answer is unique.",
+   "overview": "Real data rarely satisfy a model exactly, so $A\\mathbf x=\\mathbf b$ often has no solution. Least squares asks for the next best thing: the $\\hat{\\mathbf x}$ that makes $A\\hat{\\mathbf x}$ as close as possible to $\\mathbf b$. Geometry gives the answer. The closest point to $\\mathbf b$ in the column space of $A$ is the orthogonal projection $\\hat{\\mathbf b}$, characterized by the error $\\mathbf b-\\hat{\\mathbf b}$ being perpendicular to every column. Writing that perpendicularity as equations gives the normal equations $A^TA\\hat{\\mathbf x}=A^T\\mathbf b$. When the columns are orthogonal, the projection splits into independent pieces, each coefficient a single ratio $\\mathbf b\\cdot\\mathbf a_j/\\mathbf a_j\\cdot\\mathbf a_j$, which is why sampled cosines and sines make fitting a seasonal cycle a matter of three dot products. The method fits a straight line to Kepler’s planets on log–log axes, separates a city’s average temperature from its yearly swing, and rates World Cup teams from their goal differences. There $A^TA$ is rank-deficient and needs one extra condition before the answer is unique.",
    "skills": [
     "Compute dot products, lengths, and orthogonal projections onto a line and onto a subspace with an orthogonal basis",
     "Set up and solve the normal equations $A^TA\\hat{\\mathbf x}=A^T\\mathbf b$ for a least-squares fit, and interpret the residuals",
@@ -3692,8 +3690,8 @@
      "discussionSolution": "On log axes the law is linear, so the unknowns enter linearly and ordinary least squares applies; and every planet counts by its relative error. Fitting raw periods would weight absolute errors in days, so Saturn’s 10,747 days would dominate and Mercury’s 88 days would barely matter.",
      "figure": {
       "file": "w10-p1",
-      "alt": "A log-log plot of orbital period against distance from the sun for Mercury through Saturn, with the least-squares line of slope 1.498 passing almost exactly through the six points, and Uranus plotted beyond the data, just above the extended line.",
-      "caption": "The model: the least-squares line $\\log_{10}T=1.498\\log_{10}a-0.696$ through the six classical planets, extended to Uranus."
+      "alt": "A log-log plot of orbital period against distance from the sun for Mercury through Saturn, with the least-squares line passing almost exactly through the six points, and Uranus plotted beyond the data, just above the extended line.",
+      "caption": "The model: the least-squares line through the six classical planets, extended to Uranus."
      },
      "extension": false,
      "id": "w10-p1"
@@ -3775,14 +3773,14 @@
       "Mean: $a_0=\\mathbf y\\cdot\\mathbf 1/12=282.3/12\\approx23.53$ °C, the published annual 23.5 °C.",
       "Cosine part (a): $\\mathbf y\\cdot\\mathbf c\\approx-37.443$, so $a_1\\approx-6.240$ °C. The prediction: negative, because January, where the cosine is largest, is the coldest month.",
       "Amplitude (b): $\\mathbf y\\cdot\\mathbf s\\approx-7.174$, so $b_1\\approx-1.196$ and $R=\\sqrt{6.240^2+1.196^2}\\approx6.354$ °C: the fitted cycle swings from about 17.2 °C to 29.9 °C.",
-      "Peak (c): both $a_1$ and $b_1$ are negative, so $\\theta_0$ is in the third quadrant: $\\theta_0=180^\\circ+\\arctan(1.196/6.240)\\approx190.8^\\circ$, which is $190.8/30\\approx6.36$ months after January: about a third of the way from the July value to the August value, consistent with July (28.9 °C) and August (28.7 °C) being the warmest months.",
-      "Reality check: the residual $\\mathbf y-\\hat{\\mathbf y}$ has length about 2.24 °C over twelve months, with the worst misfits in October (1.0 °C warmer than the fit) and July (0.9 °C cooler): the real year has a broader, flatter summer than one cosine allows. Adding the half-year harmonic, another orthogonal pair, cuts the residual’s length from 2.24 °C to 0.53 °C."
+      "Peak (c): both $a_1$ and $b_1$ are negative, so $\\theta_0$ is in the third quadrant: $\\theta_0=180^\\circ+\\arctan(1.196/6.240)\\approx190.8^\\circ$. That is $190.8/30\\approx6.36$ months after January, about a third of the way from the July value to the August value, consistent with July (28.9 °C) and August (28.7 °C) being the warmest months.",
+      "Reality check: the residual $\\mathbf y-\\hat{\\mathbf y}$ has length about 2.24 °C over twelve months, with the worst misfits in October (1.0 °C warmer than the fit) and July (0.9 °C cooler). The real year has a broader, flatter summer than one cosine allows. Adding the half-year harmonic, another orthogonal pair, cuts the residual’s length from 2.24 °C to 0.53 °C."
      ],
      "reflection": "If you added the half-year vectors $\\big(\\cos\\tfrac{4\\pi k}{12}\\big)$ and $\\big(\\sin\\tfrac{4\\pi k}{12}\\big)$ to the model, would $a_0$, $a_1$, and $b_1$ change? Why or why not?",
      "discussionSolution": "No. The half-year vectors are orthogonal to $\\mathbf 1$, $\\mathbf c$, and $\\mathbf s$ when sampled at twelve equally spaced months, so the projection onto the larger subspace is the old projection plus two new, independent terms. Orthogonality is what lets each coefficient be computed on its own; without it, adding a column would change every coefficient.",
      "figure": {
       "file": "w10-p2",
-      "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted curve 23.5 plus a cosine wave of amplitude 6.35 degrees peaking a little after the start of July, and the residuals drawn as short vertical segments.",
+      "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted constant-plus-cosine curve, the mean drawn as a dashed line, and the residuals drawn as short vertical segments.",
       "caption": "The model: $\\hat{\\mathbf y}=a_0\\mathbf 1+a_1\\mathbf c+b_1\\mathbf s$, the projection of the twelve monthly normals onto three orthogonal vectors."
      },
      "extension": false,
@@ -3870,11 +3868,11 @@
       "Reality check: the ratings order the teams as the final table does (Argentina, then Poland, Mexico, Saudi Arabia), even though Saudi Arabia beat Argentina. With only six games and goal differences of at most 2, these ratings are very rough: changing one result by a goal would move them by a quarter of a goal."
      ],
      "reflection": "Instead of requiring $\\sum r_i=0$, a website fixes Saudi Arabia’s rating at 0. How do the other ratings and the predicted goal differences change?",
-     "discussionSolution": "Every rating increases by 0.5: $(1.25,\\ 0.5,\\ 0.25,\\ 0)$. The predicted differences $r_i-r_j$ do not change at all, because the two solutions differ by a vector in $\\operatorname{Nul}A$, namely $0.5(1,1,1,1)$. Only differences of ratings are meaningful; the extra condition just chooses which solution to report.",
+     "discussionSolution": "Every rating increases by 0.5: $(1.25,\\ 0.5,\\ 0.25,\\ 0)$. The predicted differences $r_i-r_j$ do not change at all, because the two solutions differ by a vector in $\\operatorname{Nul}A$, namely $0.5(1,1,1,1)$. Only differences of ratings are meaningful; the extra condition only chooses which solution to report.",
      "figure": {
       "file": "w10-p3",
-      "alt": "The four teams’ ratings on a number line (Saudi Arabia -0.5, Mexico -0.25, Poland 0, Argentina 0.75), and below it one row per game: a segment joining the two teams’ ratings, labeled with the actual goal difference, the predicted difference, and the residual. The Argentina–Saudi Arabia row, with residual -2.25, is highlighted.",
-      "caption": "The model: least-squares ratings with $\\sum r_i=0$. Only differences are determined, because $(1,1,1,1)\\in\\operatorname{Nul}A$."
+      "alt": "The four teams as circles at the corners of a square, labeled with their unknown ratings, and the six games as lines between them, each labeled with its score; the Argentina–Saudi Arabia game, 1–2, is highlighted.",
+      "caption": "The model: each game is an edge whose goal difference measures the difference of two ratings. Only differences are determined, because $(1,1,1,1)\\in\\operatorname{Nul}A$."
      },
      "extension": false,
      "id": "w10-p3"

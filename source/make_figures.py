@@ -63,9 +63,9 @@ def _():
         ax.plot(c[~ok], y[~ok], color=col, lw=1.2, ls=":")
     ax.axhline(0, color=MUTED, lw=0.8)
     ax.plot([cmax], [0], "o", color=INK, ms=5)
-    ax.annotate("$c=50/0.26\\approx192.3$", (cmax, 0), (128, 40), color=INK, fontsize=10,
+    ax.annotate("DAP and potash reach 0 together", (cmax, 0), (95, 40), color=INK, fontsize=10,
                 arrowprops=dict(arrowstyle="->", color=MUTED))
-    ax.text(8, 255, "$u\\approx283.55+0.0038\\,c$", color=INK, fontsize=10)
+    ax.text(8, 255, "urea: almost level", color=INK, fontsize=10)
     ax.text(95, -38, "admissible blends: every amount $\\geq 0$", color=TEAL, fontsize=9.5, ha="center")
     ax.set_xlabel("10:26:26 complex, $c$ (kg/ha)"); ax.set_ylabel("product (kg/ha)")
     ax.set_xlim(0, 205); ax.set_ylim(-55, 310); ax.legend(frameon=False, loc="center right", fontsize=9.5)
@@ -73,26 +73,22 @@ def _():
 
 @fig("w02-p2")
 def _():
-    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.0), gridspec_kw={"width_ratios": [1, 1.1]})
-    atoms = ["C", "H", "O"]; left = [24, 52, 74]; right = [24, 52, 74]
-    x = np.arange(3)
-    a1.bar(x - 0.18, left, 0.34, color=TEAL, label="2 C$_{12}$H$_{26}$ + 37 O$_2$")
-    a1.bar(x + 0.18, right, 0.34, color=ACC, label="24 CO$_2$ + 26 H$_2$O")
+    f, ax = plt.subplots(figsize=(8.5, 3.8))
+    M = [[12, 0, -1, 0], [26, 0, 0, -2], [0, 2, -2, -1]]
+    rows = ["C", "H", "O"]; cols = ["C$_{12}$H$_{26}$\n$x_1$", "O$_2$\n$x_2$", "CO$_2$\n$x_3$", "H$_2$O\n$x_4$"]
     for i in range(3):
-        a1.text(x[i] - 0.18, left[i] + 1.5, str(left[i]), ha="center", color=TEAL, fontsize=9.5)
-        a1.text(x[i] + 0.18, right[i] + 1.5, str(right[i]), ha="center", color=ACC, fontsize=9.5)
-    a1.set_xticks(x); a1.set_xticklabels(atoms); a1.set_ylabel("atoms"); a1.set_ylim(0, 92)
-    a1.legend(frameon=False, fontsize=9, loc="upper left"); a1.set_title("Each atom balances", color=INK, fontsize=11)
-    t = np.linspace(0, 3, 50); v = np.array([1, 18.5, 12, 13])
-    labs = ["$x_1$ (fuel)", "$x_2$ (O$_2$)", "$x_3$ (CO$_2$)", "$x_4$ (H$_2$O)"]; cols = [INK, TEAL, ACC, GOLD]
-    for vi, lab, col, dy in zip(v, labs, cols, (-1.2, -1.2, -3.0, 1.0)):
-        a2.plot(t, vi * t, color=col, lw=2, label=lab)
-        a2.plot([2], [2 * vi], "o", color=col, ms=6)
-        a2.text(2.07, 2 * vi + dy, f"{int(2 * vi)}", color=col, fontsize=9.5)
-    a2.axvline(2, color=MUTED, lw=0.8, ls="--"); a2.text(2.05, 52, "$t=2$", color=MUTED, fontsize=10)
-    a2.set_xlabel("parameter $t$"); a2.set_ylabel("coefficient"); a2.set_xlim(0, 3); a2.set_ylim(0, 58)
-    a2.legend(frameon=False, fontsize=9, loc="upper left")
-    a2.set_title(r"Solutions $\mathbf{x}=t\,(1,\,18.5,\,12,\,13)$", color=INK, fontsize=11)
+        for j in range(4):
+            v = M[i][j]
+            ax.add_patch(Rectangle((j, 2 - i), 0.94, 0.9, fc="#ffffff" if v == 0 else (ACC if v > 0 else BLUE), alpha=1 if v == 0 else 0.75, ec="#c9d3cc"))
+            ax.text(j + 0.47, 2 - i + 0.45, f"{v}".replace("-", "−"), ha="center", va="center", color=INK if v == 0 else "white", fontsize=13)
+    ax.set_xticks(np.arange(4) + 0.47); ax.set_xticklabels(cols, fontsize=10.5); ax.xaxis.tick_top()
+    ax.set_yticks(2 - np.arange(3) + 0.45); ax.set_yticklabels([f"{r} atoms" for r in rows])
+    ax.tick_params(length=0)
+    for sp in ax.spines.values(): sp.set_visible(False)
+    ax.text(4.3, 2.0, "orange: atoms in a fuel or\noxygen molecule (used)", color=ACC, fontsize=9.5, va="center")
+    ax.text(4.3, 1.0, "blue: minus the atoms in a\nproduct molecule (made)", color=BLUE, fontsize=9.5, va="center")
+    ax.text(4.3, 0.1, "balanced equations:\n$A\\mathbf{x}=\\mathbf{0}$, a line through $\\mathbf{0}$", color=INK, fontsize=10, va="center")
+    ax.set_xlim(-0.05, 6.6); ax.set_ylim(-0.1, 3.0)
     save(f, "w02-p2")
 
 @fig("w02-p3")
@@ -143,12 +139,12 @@ def _():
 def _():
     f, ax = plt.subplots(figsize=(8, 4.6))
     r1 = np.array([-1, -1, 1, 3, 0, 0]); r2 = np.array([0, -1, -1, 1, 1, 0]); r3 = np.array([-1, 0, 1, 2, 0, -0.5])
-    M = np.column_stack([r1, r2, r3, r1 + r2, r3 + r2])
+    M = np.column_stack([r1, r2, r3, r1 + r2])
     species = ["CH$_4$", "H$_2$O", "CO", "H$_2$", "CO$_2$", "O$_2$"]
     cols = [r"$\mathbf{r}_1$" + "\nreforming", r"$\mathbf{r}_2$" + "\nshift", r"$\mathbf{r}_3$" + "\npartial ox.",
-            r"$\mathbf{r}_1+\mathbf{r}_2$", r"$\mathbf{r}_3+\mathbf{r}_2$"]
+            r"$\mathbf{r}_1+\mathbf{r}_2$"]
     for i in range(6):
-        for j in range(5):
+        for j in range(4):
             v = M[i, j]
             fc = "#ffffff" if v == 0 else (BLUE if v < 0 else ACC)
             al = 0 if v == 0 else min(1, 0.35 + 0.18 * abs(v))
@@ -156,9 +152,9 @@ def _():
             txt = {-0.5: "−½", 0.5: "½"}.get(v, f"{int(v):+d}".replace("-", "−") if v else "0")
             ax.text(j + 0.47, 5 - i + 0.45, txt, ha="center", va="center", color=INK if v == 0 else "white", fontsize=11)
     ax.axvline(3 - 0.03, color=INK, lw=1.2)
-    ax.set_xticks(np.arange(5) + 0.47); ax.set_xticklabels(cols, fontsize=9.5); ax.xaxis.tick_top()
+    ax.set_xticks(np.arange(4) + 0.47); ax.set_xticklabels(cols, fontsize=9.5); ax.xaxis.tick_top()
     ax.set_yticks(5 - np.arange(6) + 0.45); ax.set_yticklabels(species)
-    ax.set_xlim(-0.05, 5); ax.set_ylim(-0.05, 6); ax.tick_params(length=0)
+    ax.set_xlim(-0.05, 4); ax.set_ylim(-0.05, 6); ax.tick_params(length=0)
     for sp in ax.spines.values(): sp.set_visible(False)
     ax.text(0, -0.45, "blue: moles used   orange: moles made", color=MUTED, fontsize=9.5)
     save(f, "w03-p2")
@@ -194,7 +190,7 @@ def _():
     arrow3(a1, (0, 0, 0), B, BLUE, label="blue", off=(0.02, 0, 0.03))
     for p, q in ((R, R + G), (R + G, W)):
         a1.plot(*np.column_stack([p, q]), color=MUTED, ls=":")
-    arrow3(a1, (0, 0, 0), W, INK, lw=2.4, label="D65 white\n(0.9505, 1, 1.0891)", off=(-0.25, 0, 0.06), fs=9.5)
+    arrow3(a1, (0, 0, 0), W, INK, lw=2.4, label="red + green + blue", off=(-0.3, 0, 0.06), fs=9.5)
     a1.set_xlabel("X"); a1.set_ylabel("Y"); a1.set_zlabel("Z"); a1.set_xlim(0, 1); a1.set_ylim(0, 1); a1.set_zlim(0, 1.1)
     a1.view_init(elev=20, azim=-60); a1.set_title("Columns of $M$ add to white", color=INK, fontsize=11)
     for ax in (a1,):
@@ -205,7 +201,7 @@ def _():
     a2.add_collection3d(Poly3DCollection([sq], facecolor="#cfe0d6", edgecolor=TEAL, alpha=0.35))
     arrow3(a2, (0, 0, 0), 0.3 * nhat, INK, label="luminance\nweights", off=(0.02, 0, -0.1), fs=9.5)
     v = np.array([0.1, -0.05, 0.2008])
-    arrow3(a2, (0, 0, 0), v, ACC, lw=2.6, label="(0.1, −0.05, 0.2008)", off=(-0.2, 0, 0.05), fs=9.5)
+    arrow3(a2, (0, 0, 0), v, ACC, lw=2.6, label="(0.1, −0.05, b)", off=(-0.12, 0, 0.05), fs=9.5)
     a2.text(*(sq[0] + np.array([0, 0, -0.06])), r"$\ker L$ (a plane)", color=TEAL, fontsize=11)
     a2.set_xlim(-0.3, 0.3); a2.set_ylim(-0.3, 0.3); a2.set_zlim(-0.3, 0.3); a2.view_init(elev=18, azim=-50)
     a2.set_xlabel("$r$"); a2.set_ylabel("$g$"); a2.set_zlabel("$b$"); a2.tick_params(labelsize=8)
@@ -247,11 +243,11 @@ def _():
     ax.plot(*np.column_stack([foot, st]), color=INK, lw=2)
     for frac in (0.35, 0.7, 1.0):
         q = foot + frac * (top - foot); ax.plot(*np.column_stack([q + 14 * s, P(q)]), color=GOLD, lw=1.1)
-    ax.scatter(*st, color=ACC, s=30); ax.text(*(st + np.array([1, 1, 1.5])), "shadow of the top\n(21.4, 54.4)", color=ACC, fontsize=9.5)
+    ax.scatter(*st, color=ACC, s=30); ax.text(*(st + np.array([1, 1, 1.5])), "shadow of the top", color=ACC, fontsize=9.5)
     ax.plot([0, 0], [y0, 70], [0, 0], color=MUTED, ls="--", lw=0.9); ax.text(0, 70, 0.5, "north", color=MUTED, fontsize=9.5)
     ax.text(*(top + np.array([-2, -8, 2])), "top of the wall", color=INK, fontsize=9.5)
     ax.text(*(top + 14 * s + np.array([0, -4, 1])), "sunlight", color=GOLD, fontsize=9.5)
-    ax.text(3.5, y0 + 16, 0, "24.4°", color=ACC, fontsize=10)
+    ax.text(3.5, y0 + 16, 0, "θ", color=ACC, fontsize=12)
     ax.set_xlim(-12, 38); ax.set_ylim(-5, 70); ax.set_zlim(0, 30); ax.view_init(elev=32, azim=-58)
     clean3(ax); ax.set_box_aspect((50, 75, 30))
     save(f, "w04-p3")
@@ -269,8 +265,6 @@ def _():
         ax.plot([x[i] - 0.38, x[i] + 0.38], [tgt[i]] * 2, color=TEAL, lw=2)
         ax.text(x[i] + 0.4, tgt[i], f"target {tgt[i]}", va="center", color=TEAL, fontsize=8.5)
     ax.bar(x, got, 0.36, color=ACC)
-    for i in range(5):
-        ax.text(x[i], got[i] / 2, f"{got[i]:.1f}", ha="center", va="center", color="white", fontsize=9.5, rotation=90 if got[i] < 15 else 0)
     ax.set_xticks(x); ax.set_xticklabels(ions); ax.set_ylabel("mmol per liter"); ax.set_ylim(0, 90); ax.set_xlim(-0.6, 4.95)
     ax.text(-0.5, 85, "bars: published recipe, $A\\mathbf{g}$;  band: target ±10%", color=MUTED, fontsize=9.5)
     save(f, "w05-p1")
@@ -290,7 +284,7 @@ def _():
     ax.text(4.0, 0.95, "back: $(AM)^{-1}=M^{-1}B$", ha="center", color=ACC, fontsize=10.5)
     ax.text(0.2, 0.25, r"$\mathbf{w}_{65}=(0.950,\ 1,\ 1.089)$", color=INK, fontsize=10.5)
     arrow(ax, (3.6, 0.33), (4.6, 0.33), INK, lw=1.5); ax.text(4.05, 0.45, "$A$", color=INK, fontsize=11)
-    ax.text(4.9, 0.25, r"$\mathbf{w}_{50}=(0.964,\ 1,\ 0.825)$", color=INK, fontsize=10.5)
+    ax.text(4.9, 0.25, r"$A\mathbf{w}_{65}$: the white of D50 light", color=INK, fontsize=10.5)
     ax.set_xlim(-0.5, 8.5); ax.set_ylim(0, 3.3); ax.axis("off")
     save(f, "w05-p2")
 
@@ -306,14 +300,12 @@ def _():
         arrow(a1, (x, 2.6), (x, -0.5), TEAL, lw=1.4); a1.text(x, -0.62, lab, ha="center", va="top", color=TEAL, fontsize=12)
     arrow(a1, (-0.45, 2.45), (2.45, -0.45), ACC, lw=1.8); a1.text(2.45, -0.3, "diagonal", color=ACC, fontsize=10.5)
     a1.set_xlim(-0.8, 3.3); a1.set_ylim(-1, 2.8); a1.set_aspect("equal"); a1.axis("off"); a1.set_title("Beams through a 2 × 2 slice", color=INK, fontsize=11)
-    signs = ["+1", "−1", "−1", "+1"]
-    for (x, y), sg in zip(pos, signs):
-        a2.add_patch(Rectangle((x, y), 1, 1, fc=ACC if sg == "+1" else BLUE, alpha=0.75, ec="white", lw=2))
-        a2.text(x + 0.5, y + 0.5, sg, ha="center", va="center", fontsize=15, color="white")
-    for y in (1.5, 0.5): a2.text(2.15, y, "row sum 0", va="center", color=TEAL, fontsize=10)
-    for x in (0.5, 1.5): a2.text(x, -0.15, "col.\nsum 0", ha="center", va="top", color=TEAL, fontsize=9.5)
-    a2.text(-0.15, 2.25, "diagonal sum +2", color=ACC, fontsize=10.5)
-    a2.set_xlim(-0.4, 3.2); a2.set_ylim(-0.9, 2.5); a2.set_aspect("equal"); a2.axis("off"); a2.set_title(r"The checkerboard in $\mathrm{Nul}\,S$", color=INK, fontsize=11)
+    for (x, y), lab in zip(pos, labs):
+        a2.add_patch(Rectangle((x, y), 1, 1, fc="#f3efe4", ec=INK)); a2.text(x + 0.5, y + 0.5, lab + " = ?", ha="center", va="center", fontsize=12, color=INK)
+    for y, v in ((1.5, "0.38"), (0.5, "0.59")): a2.text(2.1, y, f"row sum {v}", va="center", color=TEAL, fontsize=10)
+    for x, v in ((0.5, "0.38"), (1.5, "0.59")): a2.text(x, -0.12, f"column\nsum {v}", ha="center", va="top", color=TEAL, fontsize=9.5)
+    a2.text(-0.2, 2.2, r"diagonal: $\sqrt{2}\,(\mu_1+\mu_4)=0.59\sqrt{2}$", color=ACC, fontsize=10.5)
+    a2.set_xlim(-0.4, 3.4); a2.set_ylim(-0.9, 2.5); a2.set_aspect("equal"); a2.axis("off"); a2.set_title("The five measurements (cm⁻¹ × cm)", color=INK, fontsize=11)
     save(f, "w05-p3")
 
 # ------------------------------------------------------------------ Week 6
@@ -327,7 +319,7 @@ def _():
     arrow(ax, (0, 0), tuple(c), TEAL); ax.text(c[0] - 0.7, c[1] - 0.2, r"$\mathbf{c}$", color=TEAL, fontsize=13)
     arrow(ax, (0, 0), tuple(c2), ACC); ax.text(c2[0] + 0.15, c2[1] - 0.1, r"$\mathbf{c}'=\mathbf{c}+2\mathbf{a}$", color=ACC, fontsize=12)
     ax.add_patch(Arc((0, 0), 2.2, 2.2, theta1=0, theta2=118.6, color=TEAL)); ax.text(0.2, 1.25, r"$\beta=118.6^\circ$", color=TEAL, fontsize=10.5)
-    ax.add_patch(Arc((0, 0), 4.2, 4.2, theta1=0, theta2=34.93, color=ACC)); ax.text(2.2, 0.55, r"$\beta'\approx34.9^\circ$", color=ACC, fontsize=10.5)
+    ax.add_patch(Arc((0, 0), 4.2, 4.2, theta1=0, theta2=34.93, color=ACC)); ax.text(2.2, 0.55, r"$\beta'$", color=ACC, fontsize=12)
     ax.plot([-4, 18], [c[1], c[1]], color=MUTED, lw=0.8, ls=":"); ax.text(15.2, c[1] + 0.15, "same height", color=MUTED, fontsize=9.5)
     ax.text(-3.6, -1.5, r"view along $\mathbf{b}$ (Å);  area $=|\mathbf{a}|\,c\sin\beta$ for both cells", color=MUTED, fontsize=9.5)
     ax.set_xlim(-4.5, 19); ax.set_ylim(-1.9, 6.8); ax.set_aspect("equal"); ax.axis("off")
@@ -339,7 +331,7 @@ def _():
     for (o, p, q), col, lab in ((((0, 0), (319.6, 1214), (3226.56, 693.44)), TEAL, "660 / 940 nm"),
                                 (((0, 0), (816, 1214), (761.72, 693.44)), ACC, "800 / 940 nm")):
         p, q = np.array(p), np.array(q)
-        a1.add_patch(Polygon([[0, 0], p, p + q, q], fc=col, alpha=0.2, ec=col, lw=1.4, label=f"{lab}: |det| = {abs(p[0]*q[1]-p[1]*q[0])/1e6:.2f}×10⁶"))
+        a1.add_patch(Polygon([[0, 0], p, p + q, q], fc=col, alpha=0.2, ec=col, lw=1.4, label=lab))
         arrow(a1, (0, 0), tuple(p), col); arrow(a1, (0, 0), tuple(q), col)
     a1.text(250, 1290, "HbO$_2$", color=TEAL, fontsize=10); a1.text(3000, 560, "Hb", color=TEAL, fontsize=10)
     a1.text(700, 1300, "HbO$_2$", color=ACC, fontsize=10); a1.text(650, 520, "Hb", color=ACC, fontsize=10)
@@ -404,19 +396,17 @@ def _():
 def _():
     f, ax = plt.subplots(figsize=(7.2, 6.4))
     centers = {1: (-0.55, 0.35), 2: (0.55, 0.35), 3: (0, -0.55)}
-    fail = {1: False, 2: True, 3: True}
+    fail = {1: False, 2: False, 3: False}
     for k, (x, y) in centers.items():
         ax.add_patch(Circle((x, y), 1.0, fc=ACC if fail[k] else TEAL, alpha=0.12, ec=ACC if fail[k] else TEAL, lw=2))
-    ax.text(-1.75, 1.3, "check 1\n(passes)", color=TEAL, fontsize=10.5); ax.text(1.25, 1.3, "check 2\n(fails)", color=ACC, fontsize=10.5)
-    ax.text(0.85, -1.65, "check 3 (fails)", color=ACC, fontsize=10.5)
+    ax.text(-1.75, 1.3, "check 1\npositions\n1, 3, 5, 7", color=TEAL, fontsize=10); ax.text(1.25, 1.3, "check 2\npositions\n2, 3, 6, 7", color=TEAL, fontsize=10)
+    ax.text(0.85, -1.75, "check 3: positions 4, 5, 6, 7", color=TEAL, fontsize=10)
     places = {1: (-0.95, 0.65), 2: (0.95, 0.65), 4: (0, -1.05), 3: (0, 0.8), 5: (-0.62, -0.38), 6: (0.62, -0.38), 7: (0, 0.0)}
-    r = {1: 0, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 0}
     for pos, (x, y) in places.items():
-        hi = pos == 6
+        hi = False
         ax.add_patch(Circle((x, y), 0.2, fc="white", ec=ACC if hi else INK, lw=2.5 if hi else 1))
         ax.text(x, y + 0.02, f"{pos}", ha="center", va="center", fontsize=12, color=ACC if hi else INK, weight="bold")
-        ax.text(x, y - 0.3, f"bit {r[pos]}", ha="center", va="center", fontsize=8.5, color=MUTED)
-    ax.text(-1.9, -2.0, "received 0111110: checks 3, 2, 1 read 1 1 0 = 6", color=INK, fontsize=10.5)
+    ax.text(-1.9, -2.1, "position $j$ lies in check $i$ when binary digit $i$ of $j$ is 1", color=INK, fontsize=10.5)
     ax.set_xlim(-2, 2.1); ax.set_ylim(-2.2, 1.9); ax.set_aspect("equal"); ax.axis("off")
     save(f, "w07-p1")
 
@@ -429,7 +419,7 @@ def _():
     ax.plot(t, k1, color=GOLD, lw=1.3, ls="--", label="K1: 0.366 m, period 23.93 h")
     ax.plot(t, m2 + k1, color=INK, lw=2.4, label="$h(t)$ = M2 + K1")
     h12 = 0.491 * np.cos(np.radians(28.984104 * 12 - 309.4)) + 0.366 * np.cos(np.radians(15.041069 * 12 - 99.3))
-    ax.plot([12], [h12], "o", color=ACC, ms=7); ax.annotate(f"$h(12)\\approx{h12:.3f}$ m", (12, h12), (14.5, 0.86), color=ACC, arrowprops=dict(arrowstyle="->", color=ACC))
+    ax.plot([12], [h12], "o", color=ACC, ms=7); ax.annotate("$t=12$ h", (12, h12), (14.5, 0.86), color=ACC, arrowprops=dict(arrowstyle="->", color=ACC))
     ax.axhline(0, color=MUTED, lw=0.8)
     ax.set_xlabel("hours after the reference time"); ax.set_ylabel("height above mean (m)"); ax.set_xlim(0, 48); ax.set_ylim(-1.0, 1.3)
     ax.set_xticks(range(0, 49, 6)); ax.legend(frameon=False, fontsize=9, loc="upper center", ncol=3)
@@ -447,13 +437,13 @@ def _():
         arrow(ax, tuple(p + 0.7 * dv), tuple(q - 0.7 * dv), INK, lw=1.8)
         mid = (p + q) / 2 + np.array(side)
         ax.text(*mid, lab, ha="center", va="center", fontsize=10, color=INK)
-        ax.text(*(mid + np.array(side) * 0.9), w, ha="center", va="center", fontsize=12, color=ACC, weight="bold")
-    edge(pos["ClO"], pos["(ClO)$_2$"], "ClO + ClO → (ClO)$_2$", (0, 0.35), "×1")
-    edge(pos["(ClO)$_2$"], pos["ClOO"], "sunlight:\n→ ClOO + Cl", (0.75, 0), "×1")
-    edge(pos["ClOO"], pos["Cl"], "ClOO → Cl + O$_2$", (0, -0.35), "×1")
-    edge(pos["Cl"], pos["ClO"], "Cl + O$_3$\n→ ClO + O$_2$", (-0.85, 0), "×2")
-    ax.text(0, 0.05, "net:\n2 O$_3$ → 3 O$_2$", ha="center", va="center", fontsize=13, color=ACC)
-    ax.text(0, -2.15, r"weights $\mathbf{x}=(1,1,1,2)$ span $\mathrm{Nul}\,N_{\mathrm{Cl}}$", ha="center", fontsize=11, color=INK)
+        ax.text(*(mid + np.array(side) * 0.9), w, ha="center", va="center", fontsize=12, color=ACC)
+    edge(pos["ClO"], pos["(ClO)$_2$"], "ClO + ClO → (ClO)$_2$", (0, 0.35), "$x_1$")
+    edge(pos["(ClO)$_2$"], pos["ClOO"], "sunlight:\n→ ClOO + Cl", (0.75, 0), "$x_2$")
+    edge(pos["ClOO"], pos["Cl"], "ClOO → Cl + O$_2$", (0, -0.35), "$x_3$")
+    edge(pos["Cl"], pos["ClO"], "Cl + O$_3$\n→ ClO + O$_2$", (-0.85, 0), "$x_4$")
+    ax.text(0, 0.05, "a cycle:\nevery Cl species\nreturns", ha="center", va="center", fontsize=11.5, color=ACC)
+    ax.text(0, -2.15, r"weights $\mathbf{x}=(x_1,x_2,x_3,x_4)$ with $N_{\mathrm{Cl}}\,\mathbf{x}=\mathbf{0}$", ha="center", fontsize=11, color=INK)
     ax.set_xlim(-3.4, 3.4); ax.set_ylim(-2.5, 2.0); ax.set_aspect("equal"); ax.axis("off")
     save(f, "w07-p3")
 
@@ -462,7 +452,7 @@ def _():
 def _():
     f, ax = plt.subplots(figsize=(8.5, 5))
     rows = [("translation, $\\lambda=0$", (1, 1, 1), None), ("symmetric stretch, $\\lambda=k/m_O$", (-1, 0, 1), "1333 cm⁻¹"),
-            ("antisymmetric stretch, $\\lambda=k(1/m_O+2/m_C)$", (1, -2.664, 1), "2349 cm⁻¹")]
+            ("antisymmetric stretch, $\\lambda=k(1/m_O+2/m_C)$", (1, -1.6, 1), "2349 cm⁻¹")]
     xs = [0, 2.2, 4.4]
     for r, (title, v, freq) in enumerate(rows):
         y = -1.7 * r
@@ -473,9 +463,10 @@ def _():
             if comp:
                 arrow(ax, (x, y + 0.48), (x + 0.42 * comp, y + 0.48), TEAL, lw=2)
         ax.text(-0.6, y + 0.85, title, color=INK, fontsize=10.5)
+        if r == 2:
+            ax.text(xs[1], y - 0.55, "?", ha="center", va="top", color=TEAL, fontsize=12)
         if freq:
             ax.text(5.4, y, f"measured {freq}", va="center", color=MUTED, fontsize=10)
-    ax.text(5.4, -1.7 * 2 - 0.75, "carbon moves 2.66× as far,\nopposite to the oxygens", color=TEAL, fontsize=9.5)
     ax.set_xlim(-0.8, 8.3); ax.set_ylim(-4.5, 1.3); ax.set_aspect("equal"); ax.axis("off")
     save(f, "w08-p1")
 
@@ -490,7 +481,7 @@ def _():
     for i in range(5): a1.plot(np.arange(61)[1:], 100 * share[1:, i], color=cols[i], lw=2, label=names[i])
     a1.set_yscale("log"); a1.set_ylim(0.05, 120); a1.set_xlabel("years"); a1.set_ylabel("share of population (%)")
     a1.legend(frameon=False, fontsize=8.5, loc="lower right", ncol=2); a1.set_title("Stage mix settles to $\\mathbf{w}$", color=INK, fontsize=11)
-    a2.semilogy(tot, color=INK, lw=2); a2.semilogy(np.arange(61), tot[40] * 0.95158 ** (np.arange(61) - 40), color=ACC, ls="--", lw=1.2, label=r"slope $\lambda\approx0.952$ per year")
+    a2.semilogy(tot, color=INK, lw=2); a2.semilogy(np.arange(61), tot[40] * 0.95158 ** (np.arange(61) - 40), color=ACC, ls="--", lw=1.2, label="constant slope: the same factor $\\lambda$ each year")
     a2.set_xlabel("years"); a2.set_ylabel("total females (start: 1000 adults)"); a2.legend(frameon=False, fontsize=9)
     a2.set_title("Total shrinks by $\\lambda$ each year", color=INK, fontsize=11)
     save(f, "w08-p2")
@@ -502,9 +493,9 @@ def _():
     th = np.linspace(0, 2 * np.pi, 400); pts = V @ np.vstack([np.cos(th) / np.sqrt(lam[0]), np.sin(th) / np.sqrt(lam[1])])
     ax.fill(pts[0], pts[1], color=LIGHT); ax.plot(pts[0], pts[1], color=TEAL, lw=2)
     v_axis = V[:, 0] * np.sign(V[0, 0]); v_perp = V[:, 1] * np.sign(V[1, 1])
-    arrow(ax, (0, 0), tuple(v_axis / np.sqrt(lam[0])), ACC, lw=2.4); ax.text(*(v_axis * 0.76), "optic axis, 30°\n$n_\\varepsilon^2=2.2082$", color=ACC, fontsize=10)
-    arrow(ax, (0, 0), tuple(v_perp / np.sqrt(lam[1])), INK, lw=2.2); ax.text(*(v_perp * 0.62 + np.array([-0.04, 0.03])), "120°\n$n_\\omega^2=2.7490$", color=INK, fontsize=10, ha="right")
-    ax.add_patch(Arc((0, 0), 0.5, 0.5, theta1=0, theta2=30, color=ACC)); ax.add_patch(Arc((0, 0), 0.34, 0.34, theta1=30, theta2=120, color=MUTED))
+    arrow(ax, (0, 0), tuple(v_axis / np.sqrt(lam[0])), ACC, lw=2.4); ax.text(*(v_axis * 0.76), "optic axis\n(smaller eigenvalue)", color=ACC, fontsize=10)
+    arrow(ax, (0, 0), tuple(v_perp / np.sqrt(lam[1])), INK, lw=2.2); ax.text(*(v_perp * 0.62 + np.array([-0.04, 0.03])), "larger\neigenvalue", color=INK, fontsize=10, ha="right")
+    ax.add_patch(Arc((0, 0), 0.5, 0.5, theta1=0, theta2=30, color=ACC)); ax.text(0.27, 0.05, r"$\theta$", color=ACC, fontsize=11); ax.add_patch(Arc((0, 0), 0.34, 0.34, theta1=30, theta2=120, color=MUTED))
     ax.text(0.03, 0.1, "90°", color=MUTED, fontsize=9)
     ax.axhline(0, color=MUTED, lw=0.7); ax.axvline(0, color=MUTED, lw=0.7)
     ax.text(0.68, -0.07, "$x$", color=MUTED); ax.text(0.02, 0.7, "$y$", color=MUTED)
@@ -522,8 +513,7 @@ def _():
     for k, (x, y) in pos.items():
         ax.add_patch(Circle((x, y), rad[k], fc=ACC if k == "C" else TEAL, alpha=0.85, ec="white"))
         big = rad[k] > 0.3
-        ax.text(x if big else x - 0.25, y + 0.03 if big else y - 0.32, f"{k}\n{pr[k]:.2f}" if big else f"{k}: {pr[k]:.4f}", ha="center", va="center",
-                color="white" if big else INK, fontsize=11 if big else 9.5)
+        ax.text(x if big else x - 0.3, y + 0.03 if big else y, k, ha="center", va="center", color="white" if big else INK, fontsize=13 if big else 11)
     for a_, b_ in (("A", "B"), ("A", "C"), ("B", "C"), ("C", "A"), ("D", "C")):
         p, q = np.array(pos[a_]), np.array(pos[b_]); dv = (q - p) / np.linalg.norm(q - p)
         nrm = np.array([-dv[1], dv[0]]) * (0.09 if (a_, b_) in (("A", "C"), ("C", "A")) else 0)
@@ -533,7 +523,7 @@ def _():
     x = np.linalg.solve(np.eye(4) - d * L, np.full(4, (1 - d) / 4)); v = np.array([0, 0, 0, 1.]); dist = []
     for _k in range(16): dist.append(np.abs(v - x).sum()); v = G @ v
     ins = f.add_axes([0.67, 0.18, 0.31, 0.62]); ins.semilogy(dist, "o-", color=INK, ms=3.5, lw=1.2, label="surfer starting on D")
-    ins.semilogy(np.arange(16), dist[2] * 0.601 ** (np.arange(16) - 2), color=ACC, ls="--", lw=1.1, label=r"$0.601^k$ (slope $|\lambda|$)")
+    ins.semilogy(np.arange(16), dist[2] * 0.601 ** (np.arange(16) - 2), color=ACC, ls="--", lw=1.1, label=r"constant factor per click: $|\lambda|$")
     ins.set_xlabel("clicks $k$"); ins.set_ylabel("distance to the steady state")
     ins.legend(frameon=False, fontsize=9); ins.set_title("Convergence", color=INK, fontsize=11)
     save(f, "w09-p1")
@@ -543,11 +533,11 @@ def _():
     f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.6), gridspec_kw={"width_ratios": [1, 1.2]})
     phi = (1 + np.sqrt(5)) / 2; ang = 2 * np.pi * (1 - 1 / phi); k = np.arange(1, 501)
     a1.scatter(np.sqrt(k) * np.cos(k * ang), np.sqrt(k) * np.sin(k * ang), s=10 + 0.03 * k, color=GOLD, edgecolor="#8a6a1f", lw=0.4)
-    a1.set_aspect("equal"); a1.axis("off"); a1.set_title("500 seeds, turned by 137.5° each", color=INK, fontsize=11)
+    a1.set_aspect("equal"); a1.axis("off"); a1.set_title("500 seeds, each turned by the same angle", color=INK, fontsize=11)
     F = [1, 1]
     while len(F) < 16: F.append(F[-1] + F[-2])
     rat = [F[i + 1] / F[i] for i in range(15)]
-    a2.plot(range(1, 16), rat, "o-", color=TEAL, lw=1.6); a2.axhline(phi, color=ACC, ls="--"); a2.text(10, phi + 0.05, r"$\varphi\approx1.618$", color=ACC, fontsize=11)
+    a2.plot(range(1, 16), rat, "o-", color=TEAL, lw=1.6); a2.axhline(phi, color=ACC, ls="--"); a2.text(10, phi + 0.05, r"the dominant eigenvalue $\varphi$", color=ACC, fontsize=11)
     a2.set_xlabel("$n$"); a2.set_ylabel("$F_{n+1}/F_n$"); a2.set_ylim(0.9, 2.1); a2.set_title("Ratios approach the dominant eigenvalue", color=INK, fontsize=11)
     save(f, "w09-p2")
 
@@ -557,10 +547,7 @@ def _():
     k = np.linspace(0, 150, 600); l1, l2 = 98 / 99, 21 / 22
     m = l1 ** k; h = 2 / 7 * (l1 ** k - l2 ** k)
     ax.plot(k, m, color=TEAL, lw=2.2, label="Lake Michigan, $m_k$"); ax.plot(k, h, color=ACC, lw=2.2, label="Lake Huron, $h_k$")
-    ax.plot(k, 2 / 7 * m, color=MUTED, ls="--", lw=1, label=r"$\frac{2}{7}m_k$ (slow eigenvector's ratio)")
-    kp = 41.855; hp = 2 / 7 * (l1 ** kp - l2 ** kp)
-    ax.plot([kp], [hp], "o", color=ACC); ax.annotate(f"peak: $k\\approx41.9$, $h\\approx{hp:.3f}$", (kp, hp), (55, 0.33), color=ACC, arrowprops=dict(arrowstyle="->", color=ACC))
-    ax.plot([20], [2 / 7 * (l1 ** 20 - l2 ** 20)], "s", color=INK, ms=5); ax.text(21, 0.075, "$h_{20}\\approx0.121$", color=INK, fontsize=9.5)
+    ax.text(100, 0.13, "after the fast mode fades,\n$h_k$ follows $m_k$ at a fixed ratio", color=ACC, fontsize=9.5)
     ax.set_xlabel("years after the pollutant enters Lake Michigan"); ax.set_ylabel("fraction of the initial amount")
     ax.set_xlim(0, 150); ax.set_ylim(0, 1.02); ax.legend(frameon=False, fontsize=9.5)
     save(f, "w09-p3")
@@ -572,7 +559,7 @@ def _():
     names = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn"]
     a = np.array([57.9, 108.2, 149.6, 228.0, 778.5, 1432.0]); T = np.array([88.0, 224.7, 365.2, 687.0, 4331, 10747])
     x, y = np.log10(a), np.log10(T); m, c = np.polyfit(x, y, 1)
-    xx = np.linspace(1.6, 3.6, 50); ax.plot(xx, m * xx + c, color=TEAL, lw=1.8, label=f"least squares: slope {m:.3f}, intercept {c:.3f}")
+    xx = np.linspace(1.6, 3.6, 50); ax.plot(xx, m * xx + c, color=TEAL, lw=1.8, label="least-squares line $y=mx+c$")
     ax.plot(x, y, "o", color=INK, ms=7, label="six classical planets")
     for xi, yi, nm in zip(x, y, names): ax.text(xi + 0.04, yi - 0.13, nm, color=INK, fontsize=9.5)
     ax.plot([np.log10(2867.0)], [np.log10(30589)], "*", color=ACC, ms=14, label="Uranus (not used in the fit)")
@@ -587,38 +574,35 @@ def _():
     yv = np.array([16.5, 17.1, 19.5, 23.0, 26.3, 28.3, 28.9, 28.7, 27.9, 25.7, 22.2, 18.2]); k = np.arange(12)
     c = np.cos(2 * np.pi * k / 12); s = np.sin(2 * np.pi * k / 12); a0, a1, b1 = yv.mean(), yv @ c / 6, yv @ s / 6
     t = np.linspace(-0.3, 11.6, 400); fit = a0 + a1 * np.cos(2 * np.pi * t / 12) + b1 * np.sin(2 * np.pi * t / 12)
-    ax.plot(t, fit, color=TEAL, lw=2, label=f"fit: {a0:.2f} − {-a1:.2f} c − {-b1:.2f} s".replace(" c ", " $\\mathbf{{c}}$ ").replace(" s", " $\\mathbf{{s}}$"))
+    ax.plot(t, fit, color=TEAL, lw=2, label=r"least-squares fit $a_0\mathbf{1}+a_1\mathbf{c}+b_1\mathbf{s}$")
     fk = a0 + a1 * c + b1 * s
     for ki in k: ax.plot([ki, ki], [fk[ki], yv[ki]], color=ACC, lw=1.4)
     ax.plot(k, yv, "o", color=INK, ms=6, label="monthly normals, 1991–2020")
-    ax.axhline(a0, color=MUTED, ls="--", lw=0.9); ax.text(-0.2, a0 + 0.3, f"mean {a0:.1f} °C", color=MUTED, fontsize=9.5)
-    ax.axvline(6.36, color=ACC, ls=":", lw=1); ax.text(6.45, 17.2, "peak $k\\approx6.36$", color=ACC, fontsize=9.5)
+    ax.axhline(a0, color=MUTED, ls="--", lw=0.9); ax.text(-0.2, a0 + 0.3, "mean of the twelve months", color=MUTED, fontsize=9.5)
     ax.set_xticks(k); ax.set_xticklabels(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
     ax.set_ylabel("mean temperature (°C)"); ax.set_ylim(15, 31.5); ax.legend(frameon=False, fontsize=9.5, loc="upper left")
     save(f, "w10-p2")
 
 @fig("w10-p3")
 def _():
-    f, ax = plt.subplots(figsize=(10, 5))
-    SC = 2.0
-    r = {k_: SC * v for k_, v in {"ARG": 0.75, "POL": 0.0, "MEX": -0.25, "KSA": -0.5}.items()}
-    ax.plot([-0.6 * SC, 0.85 * SC], [7, 7], color=MUTED, lw=1)
-    for k_, v in r.items():
-        ax.plot([v], [7], "o", color=INK, ms=9)
-        ax.text(v, 7.3, f"{k_}\n{v / SC:+.2f}".replace("+0.00", "0").replace("-", "−"), ha="center", va="bottom", fontsize=10, color=INK)
-    ax.text(-0.6 * SC, 8.55, "least-squares ratings (goals), with $\\sum r_i=0$", color=MUTED, fontsize=9.5)
-    games = [("Argentina–Saudi Arabia, 1–2", "ARG", "KSA", -1), ("Mexico–Poland, 0–0", "MEX", "POL", 0), ("Poland–Saudi Arabia, 2–0", "POL", "KSA", 2),
-             ("Argentina–Mexico, 2–0", "ARG", "MEX", 2), ("Argentina–Poland, 2–0", "ARG", "POL", 2), ("Mexico–Saudi Arabia, 2–1", "MEX", "KSA", 1)]
-    for i, (lab, a_, b_, gd) in enumerate(games):
-        y = 5.6 - i; hi = i == 0; col = ACC if hi else TEAL
-        ax.plot([r[b_], r[a_]], [y, y], color=col, lw=3 if hi else 2, solid_capstyle="round")
-        ax.plot([r[a_], r[b_]], [y, y], "o", color=col, ms=6)
-        ax.text(-0.62 * SC, y, lab, ha="right", va="center", fontsize=10, color=INK)
-        pred = (r[a_] - r[b_]) / SC
-        ax.text(0.92 * SC, y, f"actual {gd:+d}, predicted {pred:+.2f}, residual {gd - pred:+.2f}".replace("actual +0,", "actual 0,").replace("-", "−"), va="center", fontsize=9.5,
-                color=ACC if hi else INK, weight="bold" if hi else "normal")
-    ax.text(-0.62 * SC, -0.3, "each segment joins the two teams’ ratings; predicted difference = first team’s rating minus second’s", ha="left", color=MUTED, fontsize=9)
-    ax.set_xlim(-3.3, 3.9); ax.set_ylim(-0.7, 9.0); ax.axis("off")
+    f, ax = plt.subplots(figsize=(8, 6))
+    pos = {"ARG": (-1.6, 1.2), "POL": (1.6, 1.2), "MEX": (1.6, -1.2), "KSA": (-1.6, -1.2)}
+    names = {"ARG": "Argentina", "POL": "Poland", "MEX": "Mexico", "KSA": "Saudi Arabia"}
+    games = [("ARG", "KSA", "1–2"), ("MEX", "POL", "0–0"), ("POL", "KSA", "2–0"), ("ARG", "MEX", "2–0"), ("ARG", "POL", "2–0"), ("MEX", "KSA", "2–1")]
+    for a_, b_, score in games:
+        p, q = np.array(pos[a_]), np.array(pos[b_]); hi = (a_, b_) == ("ARG", "KSA")
+        ax.plot(*np.column_stack([p, q]), color=ACC if hi else TEAL, lw=2.6 if hi else 1.6, zorder=1)
+        mid = (p + q) / 2
+        if (a_, b_) == ("POL", "KSA"): mid = mid + np.array([0.45, 0.35])
+        if (a_, b_) == ("ARG", "MEX"): mid = mid + np.array([-0.45, 0.35])
+        ax.text(*mid, f"{a_}–{b_}\n{score}", ha="center", va="center", fontsize=10, color=ACC if hi else INK,
+                bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none"), zorder=3)
+    for k_, (x, y) in pos.items():
+        ax.add_patch(Circle((x, y), 0.42, fc=LIGHT, ec=TEAL, lw=1.6, zorder=2))
+        ax.text(x, y + 0.02, f"$r_{{\\mathrm{{{k_}}}}}$", ha="center", va="center", fontsize=13, color=INK, zorder=4)
+        ax.text(x, y + (0.62 if y > 0 else -0.62), names[k_], ha="center", va="center", fontsize=10.5, color=INK)
+    ax.text(0, -2.35, "each game: $r_i-r_j\\approx$ goals of $i$ minus goals of $j$ (scores listed first team first)", ha="center", fontsize=10, color=MUTED)
+    ax.set_xlim(-2.6, 2.6); ax.set_ylim(-2.6, 2.1); ax.set_aspect("equal"); ax.axis("off")
     save(f, "w10-p3")
 
 if __name__ == "__main__":
