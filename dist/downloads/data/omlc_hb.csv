@@ -1,0 +1,6 @@
+# Tabulated molar extinction coefficient for hemoglobin in water (Oregon Medical Laser Center),https://omlc.org/spectra/hemoglobin/summary.html
+Quantity,Published value
+660 nm: HbO2 / Hb,319.6 / 3226.56 cm⁻¹/M
+800 nm: HbO2 / Hb,816 / 761.72 cm⁻¹/M
+940 nm: HbO2 / Hb,1214 / 693.44 cm⁻¹/M
+Gram molecular weight of hemoglobin,"64,500 g/mole"

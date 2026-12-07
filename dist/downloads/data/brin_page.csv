@@ -1,0 +1,6 @@
+"# The anatomy of a large-scale hypertextual Web search engine (S. Brin and L. Page, Stanford University, 1998)",http://infolab.stanford.edu/~backrub/google.html
+Quantity,Published value
+PageRank of page A,PR(A) = (1-d) + d (PR(T1)/C(T1) + ... + PR(Tn)/C(Tn))
+Damping factor,We usually set d to 0.85
+Interpretation,The probability that the random surfer visits a page is its PageRank
+Computation,"PageRank can be calculated using a simple iterative algorithm, and corresponds to the principal eigenvector of the normalized link matrix of the web"

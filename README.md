@@ -1,0 +1,58 @@
+# The World in Rows and Columns — Math 21 application worksheets website
+
+Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax and MathLive keep their own licenses (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
+
+A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–10: 27 problems, 81 final-answer checks, two hints per part, complete solutions, discussion prompts, one model figure per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
+
+| Week | Topic | Problems |
+|---|---|---|
+| 2 | Linear systems, row reduction, free variables | Fertilizer blend for rice (Tamil Nadu) · Balancing jet fuel combustion (ICAO) · Nile flows from the Sudd to Dongola |
+| 3 | Linear combinations, span, independence | Paris 2024 medals · Hydrogen from natural gas · Loma Prieta slip in the fault plane |
+| 4 | Linear transformations and their matrices | sRGB to XYZ and luminance · ALMA's local frame (Chile) · Jaipur's Samrat Yantra shadow |
+| 5 | Matrix algebra and inverses | Oral rehydration salts · Bradford color adaptation · Why CT needs more than rows and columns (London) |
+| 6 | Determinants, volume, Cramer's rule | Naica gypsum unit cell (Mexico) · Pulse oximetry · The Polynesian Triangle |
+| 7 | Subspaces, bases, rank, coordinates | Hamming's code (Bell Labs) · Monterey tides · The Antarctic ozone cycle |
+| 8 | Eigenvalues and eigenvectors | Vibrations of CO₂ · Loggerhead turtles · Iceland spar |
+| 9 | Diagonalization, dynamical systems, Markov chains | PageRank · Manchester's sunflowers · Pollution in Lakes Michigan and Huron |
+| 10 | Orthogonality and least squares | Kepler's third law · Hong Kong's seasonal cycle · Ratings for 2022 World Cup Group C (Qatar) |
+
+## Host on GitHub Pages
+
+Follow [the GitHub Pages setup guide](GITHUB_PAGES.md). The included workflow validates the site and publishes only `dist/`.
+
+## Open it locally
+
+Open [the website](dist/index.html) in a browser, or serve it so progress is shared between pages:
+
+```sh
+python3 serve.py --open
+```
+
+## Student tools
+
+The answer checker, hints, solutions, and local progress work exactly as in the Math 23B site. Progress is stored under its own key (`math21-rows-columns-v1`), so sibling sites do not overwrite each other on the same `github.io` origin. A few answers are checked to a stated precision (one or three decimal places, or the nearest hundred); each such box says so. Multiple-choice parts are graded by the option chosen.
+
+## Source and rebuild
+
+Everything is generated from the week modules in `source/content/` (one Python file per week plus `sources.py`):
+
+```sh
+python3 source/build_all.py   # math check, figures, map, pages, PDFs, and every validator
+```
+
+or step by step:
+
+```sh
+python3 source/validate_math.py     # every checked answer re-derived independently in SymPy, plus numbers quoted in the prose
+python3 source/make_figures.py      # one model figure per problem (Matplotlib)
+python3 source/make_map.py          # home-page map (needs pyshp and the Natural Earth file bundled with geopandas 0.14)
+python3 source/build.py             # workbook.json, dist/ pages, CSVs, DATA_SOURCES.md, SKILL_COVERAGE.md
+python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX
+python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_math_check.py
+```
+
+Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib, and pyshp; XeLaTeX with fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
+
+## Not included (compared with the Math 23B site)
+
+Photographs, YouTube video cards, picture hints, and whiteboard-kit images were not made for this first version: the build environment could not download images or confirm videos. The code paths for videos are still in `app.js`, and the playbook explains how to add them.

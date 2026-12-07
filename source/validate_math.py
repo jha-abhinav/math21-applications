@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+"""Independent SymPy derivation of every checked answer.
+
+Each derivation starts from the model in the problem (not from the expected string) and is
+compared with the expected string as the site's answer checker would read it. Sanity checks
+(model values against published values) are asserted too.
+"""
+import sys, re
+from pathlib import Path
+from sympy import (symbols, sqrt, pi, exp, log, sin, cos, tan, asin, acos, atan, Rational as Q, Matrix,
+                   diff, integrate, solve, oo, N, simplify, sympify, nsimplify)
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "content"))
+from importlib import import_module
+
+x, y, z, r, th, s, t = symbols("x y z r theta s t", real=True)
+deg = pi / 180
+D = {}  # id -> derived value (number, list, or choice index)
+
+# ---------------------------------------------------------------- Week 2
+from sympy import Poly, atan2, Eq, linsolve, eye, ones, zeros, nsolve, im, re as re_, Abs, Float
+import itertools, math
+u_, d_, m_, c_ = symbols("u d m c")
+sol = solve([Q(46, 100)*u_ + Q(18, 100)*d_ + Q(10, 100)*c_ - 150, Q(46, 100)*d_ + Q(26, 100)*c_ - 50,
+             Q(60, 100)*m_ + Q(26, 100)*c_ - 50], [u_, d_, m_], dict=True)[0]
+D["w02-p1-a"] = sol[u_].subs(c_, 0)
+D["w02-p1-b"] = sol[d_].subs(c_, 100)
+roots = [solve(sol[k], c_)[0] for k in (u_, d_, m_) if solve(sol[k], c_) and solve(sol[k], c_)[0] > 0]
+D["w02-p1-c"] = min(roots)
+assert sol[u_].subs(c_, D["w02-p1-c"]) > 0
+A2 = Matrix([[12, 0, -1, 0], [26, 0, 0, -2], [0, 2, -2, -1]])
+ns = A2.nullspace()[0]; ns = ns / min(abs(v) for v in ns if v != 0)
+from sympy import ilcm, fraction
+lcm_den = ilcm(*[fraction(v)[1] for v in ns]); ns = ns * lcm_den
+assert all(v.is_integer for v in ns) and len(A2.nullspace()) == 1
+D["w02-p2-a"] = ns[1]
+MC, MH, MO = Q(12011, 1000), Q(1008, 1000), Q(15999, 1000)
+Mfuel = 12*MC + 26*MH
+D["w02-p2-b"] = ns[2]*(MC + 2*MO) / (ns[0]*Mfuel)
+D["w02-p2-c"] = ns[1]*2*MO / (ns[0]*Mfuel)
+assert abs(N(D["w02-p2-b"]) - 3.157) / 3.157 < 0.02  # within 2% of ICAO's constant
+Lv, Sv, Ev = symbols("L S E")
+nile = solve([33.1 - Lv + Sv - 29.6, 29.6 + 50.1 + 10.6 - Ev - 82.7], [Lv, Ev], dict=True)[0]
+D["w02-p3-a"] = nile[Ev]
+D["w02-p3-b"] = solve(nile[Lv].subs(Sv, Sv) - 16.9, Sv)[0]
+D["w02-p3-c"] = (50.1 + 10.6) / 29.6
+assert abs(N(D["w02-p3-c"]) - 2) < 0.1  # FAO: about twice
+
+# ---------------------------------------------------------------- Week 3
+gV, sV, bV = Matrix([6, 529-6-18, 0, 18]), Matrix([0, 525-18, 0, 18]), Matrix([0, 0, 455-18, 18])
+AM = Matrix.hstack(gV, sV, bV)
+D["w03-p1-a"] = (AM*Matrix([100, 100, 100]))[1] / 1000
+stock = Matrix([1800, 308670, 157320, 17460])
+xs = (AM.T*AM).solve(AM.T*stock); assert AM*xs == stock
+D["w03-p1-b"] = xs[1]
+stock2 = Matrix([1800, 308670, 157320, 17000])
+D["w03-p1-c"] = 1 if Matrix.hstack(AM, stock2).rank() > AM.rank() else 0
+r1 = Matrix([-1, -1, 1, 3, 0, 0]); r2 = Matrix([0, -1, -1, 1, 1, 0]); r3 = Matrix([-1, 0, 1, 2, 0, Q(-1, 2)])
+v32 = r3 + r2
+D["w03-p2-a"] = v32[3] / (-v32[0])
+v12 = r1 + r2
+D["w03-p2-b"] = v12[4]*(MC + 2*MO) / (v12[3]*2*MH)
+D["w03-p2-c"] = Matrix.hstack(r1, r2, r3, r1 + r2, r3 + r2, r1 - r3).rank()
+assert -3*r1 + r2 + 4*r3 == Matrix([-1, 2, 0, 0, 1, -2])  # discussion: combustion is in the span
+sdir = Matrix([sin(130*deg), cos(130*deg), 0])
+hdip = Matrix([sin(220*deg), cos(220*deg), 0])
+updip = -(cos(70*deg)*hdip + sin(70*deg)*Matrix([0, 0, -1]))
+assert abs(N(sdir.dot(updip))) < 1e-12 and abs(N(updip.norm()) - 1) < 1e-12
+wv = -Q(16, 10)*sdir + Q(12, 10)*updip
+D["w03-p3-a"] = wv[1]
+D["w03-p3-b"] = wv[2]
+D["w03-p3-c"] = atan2(wv.dot(updip), wv.dot(sdir)) / deg
+assert abs(N(D["w03-p3-c"]) - 140) < 5 and abs(N(wv.norm()) - 2) < 1e-12
+
+# ---------------------------------------------------------------- Week 4
+Mx = Matrix([[Q(506752, 1228815), Q(87881, 245763), Q(12673, 70218)],
+             [Q(87098, 409605), Q(175762, 245763), Q(12673, 175545)],
+             [Q(7918, 409605), Q(87881, 737289), Q(1001167, 1053270)]])
+white = Mx*Matrix([1, 1, 1])
+assert abs(N(white[0]) - 0.3127/0.3290) < 1e-6 and abs(N(white[2]) - (1-0.3127-0.3290)/0.3290) < 1e-6
+D["w04-p1-a"] = white[0]
+D["w04-p1-b"] = (Mx*Matrix([Q(8, 10), Q(4, 10), Q(1, 10)]))[1]
+bb = symbols("bb")
+D["w04-p1-c"] = solve((Mx[1, :]*Matrix([Q(1, 10), Q(-5, 100), bb]))[0], bb)[0]
+ph, la = -23.029*deg, -67.755*deg
+Rm = Matrix([[-sin(la), cos(la), 0], [-sin(ph)*cos(la), -sin(ph)*sin(la), cos(ph)], [cos(ph)*cos(la), cos(ph)*sin(la), sin(ph)]])
+assert max(abs(N(v)) for v in (Rm*Rm.T - eye(3))) < 1e-12
+D["w04-p2-a"] = (Rm.T*Matrix([0, 1, 0]))[2]
+D["w04-p2-b"] = 16*(Rm.T*Matrix([1, 0, 0]))[0]
+R3 = Matrix([[-sin(la), cos(la), 0], [-cos(la), -sin(la), 0], [0, 0, 1]])
+R1 = Matrix([[1, 0, 0], [0, sin(ph), cos(ph)], [0, -cos(ph), sin(ph)]])
+assert max(abs(N(v)) for v in (R1*R3 - Rm)) < 1e-12
+D["w04-p2-c"] = (R1*R3)[1, 0]
+phj, H = Q(26925, 1000)*deg, pi/4
+sun = Matrix([-sin(H), -sin(phj)*cos(H), cos(phj)*cos(H)])
+Pm = eye(3) - sun*Matrix([[0, 0, 1]])/sun[2]
+assert max(abs(N(v)) for v in (Pm*Pm - Pm)) < 1e-12 and max(abs(N(v)) for v in Pm*sun) < 1e-12
+D["w04-p3-a"] = Pm[0, 2]
+D["w04-p3-b"] = (Pm*Matrix([0, sqrt(Q(501, 10)**2 - Q(226, 10)**2), Q(191, 10)]))[0]
+gimg = Pm*Matrix([0, cos(phj), sin(phj)])
+D["w04-p3-c"] = atan(gimg[0]/gimg[1]) / deg
+assert abs(N(asin(Q(226, 10)/Q(501, 10))/deg) - 26.925) < 0.2  # gnomon edge matches latitude
+
+# ---------------------------------------------------------------- Week 5
+Na_, Cl_, K_ = Q(22990, 1000), Q(3545, 100), Q(39098, 1000)
+mNaCl, mKCl = Na_ + Cl_, K_ + Cl_
+mglu = 6*MC + 12*MH + 6*MO; mcit = 3*Na_ + 6*MC + 9*MH + 9*MO
+Aors = Matrix([[1000/mNaCl, 0, 3000/mcit, 0], [1000/mNaCl, 1000/mKCl, 0, 0], [0, 1000/mKCl, 0, 0],
+               [0, 0, 1000/mcit, 0], [0, 0, 0, 1000/mglu]])
+recipe = Matrix([Q(26, 10), Q(15, 10), Q(29, 10), Q(135, 10)])
+ions = Aors*recipe
+D["w05-p1-a"] = ions[0]
+A4 = Aors.extract([0, 2, 3, 4], [0, 1, 2, 3]); gexact = A4.solve(Matrix([75, 20, 10, 75]))
+D["w05-p1-b"] = gexact[0]
+assert (Aors*gexact)[1] == 65  # chloride follows from charge balance
+D["w05-p1-c"] = sum(ions)
+Ab = Matrix([[1.0479297925449969, 0.022946870601609652, -0.05019226628920524],
+             [0.02962780877005599, 0.9904344267538799, -0.017073799063418826],
+             [-0.009243040646204504, 0.015055191490298152, 0.7518742814281371]])
+Bb = Matrix([[0.955473421488075, -0.02309845494876471, 0.06325924320057072],
+             [-0.0283697093338637, 1.0099953980813041, 0.021041441191917323],
+             [0.012314014864481998, -0.020507649298898964, 1.330365926242124]])
+w65 = Matrix([Q(3127, 3290), 1, Q(1 * 10000 - 3127 - 3290, 3290)])
+D["w05-p2-a"] = (Ab*w65)[2]
+assert abs(N((Ab*w65)[2]) - (1 - 0.3457 - 0.3585)/0.3585) < 1e-6
+D["w05-p2-b"] = (Ab*Mx)[0, 1]
+assert max(abs(N(v)) for v in (Bb*Ab - eye(3))) < 1e-9
+D["w05-p2-c"] = Ab.inv()[0, 0]
+Sct = Matrix([[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1]])
+D["w05-p3-a"] = Sct.rank()
+nul = Sct.nullspace(); assert len(nul) == 1
+opts = [Matrix([1, 1, 1, 1]), Matrix([1, 1, -1, -1]), Matrix([1, -1, -1, 1])]
+D["w05-p3-b"] = [i for i, o in enumerate(opts) if Matrix.hstack(nul[0], o).rank() == 1][0]
+Sfull = Sct.col_join(Matrix([[sqrt(2), 0, 0, sqrt(2)]]))
+meas = Matrix([Q(38, 100), Q(59, 100), Q(38, 100), Q(59, 100), Q(59, 100)*sqrt(2)])
+mus = (Sfull.T*Sfull).solve(Sfull.T*meas); assert Sfull.rank() == 4
+D["w05-p3-c"] = simplify(mus[3])
+
+# ---------------------------------------------------------------- Week 6
+ag, bg, cg, beta = Q(5670, 1000), Q(15201, 1000), Q(6533, 1000), Q(11860, 100)*deg
+cell = Matrix.hstack(Matrix([ag, 0, 0]), Matrix([0, bg, 0]), Matrix([cg*cos(beta), 0, cg*sin(beta)]))
+D["w06-p1-a"] = abs(cell.det())
+assert abs(N(D["w06-p1-a"]) - 494.4) < 0.1
+Mgyp = Q(40078, 1000) + Q(3206, 100) + 4*MO + 2*(2*MH + MO)
+D["w06-p1-b"] = 4*Mgyp / (Q(602214076, 10**8)*10**23 * D["w06-p1-a"] * Q(1, 10**24))
+assert abs(N(D["w06-p1-b"]) - 2.31) < 0.01
+cprime = cell[:, 2] + 2*cell[:, 0]
+assert abs(N(abs(Matrix.hstack(cell[:, 0], cell[:, 1], cprime).det()) - D["w06-p1-a"])) < 1e-9
+D["w06-p1-c"] = atan2(cprime[2], cprime[0]) / deg
+E2 = Matrix([[Q(3196, 10), Q(322656, 100)], [1214, Q(69344, 100)]])
+D["w06-p2-a"] = E2.det() / 10**6
+bvec = Matrix([Q(946, 1000), Q(2787, 1000)])
+xO = Matrix.hstack(bvec, E2[:, 1]).det()/E2.det(); xD = Matrix.hstack(E2[:, 0], bvec).det()/E2.det()
+assert E2*Matrix([xO, xD]) == bvec
+D["w06-p2-b"] = 1000*xO
+D["w06-p2-c"] = 100*xO/(xO + xD)
+assert abs(N(Matrix([[816, Q(76172, 100)], [1214, Q(69344, 100)]]).det()/E2.det()) - 0.097) < 0.002  # ten times smaller
+def unit(lat, lon): return Matrix([cos(lat*deg)*cos(lon*deg), cos(lat*deg)*sin(lon*deg), sin(lat*deg)])
+hv, rv, av = unit(21.300, -157.850), unit(-27.133, -109.417), unit(-36.8492, 174.7653)
+Dpol = Matrix.hstack(hv, rv, av).det()
+D["w06-p3-a"] = Dpol
+Om = 2*atan(abs(Dpol)/(1 + hv.dot(rv) + rv.dot(av) + av.dot(hv)))
+D["w06-p3-b"] = Om*6371**2/10**6
+D["w06-p3-c"] = 100*Om/(4*pi)
+
+# ---------------------------------------------------------------- Week 7
+Hm = [[1, 0, 1, 0, 1, 0, 1], [0, 1, 1, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1, 1]]
+code = [w for w in itertools.product([0, 1], repeat=7) if all(sum(a*b for a, b in zip(row, w)) % 2 == 0 for row in Hm)]
+assert (0, 1, 1, 1, 1, 0, 0) in code
+D["w07-p1-c"] = len(code)
+D["w07-p1-a"] = 7 - int(math.log2(len(code)))
+recv = (0, 1, 1, 1, 1, 1, 0)
+syn = [sum(a*b for a, b in zip(row, recv)) % 2 for row in Hm]
+D["w07-p1-b"] = syn[0] + 2*syn[1] + 4*syn[2]
+speeds = [28.984104, 30.0, 28.43973, 15.041069, 13.943035, 14.958931]
+import random
+random.seed(7)
+ts = [random.uniform(0, 400) for _ in range(30)]
+import numpy as np
+Fm = np.array([[f(math.radians(w*t_)) for w in speeds for f in (math.cos, math.sin)] for t_ in ts])
+sv = np.linalg.svd(Fm, compute_uv=False)
+assert sv[-1] / sv[0] > 1e-3  # well separated from rank deficiency
+D["w07-p2-a"] = int(np.linalg.matrix_rank(Fm))
+D["w07-p2-b"] = Q(491, 1000)*cos(Q(3094, 10)*deg)
+def tide(t_): return Q(491, 1000)*cos((Q(28984104, 10**6)*t_ - Q(3094, 10))*deg) + Q(366, 1000)*cos((Q(15041069, 10**6)*t_ - Q(993, 10))*deg)
+D["w07-p2-c"] = tide(12)
+Ncl = Matrix([[0, 1, 1, -1], [-2, 0, 0, 1], [1, -1, 0, 0], [0, 1, -1, 0]])
+nv = Ncl.nullspace(); assert len(nv) == 1; nv = nv[0] / nv[0][0]
+D["w07-p3-a"] = nv[3]
+Nfull = Ncl.col_join(Matrix([[0, 0, 0, -1], [0, 0, 1, 1]]))
+net = Nfull*nv
+assert list(net[:4]) == [0, 0, 0, 0] and net[4] == -2 and net[5] == 3
+D["w07-p3-b"] = net[5] / (-net[4])
+D["w07-p3-c"] = Ncl.rank()
+assert Matrix([[1, 1, 2, 1, 0, 0]])*Nfull == zeros(1, 4) and Matrix([[0, 1, 2, 2, 3, 2]])*Nfull == zeros(1, 4)
+
+# ---------------------------------------------------------------- Week 8
+kk, mo, mc_ = symbols("k m_O m_C", positive=True)
+Kc = kk*Matrix([[1, -1, 0], [-1, 2, -1], [0, -1, 1]]); Mm = Matrix.diag(mo, mc_, mo)
+Aco2 = Mm.inv()*Kc
+evs = sorted([simplify(e) for e in Aco2.eigenvals()], key=lambda e: N(e.subs({kk: 1, mo: 16, mc_: 12})))
+assert simplify(evs[0]) == 0
+ratio = sqrt(evs[2]/evs[1]).subs({mo: MO, mc_: MC})
+D["w08-p1-a"] = ratio
+cvar = symbols("cvar")
+vec = Matrix([1, cvar, 1])
+D["w08-p1-b"] = solve((Aco2*vec - evs[2]*vec)[0], cvar)[0].subs({mo: MO, mc_: MC})
+D["w08-p1-c"] = 1333*ratio
+At = Matrix([[0, 0, 0, Q(4665, 1000), Q(61896, 1000)], [Q(675, 1000), Q(703, 1000), 0, 0, 0], [0, Q(47, 1000), Q(657, 1000), 0, 0],
+             [0, 0, Q(19, 1000), Q(682, 1000), 0], [0, 0, 0, Q(61, 1000), Q(8091, 10000)]])
+wst = Matrix([Q(2385, 10000), Q(6478, 10000), Q(1033, 10000), Q(73, 10000), Q(31, 10000)])
+D["w08-p2-a"] = (At*wst)[1]/wst[1]
+lam_ = symbols("lam_")
+cp = At.charpoly(lam_).as_expr()
+real_roots = [rt for rt in Poly(cp, lam_).nroots(n=30) if abs(im(rt)) < 1e-25]
+lamv = max(real_roots)
+assert abs(lamv - 0.95158) < 1e-5
+D["w08-p2-b"] = 100*(1 - lamv)
+D["w08-p2-c"] = log(Q(1, 2))/log(lamv)
+vdom = (At - lamv*eye(5))[:4, :].nullspace(simplify=False)[0] if False else None
+import numpy as np
+ev_, evec_ = np.linalg.eig(np.array(At.evalf(), dtype=float))
+k_ = int(np.argmax(ev_.real)); vd = np.abs(evec_[:, k_].real); vd = vd/vd.sum()
+assert max(abs(vd - np.array([0.2385, 0.6478, 0.1033, 0.0073, 0.0031]))) < 2e-4  # Table 3 of Crowder et al.
+Ecal = Matrix([[Q(23434, 10000), Q(-2342, 10000)], [Q(-2342, 10000), Q(26138, 10000)]])
+ecs = sorted(Ecal.eigenvals().keys(), key=lambda e: N(e))
+D["w08-p3-a"] = ecs[1]
+v2 = (Ecal - ecs[0]*eye(2)).nullspace()[0]
+ang = atan2(v2[1], v2[0]) / deg
+D["w08-p3-b"] = ang if N(ang) >= 0 else ang + 180
+D["w08-p3-c"] = sqrt(ecs[1]) - sqrt(ecs[0])
+assert abs(N(sqrt(ecs[1])) - 1.658) < 0.001 and abs(N(sqrt(ecs[0])) - 1.486) < 0.001
+
+# ---------------------------------------------------------------- Week 9
+dd = Q(85, 100)
+Lk = Matrix([[0, 0, 1, 0], [Q(1, 2), 0, 0, 0], [Q(1, 2), 1, 0, 1], [0, 0, 0, 0]])
+prv = (eye(4) - dd*Lk).solve(ones(4, 1)*(1 - dd)/4)
+assert sum(prv) == 1
+G = dd*Lk + (1 - dd)/4*ones(4, 4)
+assert G*prv == prv
+D["w09-p1-a"] = prv[2]
+D["w09-p1-b"] = prv[3]
+gev = [complex(e) for e in G.eigenvals(multiple=True)]
+D["w09-p1-c"] = max(abs(e) for e in gev if abs(e - 1) > 1e-9)
+Af = Matrix([[1, 1], [1, 0]])
+fe = sorted(Af.eigenvals().keys(), key=lambda e: -N(e))
+D["w09-p2-a"] = fe[0]
+fib = [1, 1]
+while len(fib) < 12: fib.append(fib[-1] + fib[-2])
+binet = simplify((fe[0]**12 - fe[1]**12)/sqrt(5)); assert binet == fib[11]
+D["w09-p2-b"] = binet
+D["w09-p2-c"] = 360*(1 - 1/fe[0])
+Agl = Matrix([[1 - Q(1, 99), 0], [Q(1, 99), 1 - Q(1, 22)]])
+vslow = (Agl - Q(98, 99)*eye(2)).nullspace()[0]
+D["w09-p3-a"] = vslow[1]/vslow[0]
+D["w09-p3-b"] = (Agl**20*Matrix([1, 0]))[1]
+kc = symbols("kc", positive=True)
+Pd, Dd = Agl.diagonalize()
+hk = (Pd*Matrix.diag(Dd[0, 0]**kc, Dd[1, 1]**kc)*Pd.inv()*Matrix([1, 0]))[1]
+D["w09-p3-c"] = nsolve(diff(hk, kc), kc, 40)
+
+# ---------------------------------------------------------------- Week 10
+apl = [Q(579, 10), Q(1082, 10), Q(1496, 10), Q(228), Q(7785, 10), Q(1432)]
+Tpl = [Q(88), Q(2247, 10), Q(3652, 10), Q(687), Q(4331), Q(10747)]
+Ak = Matrix([[log(a_)/log(10), 1] for a_ in apl]); yk = Matrix([log(T_)/log(10) for T_ in Tpl])
+coef = (Ak.T*Ak).solve(Ak.T*yk)
+D["w10-p1-a"] = coef[0]
+D["w10-p1-b"] = coef[1]
+D["w10-p1-c"] = 10**(coef[0]*log(Q(2867))/log(10) + coef[1])
+assert abs(N(coef[0]) - 1.5) < 0.01 and abs(N(D["w10-p1-c"])/30589 - 1) < 0.01
+yh = [Q(165, 10), Q(171, 10), Q(195, 10), Q(23), Q(263, 10), Q(283, 10), Q(289, 10), Q(287, 10), Q(279, 10), Q(257, 10), Q(222, 10), Q(182, 10)]
+cvec = Matrix([cos(2*pi*k_/12) for k_ in range(12)]); svec = Matrix([sin(2*pi*k_/12) for k_ in range(12)]); yv = Matrix(yh)
+assert simplify(cvec.dot(svec)) == 0 and simplify(cvec.dot(cvec)) == 6
+a1 = yv.dot(cvec)/cvec.dot(cvec); b1 = yv.dot(svec)/svec.dot(svec)
+D["w10-p2-a"] = a1
+D["w10-p2-b"] = sqrt(a1**2 + b1**2)
+th0 = atan2(b1, a1)
+D["w10-p2-c"] = (th0 if N(th0) >= 0 else th0 + 2*pi)*12/(2*pi)
+Amas = Matrix([[1, 0, 0, -1], [0, -1, 1, 0], [0, 1, 0, -1], [1, 0, -1, 0], [1, -1, 0, 0], [0, 0, 1, -1]])
+bmas = Matrix([1 - 2, 0 - 0, 2 - 0, 2 - 0, 2 - 0, 2 - 1])
+D["w10-p3-a"] = (Amas.T*Amas).rank()
+aug = (Amas.T*Amas).col_join(ones(1, 4)); rhs = (Amas.T*bmas).col_join(Matrix([0]))
+rat = (aug.T*aug).solve(aug.T*rhs)
+assert Amas.T*Amas*rat == Amas.T*bmas and sum(rat) == 0
+D["w10-p3-b"] = rat[0]
+D["w10-p3-c"] = bmas[0] - (Amas*rat)[0]
+
+def as_number(expr):
+    e = str(expr).replace("^", "**")
+    return N(sympify(e, locals={"log": log, "ln": log, "pi": pi, "e": exp(1), "sqrt": sqrt, "exp": exp,
+                                "asin": asin, "acos": acos, "atan": atan}), 15)
+
+# ---- Numbers quoted in solutions, hints, and discussions ----
+def prose_checks():
+    """Re-derive numbers stated in prose; each assert names the problem it belongs to."""
+    import math
+    import numpy as np
+    rad = math.radians
+    # W02-P1: u = 150000/529 + 2c/529; every blend weighs about 476 kg
+    cc = symbols("cc")
+    u_c = (150 - Q(18, 100)*(50 - Q(26, 100)*cc)/Q(46, 100) - Q(10, 100)*cc)/Q(46, 100)
+    assert simplify(u_c - (Q(150000, 529) + Q(2, 529)*cc)) == 0
+    tot = lambda c: float(u_c.subs(cc, c) + (50 - 0.26*c)/0.46 + (50 - 0.26*c)/0.60 + c)
+    assert 475.5 < tot(0) < 476.7 and 475.5 < tot(50/0.26) < 476.7
+    # W02-P2: 3.10 is 1.8% below 3.157; carbon fractions 86.2% and 84.6%; C12H24 gives 3.14, within 0.6%
+    co2 = 24*44.009/(2*170.340)
+    assert abs((3.157 - co2)/3.157*100 - 1.8) < 0.05 and abs(3.157*12.011/44.009 - 0.862) < 0.0005
+    assert abs(144.132/170.340 - 0.846) < 0.0005 and abs(37*31.998/340.680/0.231 - 15) < 0.1
+    c24 = 528.108/168.324; assert abs(c24 - 3.14) < 0.005 and (3.157 - c24)/3.157 < 0.0065
+    # W02-P3 discussion: Q = 16.1 gives L = 17.0, S = 13.5
+    assert abs(33.1 - 16.1 - 17.0) < 1e-9 and abs(29.6 - 16.1 - 13.5) < 1e-9
+    # W03-P3: normal vector and w.n = 0
+    sv = np.array([math.sin(rad(130)), math.cos(rad(130)), 0]); uv = np.array([-math.cos(rad(70))*math.sin(rad(220)), -math.cos(rad(70))*math.cos(rad(220)), math.sin(rad(70))])
+    nv = np.cross(sv, uv); assert np.allclose(nv, [-0.6040, -0.7198, 0.3420], atol=1e-4) and abs((-1.6*sv + 1.2*uv) @ nv) < 1e-12
+    # W04-P2: rows of R to four places; R3R1 entry (1,3) is 0.348
+    ph, la = rad(-23.029), rad(-67.755)
+    assert np.allclose([-math.sin(la), math.cos(la)], [0.9256, 0.3786], atol=5e-5)
+    assert np.allclose([math.cos(ph)*math.cos(la), math.cos(ph)*math.sin(la), math.sin(ph)], [0.3485, -0.8518, -0.3912], atol=1e-4)
+    assert abs(math.cos(la)*math.cos(ph) - 0.348) < 0.0005
+    # W04-P3: shadow north coordinate 54.41 m; arcsin(22.6/50.1) = 26.81 deg; 15:00 hour line 24.4 deg
+    phj = rad(26.925); s_ = np.array([-math.sin(rad(45)), -math.sin(phj)*math.cos(rad(45)), math.cos(phj)*math.cos(rad(45))])
+    assert abs(math.sqrt(50.1**2 - 22.6**2) - 19.1*s_[1]/s_[2] - 54.41) < 0.01 and abs(math.degrees(math.asin(22.6/50.1)) - 26.81) < 0.005
+    # W05-P1: published recipe moves each ion by less than 1.5% from its target
+    ions = [1000*2.6/58.44 + 3000*2.9/294.099, 1000*2.6/58.44 + 1000*1.5/74.548, 1000*1.5/74.548, 1000*2.9/294.099, 1000*13.5/180.156]
+    assert max(abs(i/t - 1) for i, t in zip(ions, [75, 65, 20, 10, 75])) < 0.015
+    # W05-P2: A w65 equals w50 to five places
+    Aw = np.array(N(Ab*w65), dtype=float).ravel(); assert np.allclose(Aw, [0.96430, 1.0, 0.82510], atol=5e-6)
+    # W06-P1: density about 0.1% above 2.31; c' = (8.213, 0, 5.736), |c'| = 10.017; 1.7e10 cells
+    rho = float(N(D["w06-p1-b"])); assert 0.0005 < rho/2.31 - 1 < 0.0015 and abs(1.1e11/6.533 - 1.68e10) < 1e8
+    # W06-P2: S moves by less than 0.01 percentage point because of rounding; 800/940 nm determinant
+    xs_ = np.linalg.solve(np.array([[319.6, 3226.56], [1214, 693.44]]), [0.946, 2.787]); assert abs(100*xs_[0]/xs_.sum() - 97) < 0.01
+    assert abs(816*693.44 - 761.72*1214 + 358881) < 1
+    # W06-P3: dot products; Wellington or Hawai'i Island change the area by a few percent
+    def unitv(la_, lo_): return np.array([math.cos(rad(la_))*math.cos(rad(lo_)), math.cos(rad(la_))*math.sin(rad(lo_)), math.sin(rad(la_))])
+    hh, rr, aa = unitv(21.300, -157.850), unitv(-27.133, -109.417), unitv(-36.8492, 174.7653)
+    assert np.allclose([hh @ rr, rr @ aa, aa @ hh], [0.3845, 0.4480, 0.4442], atol=1e-4)
+    def ar(h_, r_, a_): return 2*math.atan(abs(np.linalg.det(np.column_stack([h_, r_, a_])))/(1 + h_ @ r_ + r_ @ a_ + a_ @ h_))
+    base = ar(hh, rr, aa)
+    assert 0.02 < abs(ar(hh, rr, unitv(-41.2865, 174.7762))/base - 1) < 0.05 and 0.02 < abs(ar(unitv(19.7297, -155.09), rr, aa)/base - 1) < 0.05
+    # W07-P2: h(0) = 0.2525; two-day range -0.85 to +0.69 m; beat period about 354 h
+    tt = np.linspace(0, 48, 48001); hh_ = 0.491*np.cos(np.radians(28.984104*tt - 309.4)) + 0.366*np.cos(np.radians(15.041069*tt - 99.3))
+    assert abs(hh_[0] - 0.2525) < 1e-4 and abs(hh_.min() + 0.85) < 0.005 and abs(hh_.max() - 0.69) < 0.005
+    assert abs(360/(30 - 28.984104) - 354.4) < 0.1
+    # W08-P2: ratios of A w to w; power method from 1000 adults settles at 0.9516 within 40 years
+    At_ = np.array(At.evalf(), dtype=float); wv_ = np.array([0.2385, 0.6478, 0.1033, 0.0073, 0.0031])
+    assert np.allclose((At_ @ wv_)/wv_, [0.947, 0.9515, 0.952, 0.951, 0.953], atol=6e-4)
+    nn = np.array([0, 0, 0, 0, 1000.])
+    for _ in range(40): prev, nn = nn.sum(), At_ @ nn
+    assert abs(nn.sum()/prev - 0.9516) < 1e-4
+    # W08-P3: eigenvalues and square roots
+    assert abs(math.sqrt(float(N(ecs[1]))) - 1.6580) < 5e-5 and abs(math.sqrt(float(N(ecs[0]))) - 1.4860) < 5e-5
+    # W09-P1: other PageRanks; after 10 clicks below 1%
+    assert np.allclose(np.array(N(prv), dtype=float).ravel(), [0.3725, 0.1958, 0.3941, 0.0375], atol=5e-5) and (0.425*math.sqrt(2))**10 < 0.01
+    # W09-P3: (98/99)^20, (21/22)^20, peak value, 37% after 99 years, half-life 15 years
+    assert abs((98/99)**20 - 0.8162) < 5e-5 and abs((21/22)**20 - 0.3944) < 5e-5
+    kp = float(N(D["w09-p3-c"])); assert abs(2/7*((98/99)**kp - (21/22)**kp) - 0.146) < 5e-4
+    assert abs((98/99)**99 - 0.366) < 0.001 and abs(math.log(0.5)/math.log(21/22) - 14.9) < 0.05
+    # W10-P1: residuals below 0.001 in log10 T (at most about 0.2% in T)
+    res = np.array(N(yk - Ak*coef), dtype=float).ravel(); assert abs(res).max() < 0.001 and 10**abs(res).max() - 1 < 0.0025
+    # W10-P2: mean, range, residual length 2.24, worst months October and July
+    yh_ = np.array([float(v) for v in yh]); kk_ = np.arange(12)
+    fit = yh_.mean() + float(N(a1))*np.cos(2*np.pi*kk_/12) + float(N(b1))*np.sin(2*np.pi*kk_/12); rs = yh_ - fit
+    assert abs(yh_.sum() - 282.3) < 1e-9 and abs(np.linalg.norm(rs) - 2.24) < 0.005 and int(np.argmax(rs)) == 9 and int(np.argmin(rs)) == 6
+    assert abs(yh_.mean() - float(N(D["w10-p2-b"])) - 17.17) < 0.01 and abs(yh_.mean() + float(N(D["w10-p2-b"])) - 29.88) < 0.01
+    # W10-P3: residuals in the order of the results
+    assert list(bmas - Amas*rat) == [Q(-9, 4), Q(1, 4), Q(3, 2), 1, Q(5, 4), Q(3, 4)]
+    print("PASS: numbers quoted in solutions, hints, and discussions re-derived.")
+
+def main():
+    checked = 0
+    for n in range(2, 11):
+        wk = import_module(f"week_{n:02d}").WEEK
+        for pi_, p in enumerate(wk["problems"], 1):
+            for label, q in zip("abc", p["questions"]):
+                qid = f"w{n:02d}-p{pi_}-{label}"
+                assert qid in D, ("no derivation", qid)
+                dv = D[qid]
+                if q["kind"] == "choice":
+                    assert str(dv) == str(q["expected"]), (qid, dv, q["expected"])
+                elif q["kind"] == "vector":
+                    for a_, b_ in zip(dv, q["expected"]):
+                        assert abs(N(a_, 15) - as_number(b_)) <= 1e-9 * max(1, abs(N(a_))), (qid, N(a_), b_)
+                else:
+                    ev = as_number(q["expected"])
+                    assert abs(N(dv, 15) - ev) <= 1e-9 * max(1, abs(ev)), (qid, N(dv, 12), ev)
+                checked += 1
+    assert checked == len(D) == 81, (checked, len(D))
+    print(f"PASS: {checked} checked answers re-derived independently in SymPy and matched to the workbook.")
+    prose_checks()
+
+if __name__ == "__main__":
+    main()

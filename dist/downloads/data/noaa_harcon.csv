@@ -1,0 +1,8 @@
+"# Harmonic constituents, Monterey, CA, station 9413450 (NOAA Tides and Currents, CO-OPS metadata API)",https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9413450/harcon.json?units=metric
+Constituent,Published value
+"M2: amplitude, local phase, speed","0.491 m, 309.4°, 28.984104 °/h"
+S2,"0.13 m, 300.1°, 30.0 °/h"
+N2,"0.112 m, 287.5°, 28.43973 °/h"
+K1,"0.366 m, 99.3°, 15.041069 °/h"
+O1,"0.229 m, 92.0°, 13.943035 °/h"
+P1,"0.115 m, 96.2°, 14.958931 °/h"

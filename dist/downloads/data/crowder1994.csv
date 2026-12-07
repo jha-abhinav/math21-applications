@@ -1,0 +1,10 @@
+"# Predicting the impact of turtle excluder devices on loggerhead sea turtle populations (Crowder et al., Ecological Applications 4, 437–445, 1994)",https://kevintshoemaker.github.io/NRES-470/Crowder1994.pdf
+Quantity,Published value
+Row 1 (fecundities),"0, 0, 0, 4.665, 61.896"
+Row 2,".675, .703, 0, 0, 0"
+Row 3,"0, .047, .657, 0, 0"
+Row 4,"0, 0, .019, 0.682, 0"
+Row 5,"0, 0, 0, 0.061, 0.8091"
+Stages,"eggs/hatchlings, small juveniles, large juveniles, subadults, adults"
+Stable stage distribution (Table 3),"0.2385, 0.6478, 0.1033, 0.0073, 0.0031"
+With seasonal turtle excluder device rules,the population grows at 3.6%/yr
