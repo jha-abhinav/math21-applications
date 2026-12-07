@@ -1053,7 +1053,8 @@
     "Row operations (swap two rows, scale a row by a nonzero number, add a multiple of one row to another) do not change the solution set",
     "A system is inconsistent exactly when its echelon form has a row $[\\,0\\ \\cdots\\ 0\\mid b\\,]$ with $b\\neq0$",
     "A consistent system has a unique solution when every variable is a pivot variable, and infinitely many when there is at least one free variable",
-    "A homogeneous system $A\\mathbf x=\\mathbf 0$ always has the solution $\\mathbf x=\\mathbf 0$; it has nonzero solutions exactly when there is a free variable"
+    "A homogeneous system $A\\mathbf x=\\mathbf 0$ always has the solution $\\mathbf x=\\mathbf 0$; it has nonzero solutions exactly when there is a free variable",
+    "Parametric form: write each pivot variable in terms of the free variables; a consistent system with $k$ free variables has a solution set that is a point ($k=0$), a line ($k=1$), a plane ($k=2$), and so on"
    ],
    "theory": [
     [
@@ -1703,8 +1704,8 @@
    "formulas": [
     "$T$ is linear if $T(\\mathbf u+\\mathbf v)=T(\\mathbf u)+T(\\mathbf v)$ and $T(c\\mathbf u)=cT(\\mathbf u)$; then $T(\\mathbf x)=A\\mathbf x$ with $A=[\\,T(\\mathbf e_1)\\ \\cdots\\ T(\\mathbf e_n)\\,]$",
     "Doing $T$ and then $S$ has matrix $BA$, where $A$ is the matrix of $T$ and $B$ the matrix of $S$; order matters",
-    "A rotation matrix $R$ satisfies $R^TR=I$, so $R^{-1}=R^T$; it preserves lengths and angles",
-    "$\\ker T=\\{\\mathbf x:T(\\mathbf x)=\\mathbf 0\\}$; $T$ is one-to-one exactly when $\\ker T=\\{\\mathbf 0\\}$"
+    "A rotation matrix $R$ satisfies $R^TR=I$, so $R^{-1}=R^T$; it preserves lengths and angles. A projection $P$ satisfies $P^2=P$: projecting twice changes nothing",
+    "$\\ker T=\\{\\mathbf x:T(\\mathbf x)=\\mathbf 0\\}$; $T$ is one-to-one exactly when $\\ker T=\\{\\mathbf 0\\}$ (a pivot in every column of $A$), and onto $\\mathbb R^m$ exactly when $A$ has a pivot in every row"
    ],
    "theory": [
     [
@@ -2002,7 +2003,7 @@
    "week": 5,
    "title": "Salts, prints, and scanners",
    "subtitle": "The Return of the Inverse",
-   "overview": "Matrices can be added, scaled, and multiplied, and multiplication is composition: $AB\\mathbf x$ means do $B$, then $A$. A square matrix $A$ is invertible when some matrix $A^{-1}$ undoes it, $A^{-1}A=AA^{-1}=I$, and then $A\\mathbf x=\\mathbf b$ has exactly one solution, $\\mathbf x=A^{-1}\\mathbf b$, for every right-hand side. That is what makes an inverse useful in practice: compute it once, then turn any target into a recipe, such as grams of salts for an oral rehydration solution, or any measurement into a cause. The invertible matrix theorem ties together many equivalent conditions: $A$ is invertible exactly when it has a pivot in every row and column, when its columns are independent, and when $A\\mathbf x=\\mathbf 0$ has only the zero solution. Failure is just as informative. A CT scanner whose measurements only add up rows and columns of an image has a non-invertible matrix, and some images are invisible to it until a new direction of measurement is added.",
+   "overview": "Matrices can be added, scaled, and multiplied, and multiplication is composition: $AB\\mathbf x$ means do $B$, then $A$, as when a photo’s colors pass from screen primaries to XYZ and then on to the lighting a print is judged under. A square matrix $A$ is invertible when some matrix $A^{-1}$ undoes it, $A^{-1}A=AA^{-1}=I$, and then $A\\mathbf x=\\mathbf b$ has exactly one solution, $\\mathbf x=A^{-1}\\mathbf b$, for every right-hand side. That is what makes an inverse useful in practice: compute it once, then turn any target into a recipe, such as grams of salts for an oral rehydration solution, or any measurement into a cause. The invertible matrix theorem ties together many equivalent conditions: $A$ is invertible exactly when it has a pivot in every row and column, when its columns are independent, and when $A\\mathbf x=\\mathbf 0$ has only the zero solution. Failure is just as informative. A CT scanner whose measurements only add up rows and columns of an image has a non-invertible matrix, and some images are invisible to it until a new direction of measurement is added.",
    "skills": [
     "Multiply matrices and interpret the product as a composition, checking dimensions and order",
     "Find the inverse of a square matrix (for example by row reducing $[\\,A\\mid I\\,]$) and use it to solve $A\\mathbf x=\\mathbf b$",
@@ -2326,7 +2327,7 @@
    ],
    "formulas": [
     "$\\det\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}=ad-bc$; for $3\\times3$, expand along any row or column with signs $(-1)^{i+j}$",
-    "Swapping two rows changes the sign; scaling a row by $k$ scales $\\det$ by $k$; adding a multiple of one row (or column) to another leaves $\\det$ unchanged",
+    "Swapping two rows changes the sign; scaling a row by $k$ scales $\\det$ by $k$; adding a multiple of one row (or column) to another leaves $\\det$ unchanged. Also $\\det(AB)=\\det A\\det B$ and $\\det A^T=\\det A$, so every rule for rows holds for columns",
     "$|\\det[\\,\\mathbf a\\ \\mathbf b\\ \\mathbf c\\,]|$ is the volume of the parallelepiped with edges $\\mathbf a,\\mathbf b,\\mathbf c$; $\\det A\\neq0\\iff A$ invertible",
     "Cramer’s rule: if $\\det A\\neq0$, then $x_i=\\dfrac{\\det A_i(\\mathbf b)}{\\det A}$, where $A_i(\\mathbf b)$ is $A$ with column $i$ replaced by $\\mathbf b$"
    ],
@@ -2639,7 +2640,7 @@
    "formulas": [
     "$\\operatorname{Nul}A=\\{\\mathbf x:A\\mathbf x=\\mathbf 0\\}$ and $\\operatorname{Col}A=\\operatorname{span}\\{\\text{columns of }A\\}$ are subspaces",
     "The pivot columns of $A$ form a basis of $\\operatorname{Col}A$; the vectors in the parametric form of the solution of $A\\mathbf x=\\mathbf 0$ form a basis of $\\operatorname{Nul}A$",
-    "Rank theorem: for an $m\\times n$ matrix, $\\operatorname{rank}A+\\dim\\operatorname{Nul}A=n$",
+    "Rank theorem: for an $m\\times n$ matrix, $\\operatorname{rank}A+\\dim\\operatorname{Nul}A=n$. Row reduction, null spaces, and the rank theorem work the same way in arithmetic modulo 2, where $1+1=0$",
     "If $\\mathcal B=\\{\\mathbf b_1,\\dots,\\mathbf b_k\\}$ is a basis of $V$, each $\\mathbf v\\in V$ is $c_1\\mathbf b_1+\\dots+c_k\\mathbf b_k$ for exactly one $(c_1,\\dots,c_k)=[\\mathbf v]_{\\mathcal B}$"
    ],
    "theory": [
@@ -2946,8 +2947,8 @@
    "formulas": [
     "$A\\mathbf v=\\lambda\\mathbf v$ with $\\mathbf v\\neq\\mathbf 0$; $\\lambda$ is an eigenvalue exactly when $\\det(A-\\lambda I)=0$, and its eigenspace is $\\operatorname{Nul}(A-\\lambda I)$",
     "For $2\\times2$: $\\lambda^2-(\\operatorname{tr}A)\\lambda+\\det A=0$, so $\\lambda=\\tfrac12\\big(\\operatorname{tr}A\\pm\\sqrt{(\\operatorname{tr}A)^2-4\\det A}\\big)$",
-    "The eigenvalues of a triangular matrix are its diagonal entries; a symmetric matrix has real eigenvalues and perpendicular eigenvectors",
-    "Power method: if $A$ has a strictly dominant eigenvalue, $A^k\\mathbf x$ lines up with its eigenvector for almost every starting $\\mathbf x$, and $\\|A^{k+1}\\mathbf x\\|/\\|A^k\\mathbf x\\|\\to|\\lambda_1|$"
+    "The eigenvalues of a triangular matrix are its diagonal entries; a symmetric matrix has real eigenvalues, and its eigenvectors for different eigenvalues are perpendicular",
+    "Power method: if $A$ has an eigenvalue $\\lambda_1$ strictly larger in size than all the others, then $A^k\\mathbf x$ lines up with its eigenvector for every starting $\\mathbf x$ with a nonzero component along that eigenvector, and $\\|A^{k+1}\\mathbf x\\|/\\|A^k\\mathbf x\\|\\to|\\lambda_1|$"
    ],
    "theory": [
     [
@@ -3261,10 +3262,10 @@
     "Use the eigenvalues to describe long-run behavior: growth, decay, convergence speed, and which mode dominates"
    ],
    "formulas": [
-    "$A=PDP^{-1}$ with $P=[\\,\\mathbf v_1\\ \\cdots\\ \\mathbf v_n\\,]$ and $D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$; then $A^k=PD^kP^{-1}$",
+    "If $\\mathbf v_1,\\dots,\\mathbf v_n$ are independent eigenvectors of $A$ with eigenvalues $\\lambda_1,\\dots,\\lambda_n$, then $A=PDP^{-1}$ with $P=[\\,\\mathbf v_1\\ \\cdots\\ \\mathbf v_n\\,]$ and $D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$, and $A^k=PD^kP^{-1}$",
     "If $\\mathbf x_0=c_1\\mathbf v_1+\\dots+c_n\\mathbf v_n$, then $A^k\\mathbf x_0=c_1\\lambda_1^k\\mathbf v_1+\\dots+c_n\\lambda_n^k\\mathbf v_n$",
     "An $n\\times n$ matrix with $n$ distinct eigenvalues is diagonalizable",
-    "A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1; if all its entries are positive, $A^k\\mathbf x_0$ approaches the unique steady state with entries adding to 1"
+    "A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1; if all its entries are positive, there is a unique steady state with entries adding to 1, and $A^k\\mathbf x_0$ approaches it for every starting $\\mathbf x_0$ whose entries add to 1"
    ],
    "theory": [
     [
@@ -3565,7 +3566,7 @@
    "week": 10,
    "title": "Planets, seasons, and a World Cup group",
    "subtitle": "Remembrance of Things Projected",
-   "overview": "Real data rarely satisfy a model exactly, so $A\\mathbf x=\\mathbf b$ often has no solution. Least squares asks for the next best thing: the $\\hat{\\mathbf x}$ that makes $A\\hat{\\mathbf x}$ as close as possible to $\\mathbf b$. Geometry gives the answer. The closest point to $\\mathbf b$ in the column space of $A$ is the orthogonal projection $\\hat{\\mathbf b}$, characterized by the error $\\mathbf b-\\hat{\\mathbf b}$ being perpendicular to every column. Writing that perpendicularity as equations gives the normal equations $A^TA\\hat{\\mathbf x}=A^T\\mathbf b$. When the columns are orthogonal, the projection splits into independent pieces, each coefficient a single ratio $\\mathbf b\\cdot\\mathbf a_j/\\mathbf a_j\\cdot\\mathbf a_j$, which is why sampled cosines and sines make fitting a seasonal cycle so easy. The method fits a straight line to Kepler’s planets on log–log axes, separates a city’s average temperature from its yearly swing, and rates football teams from their goal differences, where a rank-deficient $A^TA$ needs one extra condition before the answer is unique.",
+   "overview": "Real data rarely satisfy a model exactly, so $A\\mathbf x=\\mathbf b$ often has no solution. Least squares asks for the next best thing: the $\\hat{\\mathbf x}$ that makes $A\\hat{\\mathbf x}$ as close as possible to $\\mathbf b$. Geometry gives the answer. The closest point to $\\mathbf b$ in the column space of $A$ is the orthogonal projection $\\hat{\\mathbf b}$, characterized by the error $\\mathbf b-\\hat{\\mathbf b}$ being perpendicular to every column. Writing that perpendicularity as equations gives the normal equations $A^TA\\hat{\\mathbf x}=A^T\\mathbf b$. When the columns are orthogonal, the projection splits into independent pieces, each coefficient a single ratio $\\mathbf b\\cdot\\mathbf a_j/\\mathbf a_j\\cdot\\mathbf a_j$, which is why sampled cosines and sines make fitting a seasonal cycle so easy. The method fits a straight line to Kepler’s planets on log–log axes, separates a city’s average temperature from its yearly swing, and rates World Cup teams from their goal differences, where a rank-deficient $A^TA$ needs one extra condition before the answer is unique.",
    "skills": [
     "Compute dot products, lengths, and orthogonal projections onto a line and onto a subspace with an orthogonal basis",
     "Set up and solve the normal equations $A^TA\\hat{\\mathbf x}=A^T\\mathbf b$ for a least-squares fit, and interpret the residuals",

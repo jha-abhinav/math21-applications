@@ -14,7 +14,7 @@ WEEK = {
  "formulas": [
   r"$\operatorname{Nul}A=\{\mathbf x:A\mathbf x=\mathbf 0\}$ and $\operatorname{Col}A=\operatorname{span}\{\text{columns of }A\}$ are subspaces",
   r"The pivot columns of $A$ form a basis of $\operatorname{Col}A$; the vectors in the parametric form of the solution of $A\mathbf x=\mathbf 0$ form a basis of $\operatorname{Nul}A$",
-  r"Rank theorem: for an $m\times n$ matrix, $\operatorname{rank}A+\dim\operatorname{Nul}A=n$",
+  r"Rank theorem: for an $m\times n$ matrix, $\operatorname{rank}A+\dim\operatorname{Nul}A=n$. Row reduction, null spaces, and the rank theorem work the same way in arithmetic modulo 2, where $1+1=0$",
   r"If $\mathcal B=\{\mathbf b_1,\dots,\mathbf b_k\}$ is a basis of $V$, each $\mathbf v\in V$ is $c_1\mathbf b_1+\dots+c_k\mathbf b_k$ for exactly one $(c_1,\dots,c_k)=[\mathbf v]_{\mathcal B}$",
  ],
  "theory": [

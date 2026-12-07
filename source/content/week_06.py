@@ -13,7 +13,7 @@ WEEK = {
  ],
  "formulas": [
   r"$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$; for $3\times3$, expand along any row or column with signs $(-1)^{i+j}$",
-  r"Swapping two rows changes the sign; scaling a row by $k$ scales $\det$ by $k$; adding a multiple of one row (or column) to another leaves $\det$ unchanged",
+  r"Swapping two rows changes the sign; scaling a row by $k$ scales $\det$ by $k$; adding a multiple of one row (or column) to another leaves $\det$ unchanged. Also $\det(AB)=\det A\det B$ and $\det A^T=\det A$, so every rule for rows holds for columns",
   r"$|\det[\,\mathbf a\ \mathbf b\ \mathbf c\,]|$ is the volume of the parallelepiped with edges $\mathbf a,\mathbf b,\mathbf c$; $\det A\neq0\iff A$ invertible",
   r"Cramer’s rule: if $\det A\neq0$, then $x_i=\dfrac{\det A_i(\mathbf b)}{\det A}$, where $A_i(\mathbf b)$ is $A$ with column $i$ replaced by $\mathbf b$",
  ],

@@ -12,10 +12,10 @@ WEEK = {
   "Use the eigenvalues to describe long-run behavior: growth, decay, convergence speed, and which mode dominates",
  ],
  "formulas": [
-  r"$A=PDP^{-1}$ with $P=[\,\mathbf v_1\ \cdots\ \mathbf v_n\,]$ and $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$; then $A^k=PD^kP^{-1}$",
+  r"If $\mathbf v_1,\dots,\mathbf v_n$ are independent eigenvectors of $A$ with eigenvalues $\lambda_1,\dots,\lambda_n$, then $A=PDP^{-1}$ with $P=[\,\mathbf v_1\ \cdots\ \mathbf v_n\,]$ and $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, and $A^k=PD^kP^{-1}$",
   r"If $\mathbf x_0=c_1\mathbf v_1+\dots+c_n\mathbf v_n$, then $A^k\mathbf x_0=c_1\lambda_1^k\mathbf v_1+\dots+c_n\lambda_n^k\mathbf v_n$",
   r"An $n\times n$ matrix with $n$ distinct eigenvalues is diagonalizable",
-  r"A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1; if all its entries are positive, $A^k\mathbf x_0$ approaches the unique steady state with entries adding to 1",
+  r"A Markov matrix (nonnegative columns adding to 1) has eigenvalue 1; if all its entries are positive, there is a unique steady state with entries adding to 1, and $A^k\mathbf x_0$ approaches it for every starting $\mathbf x_0$ whose entries add to 1",
  ],
  "theory": [
   ("4.3 Diagonalization, similarity, and powers of a matrix", ULA + "sec-eigen-diag.html"),

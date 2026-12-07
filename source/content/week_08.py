@@ -14,8 +14,8 @@ WEEK = {
  "formulas": [
   r"$A\mathbf v=\lambda\mathbf v$ with $\mathbf v\neq\mathbf 0$; $\lambda$ is an eigenvalue exactly when $\det(A-\lambda I)=0$, and its eigenspace is $\operatorname{Nul}(A-\lambda I)$",
   r"For $2\times2$: $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$, so $\lambda=\tfrac12\big(\operatorname{tr}A\pm\sqrt{(\operatorname{tr}A)^2-4\det A}\big)$",
-  r"The eigenvalues of a triangular matrix are its diagonal entries; a symmetric matrix has real eigenvalues and perpendicular eigenvectors",
-  r"Power method: if $A$ has a strictly dominant eigenvalue, $A^k\mathbf x$ lines up with its eigenvector for almost every starting $\mathbf x$, and $\|A^{k+1}\mathbf x\|/\|A^k\mathbf x\|\to|\lambda_1|$",
+  r"The eigenvalues of a triangular matrix are its diagonal entries; a symmetric matrix has real eigenvalues, and its eigenvectors for different eigenvalues are perpendicular",
+  r"Power method: if $A$ has an eigenvalue $\lambda_1$ strictly larger in size than all the others, then $A^k\mathbf x$ lines up with its eigenvector for every starting $\mathbf x$ with a nonzero component along that eigenvector, and $\|A^{k+1}\mathbf x\|/\|A^k\mathbf x\|\to|\lambda_1|$",
  ],
  "theory": [
   ("4.1 An introduction to eigenvalues and eigenvectors", ULA + "sec-eigen-intro.html"),

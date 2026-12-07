@@ -14,8 +14,8 @@ WEEK = {
  "formulas": [
   r"$T$ is linear if $T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$ and $T(c\mathbf u)=cT(\mathbf u)$; then $T(\mathbf x)=A\mathbf x$ with $A=[\,T(\mathbf e_1)\ \cdots\ T(\mathbf e_n)\,]$",
   r"Doing $T$ and then $S$ has matrix $BA$, where $A$ is the matrix of $T$ and $B$ the matrix of $S$; order matters",
-  r"A rotation matrix $R$ satisfies $R^TR=I$, so $R^{-1}=R^T$; it preserves lengths and angles",
-  r"$\ker T=\{\mathbf x:T(\mathbf x)=\mathbf 0\}$; $T$ is one-to-one exactly when $\ker T=\{\mathbf 0\}$",
+  r"A rotation matrix $R$ satisfies $R^TR=I$, so $R^{-1}=R^T$; it preserves lengths and angles. A projection $P$ satisfies $P^2=P$: projecting twice changes nothing",
+  r"$\ker T=\{\mathbf x:T(\mathbf x)=\mathbf 0\}$; $T$ is one-to-one exactly when $\ker T=\{\mathbf 0\}$ (a pivot in every column of $A$), and onto $\mathbb R^m$ exactly when $A$ has a pivot in every row",
  ],
  "theory": [
   ("2.5 Matrix transformations", ULA + "sec-linear-trans.html"),

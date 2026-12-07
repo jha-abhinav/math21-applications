@@ -16,6 +16,7 @@ WEEK = {
   r"A system is inconsistent exactly when its echelon form has a row $[\,0\ \cdots\ 0\mid b\,]$ with $b\neq0$",
   r"A consistent system has a unique solution when every variable is a pivot variable, and infinitely many when there is at least one free variable",
   r"A homogeneous system $A\mathbf x=\mathbf 0$ always has the solution $\mathbf x=\mathbf 0$; it has nonzero solutions exactly when there is a free variable",
+  r"Parametric form: write each pivot variable in terms of the free variables; a consistent system with $k$ free variables has a solution set that is a point ($k=0$), a line ($k=1$), a plane ($k=2$), and so on",
  ],
  "theory": [
   ("1.2 Finding solutions to linear systems", ULA + "sec-finding-solutions.html"),
