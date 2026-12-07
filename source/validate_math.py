@@ -363,6 +363,12 @@ def prose_checks():
     fit = yh_.mean() + float(N(a1))*np.cos(2*np.pi*kk_/12) + float(N(b1))*np.sin(2*np.pi*kk_/12); rs = yh_ - fit
     assert abs(yh_.sum() - 282.3) < 1e-9 and abs(np.linalg.norm(rs) - 2.24) < 0.005 and int(np.argmax(rs)) == 9 and int(np.argmin(rs)) == 6
     assert abs(yh_.mean() - float(N(D["w10-p2-b"])) - 17.17) < 0.01 and abs(yh_.mean() + float(N(D["w10-p2-b"])) - 29.88) < 0.01
+    # W10-P2: adding the half-year harmonic cuts the residual length to 0.53
+    B2 = np.column_stack([np.ones(12), np.cos(2*np.pi*kk_/12), np.sin(2*np.pi*kk_/12), np.cos(4*np.pi*kk_/12), np.sin(4*np.pi*kk_/12)])
+    assert abs(np.linalg.norm(yh_ - B2 @ np.linalg.lstsq(B2, yh_, rcond=None)[0]) - 0.53) < 0.005
+    # W03-P1 discussion: x(g - s) + z(b - s) = (6x, -2x - 507z, 437z, 0)
+    xg, zb = symbols("xg zb"); comb = xg*(gV - sV) + zb*(bV - sV)
+    assert list(comb) == [6*xg, -2*xg - 507*zb, 437*zb, 0]
     # W10-P3: residuals in the order of the results
     assert list(bmas - Amas*rat) == [Q(-9, 4), Q(1, 4), Q(3, 2), 1, Q(5, 4), Q(3, 4)]
     print("PASS: numbers quoted in solutions, hints, and discussions re-derived.")

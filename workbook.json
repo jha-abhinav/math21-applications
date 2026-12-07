@@ -696,7 +696,7 @@
     ],
     [
      "Finding",
-     "Iceland spar, a transparent variety of calcite, could well be the material of the ’sunstone’ of the sagas"
+     "Iceland spar, a transparent variety of calcite, could well be the material of the ‘sunstone’ of the sagas"
     ]
    ]
   },
@@ -792,7 +792,7 @@
     ],
     [
      "Fibonacci phyllotaxis",
-     "Turing was one of a number of scientists who tried to explain ’Fibonacci phyllotaxis’"
+     "Turing was one of a number of scientists who tried to explain ‘Fibonacci phyllotaxis’"
     ],
     [
      "Project",
@@ -1250,7 +1250,7 @@
       "Smallest whole numbers (a): $t=2$ gives $2\\,\\mathrm{C_{12}H_{26}}+37\\,\\mathrm{O_2}\\to24\\,\\mathrm{CO_2}+26\\,\\mathrm{H_2O}$, so the O₂ coefficient is 37. Check: O atoms $74=48+26$.",
       "CO₂ per kilogram (b): $M(\\mathrm{C_{12}H_{26}})=144.132+26.208=170.340$ g/mol and $M(\\mathrm{CO_2})=44.009$ g/mol, so $\\dfrac{24(44.009)}{2(170.340)}=\\dfrac{1056.216}{340.680}\\approx3.10$ kg. The prediction holds: the CO₂ is heavier than the fuel because it carries oxygen taken from the air.",
       "Oxygen (c): $\\dfrac{37(31.998)}{340.680}\\approx3.48$ kg of O₂ per kilogram of fuel, about 15 kg of air, since oxygen makes up about 23% of air by mass.",
-      "Reality check: 3.10 is 1.8% below ICAO’s 3.157. ICAO’s constant corresponds to fuel that is $3.157\\times12.011/44.009\\approx86.2\\%$ carbon by mass, while dodecane is $144.132/170.340\\approx84.6\\%$ carbon. So real jet fuel must be slightly richer in carbon than the dodecane model; the single-hydrocarbon assumption is the one that matters."
+      "Reality check: 3.10 is 1.8% below ICAO’s 3.157. ICAO’s constant corresponds to fuel that is $3.157\\times12.011/44.009\\approx86.2\\%$ carbon by mass, while dodecane is $144.132/170.340\\approx84.6\\%$ carbon. So ICAO’s constant implies a fuel slightly richer in carbon than dodecane: the single-hydrocarbon assumption is the one that matters, and a fuel with less hydrogen per carbon would come closer."
      ],
      "reflection": "Suppose the fuel were a ring-shaped hydrocarbon, C₁₂H₂₄, instead. Without row reducing again, predict whether its CO₂ per kilogram is closer to ICAO’s constant, then check.",
      "discussionSolution": "Closer. C₁₂H₂₄ has the same carbon with less hydrogen, so a kilogram of it holds more carbon. Balancing gives $\\mathrm{C_{12}H_{24}}+18\\,\\mathrm{O_2}\\to12\\,\\mathrm{CO_2}+12\\,\\mathrm{H_2O}$, and $\\dfrac{12(44.009)}{12(12.011)+24(1.008)}=\\dfrac{528.108}{168.324}\\approx3.14$ kg of CO₂ per kilogram, within 0.6% of 3.157.",
@@ -1490,8 +1490,8 @@
       "Geometry: $A$ has three pivots, so its columns are independent and span a 3-dimensional subspace of $\\mathbb R^4$. Every usable stock lies in it; equivalently, every batch uses exactly 18 g of iron per medal, whatever the mix.",
       "Reality check: 101 kg of silver for 200 gold and silver medals is about 0.5 kg each, consistent with the published masses. The assumption that matters most is that the gold and silver medals are otherwise pure silver. The sources give only the total masses and the gold plating, so if the silver is an alloy, the real silver content is a little lower."
      ],
-     "reflection": "The vector $(0,\\,1,\\,0,\\,0)$, a single gram of silver, is not in the span of $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$. Which simple linear combination of the three medals comes closest to it, and what does that combination mean physically?",
-     "discussionSolution": "$\\mathbf g-\\mathbf s=(6,-2,0,0)$. It trades a silver medal for a gold one: the iron cancels, and the difference is 6 g of gold gained and 2 g of silver given up. Because every medal contains the same 18 g of iron, no combination with nonzero iron can isolate silver alone; combinations whose weights add to zero, such as $\\mathbf g-\\mathbf s$, are the ones with no iron at all.",
+     "reflection": "The vector $(0,\\,1,\\,0,\\,0)$, a single gram of silver, is not in the span of $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$. Which combinations of the three medals contain no iron at all? What does the simplest one mean physically, and can any of them be pure silver?",
+     "discussionSolution": "Every medal carries the same 18 g of iron, so $x\\mathbf g+y\\mathbf s+z\\mathbf b$ has no iron exactly when $x+y+z=0$, that is, for the combinations $x(\\mathbf g-\\mathbf s)+z(\\mathbf b-\\mathbf s)$. The simplest, $\\mathbf g-\\mathbf s=(6,-2,0,0)$, trades a silver medal for a gold one: 6 g of gold gained and 2 g of silver given up. None of them is pure silver: $x(\\mathbf g-\\mathbf s)+z(\\mathbf b-\\mathbf s)=(6x,\\,-2x-507z,\\,437z,\\,0)$ has no gold and no alloy only when $x=z=0$, which gives the zero vector. That is another way to see that $(0,1,0,0)$ is not in the span.",
      "figure": {
       "file": "w03-p1",
       "alt": "Stacked bars for the three medals showing grams of gold, silver, bronze alloy, and iron: gold medal 6 + 505 + 18 = 529 g, silver medal 507 + 18 = 525 g, bronze medal 437 + 18 = 455 g, with the 18 g iron segment the same in every bar.",
@@ -1600,7 +1600,7 @@
      "place": "Loma Prieta, Santa Cruz Mountains, California",
      "lat": 37.04,
      "lon": -121.88,
-     "context": "On 17 October 1989 the Loma Prieta earthquake ruptured a fault deep beneath the Santa Cruz Mountains. The fault plane strikes N130°E and dips 70° to the southwest, and a USGS analysis of survey benchmarks found 1.6 m of right-lateral slip along the strike and 1.2 m of reverse slip up the dip. Every motion within the fault plane is a linear combination of two directions in it: one along the strike, one up the dip. The two plane vectors span a plane in three-dimensional space, and the slip vector lies in that span. Which way, in east, north, and up components, did the rock above the fault move, how much did it rise, and does the combination agree with the published rake angle?",
+     "context": "On October 17, 1989, the Loma Prieta earthquake ruptured a fault deep beneath the Santa Cruz Mountains. The fault plane strikes N130°E and dips 70° to the southwest, and a USGS analysis of survey benchmarks found 1.6 m of right-lateral slip along the strike and 1.2 m of reverse slip up the dip. Every motion within the fault plane is a linear combination of two directions in it: one along the strike, one up the dip. So the slip vector lies in the span of those two vectors, a plane through the origin in three-dimensional space. Which way, in east, north, and up components, did the rock above the fault move, how much did it rise, and does the combination agree with the published rake angle?",
      "model": "The fault orientation, rake, and slip components are published by the USGS; uniform slip on one flat plane is the model.",
      "sources": [
       "usgs_lp_mech",
@@ -1675,7 +1675,7 @@
       "Uplift (b): $1.2\\sin70^\\circ\\approx1.128$ m. The size $|\\mathbf w|=\\sqrt{1.6^2+1.2^2}=2.0$ m, because $\\mathbf s$ and $\\mathbf u$ are perpendicular unit vectors.",
       "In the plane: $\\mathbf n=\\mathbf s\\times\\mathbf u\\approx(-0.6040,-0.7198,0.3420)$ and $\\mathbf w\\cdot\\mathbf n\\approx0.581-0.967+0.386=0$, so $\\mathbf w$ lies in $\\operatorname{span}\\{\\mathbf s,\\mathbf u\\}$, the fault plane, as it must.",
       "Rake (c): $180^\\circ-\\arctan(1.2/1.6)=180^\\circ-36.87^\\circ\\approx143.13^\\circ$, within $3^\\circ$ of the published 140°.",
-      "Reality check: the two estimates come from different data (survey benchmarks versus seismograms) and the slip components carry $\\pm0.3$ m uncertainties, enough to move the rake by several degrees, so the agreement is good. About 1.1 m of uplift at depth explains why the earthquake raised the Santa Cruz Mountains."
+      "Reality check: the two estimates come from different data (survey benchmarks versus seismograms) and the slip components carry $\\pm0.3$ m uncertainties, enough to move the rake by several degrees, so the agreement is good. The vertical component says that, at depth, the southwest block rose about 1.1 m relative to the northeast block."
      ],
      "reflection": "A survey benchmark at the surface moved by a vector that is not perpendicular to $\\mathbf n$. Does that contradict the claim that the slip lies in the fault plane?",
      "discussionSolution": "No. The slip vector describes the jump across the fault itself, kilometers below the surface; the ground above bends elastically, so benchmarks move in directions that depend on where they sit. The geodetic model works the other way round: it finds the one in-plane slip vector whose elastic effects best match all the benchmark motions together.",
@@ -3053,7 +3053,7 @@
       "Ratio (a): $\\sqrt{1+2m_O/m_C}=\\sqrt{1+31.998/12.011}=\\sqrt{3.6641}\\approx1.914$.",
       "Carbon (b): $c=-2m_O/m_C\\approx-2.664$. The carbon moves opposite to the oxygens and 2.66 times as far, keeping the center of mass fixed. Check: the first entry of $A(1,c,1)$ is $\\tfrac{k}{m_O}(1-c)=\\tfrac{k}{m_O}(1+2m_O/m_C)=\\lambda_3\\cdot1$.",
       "Prediction (c): $1333\\times1.914\\approx2552$ cm⁻¹, against the measured 2349 cm⁻¹, 8.6% too high. The measured ratio is $2349/1333\\approx1.762$.",
-      "Reality check: the model gets the shape of the modes and their order right, and the size of the gap roughly right, but not the exact ratio. Real bonds are not simple springs, the two C–O bonds also push on each other, and the symmetric stretch is shifted by a resonance with the bending mode; a spring model cannot capture these."
+      "Reality check: the model gets the shape of the modes and their order right, and the size of the gap roughly right, but not the exact ratio. Real bonds are not simple springs, and the two C–O bonds also push on each other; two independent springs cannot capture either effect."
      ],
      "reflection": "Why must the eigenvectors of $A=M^{-1}K$ for different eigenvalues be ‘perpendicular’ in the sense $\\mathbf v_i^TM\\mathbf v_j=0$ rather than ordinary perpendicular? Check it for $(1,0,-1)$ and $(1,c,1)$.",
      "discussionSolution": "Because $A$ itself is not symmetric, but $K$ and $M$ are: for $K\\mathbf v=\\lambda M\\mathbf v$, symmetry gives $(\\lambda_i-\\lambda_j)\\mathbf v_i^TM\\mathbf v_j=0$. Check: $(1,0,-1)^TM(1,c,1)=m_O+0-m_O=0$. With the masses weighted in, the modes are independent motions that do not exchange energy.",
@@ -3140,7 +3140,7 @@
      "solution": [
       "Entries: 0.703 is the chance a small juvenile survives and stays a small juvenile; 0.047, that it survives and grows into a large juvenile; 61.896, the expected number of female eggs and hatchlings an adult produces in a year (the counts are of females).",
       "Eigenvector check (a): $A\\mathbf w\\approx(0.2259,\\,0.6164,\\,0.0983,\\,0.0069,\\,0.0030)$, and the ratios to $\\mathbf w$ are $0.947,\\ 0.9515,\\ 0.952,\\ 0.951,\\ 0.953$, all nearly equal. So $\\mathbf w$ is an eigenvector up to the rounding of its four-digit entries, with eigenvalue about $0.95$. Computing the eigenvector directly gives $(0.2385,0.6477,0.1033,0.0073,0.0031)$, the published distribution.",
-      "Decline (b): $\\lambda\\approx0.95158$, so the population shrinks by about $4.84\\%$ per year, close to the paper’s reported 4.96%; the small difference probably comes from the rounding of the printed entries. The prediction holds: every ratio in (a) is below 1.",
+      "Decline (b): $\\lambda\\approx0.95158$, so the population shrinks by about $4.84\\%$ per year, close to the paper’s reported 4.96%; the printed entries are rounded to three or four digits, which may account for part of the small difference. The prediction holds: every ratio in (a) is below 1.",
       "Halving time (c): $t=\\ln0.5/\\ln0.95158\\approx13.97$ years. Starting from 1000 adults, the power method’s year-to-year ratio settles at 0.9516 after a few decades, once the initial mix has given way to the stable one.",
       "Reality check: 89% of the stable population is eggs, hatchlings, and small juveniles, while adults are only 0.3%, matching the long, slow life of a sea turtle. The model’s power is in comparison: the paper uses it to estimate the effect of turtle excluder devices in shrimp trawls, which raise the survival of large juveniles, subadults, and adults, and finds that seasonal rules could turn the decline into growth of about 3.6% per year."
      ],
@@ -3355,7 +3355,7 @@
        "tolerance": 1e-05,
        "hints": [
         "The eigenvalues of $G$ other than 1 are $d$ times eigenvalues of $L$ (here). Find the eigenvalues of $L$ from $\\det(L-\\mu I)=0$.",
-        "You should find $\\mu^3=\\tfrac12(\\mu+1)$ factors as $(\\mu-1)(\\mu^2+\\mu+\\tfrac12)=0$ after removing $\\mu=0$ for page D; the complex roots have $|\\mu|=1/\\sqrt2$."
+        "After removing the root $\\mu=0$ (from page D), you should find $\\mu^3=\\tfrac12(\\mu+1)$, which factors as $(\\mu-1)(\\mu^2+\\mu+\\tfrac12)=0$; the complex roots have $|\\mu|=1/\\sqrt2$."
        ],
        "id": "w09-p1-c",
        "label": "c"
@@ -3456,7 +3456,7 @@
       "Formula (b): $(1,0)=\\tfrac{1}{\\sqrt5}[(\\varphi,1)-(\\psi,1)]$, so $A^n(1,0)=\\tfrac{1}{\\sqrt5}[\\varphi^n(\\varphi,1)-\\psi^n(\\psi,1)]$, whose second entry is $F_n=(\\varphi^n-\\psi^n)/\\sqrt5$. With $n=12$: $(321.9969-0.0031)/2.2361=144$, matching 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144.",
       "Ratios: $F_{n+1}/F_n\\to\\varphi$ because $|\\psi/\\varphi|\\approx0.382<1$, so the $\\psi^n$ term fades by a factor of about 0.38 at every step.",
       "Angle (c): $360^\\circ(1-0.6180)\\approx137.51^\\circ$. In the model, turning by this angle between seeds makes the visible spirals come in consecutive Fibonacci numbers.",
-      "Reality check: 82% of reliably counted spirals had Fibonacci structure, so the model captures most real sunflowers but not all; the study’s point is that the 18% of exceptions are informative about how real seed heads grow."
+      "Reality check: 82% of reliably counted spirals had Fibonacci structure, so the model captures most real sunflowers but not all. The study’s title stresses the other 18% too: its non-Fibonacci structure is something any account of how seed heads grow must also explain."
      ],
      "reflection": "Lucas numbers satisfy the same recurrence but start $L_1=1$, $L_2=3$. Using the eigenvectors, what is $\\lim L_{n+1}/L_n$, and why must it be the same as for Fibonacci numbers?",
      "discussionSolution": "Also $\\varphi$. Any starting vector that is not a multiple of the eigenvector $(\\psi,1)$ has a nonzero $\\varphi$-component, and after many steps that component dominates because $|\\varphi|>|\\psi|$. The starting values change only the constants, not the eigenvalues, so every such sequence grows by the factor $\\varphi$ in the long run.",
@@ -3775,7 +3775,7 @@
       "Cosine part (a): $\\mathbf y\\cdot\\mathbf c\\approx-37.443$, so $a_1\\approx-6.240$ °C. The prediction: negative, because January, where the cosine is largest, is the coldest month.",
       "Amplitude (b): $\\mathbf y\\cdot\\mathbf s\\approx-7.174$, so $b_1\\approx-1.196$ and $R=\\sqrt{6.240^2+1.196^2}\\approx6.354$ °C: the fitted cycle swings from about 17.2 °C to 29.9 °C.",
       "Peak (c): both $a_1$ and $b_1$ are negative, so $\\theta_0$ is in the third quadrant: $\\theta_0=180^\\circ+\\arctan(1.196/6.240)\\approx190.8^\\circ$, which is $190.8/30\\approx6.36$ months after January: about a third of the way from the July value to the August value, consistent with July (28.9 °C) and August (28.7 °C) being the warmest months.",
-      "Reality check: the residual $\\mathbf y-\\hat{\\mathbf y}$ has length about 2.24 °C over twelve months, with the worst misfits in October (1.0 °C warmer than the fit) and July (0.9 °C cooler): the real year has a broader, flatter summer than one cosine allows. Adding the half-year harmonic, another orthogonal pair, would capture much of that."
+      "Reality check: the residual $\\mathbf y-\\hat{\\mathbf y}$ has length about 2.24 °C over twelve months, with the worst misfits in October (1.0 °C warmer than the fit) and July (0.9 °C cooler): the real year has a broader, flatter summer than one cosine allows. Adding the half-year harmonic, another orthogonal pair, cuts the residual’s length from 2.24 °C to 0.53 °C."
      ],
      "reflection": "If you added the half-year vectors $\\big(\\cos\\tfrac{4\\pi k}{12}\\big)$ and $\\big(\\sin\\tfrac{4\\pi k}{12}\\big)$ to the model, would $a_0$, $a_1$, and $b_1$ change? Why or why not?",
      "discussionSolution": "No. The half-year vectors are orthogonal to $\\mathbf 1$, $\\mathbf c$, and $\\mathbf s$ when sampled at twelve equally spaced months, so the projection onto the larger subspace is the old projection plus two new, independent terms. Orthogonality is what lets each coefficient be computed on its own; without it, adding a column would change every coefficient.",

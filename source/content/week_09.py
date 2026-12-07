@@ -63,7 +63,7 @@ P(
   Q(r"The eigenvalues of $G$ are 1, $0$, and a complex pair $\lambda$, $\bar\lambda$. Find $|\lambda|$, the factor by which the distance to the steady state shrinks (in the long run) with each click.",
     "0.425*sqrt(2)", "",
     [r"The eigenvalues of $G$ other than 1 are $d$ times eigenvalues of $L$ (here). Find the eigenvalues of $L$ from $\det(L-\mu I)=0$.",
-     r"You should find $\mu^3=\tfrac12(\mu+1)$ factors as $(\mu-1)(\mu^2+\mu+\tfrac12)=0$ after removing $\mu=0$ for page D; the complex roots have $|\mu|=1/\sqrt2$."]),
+     r"After removing the root $\mu=0$ (from page D), you should find $\mu^3=\tfrac12(\mu+1)$, which factors as $(\mu-1)(\mu^2+\mu+\tfrac12)=0$; the complex roots have $|\mu|=1/\sqrt2$."]),
  ],
  solution=[
   r"Equations: from $(I-dL)\mathbf x=0.0375\,\mathbf 1$: $x_D=0.0375$; $x_A=0.0375+0.85x_C$; $x_B=0.0375+0.425x_A$; $x_C=0.0375+0.425x_A+0.85x_B+0.85x_D$.",
@@ -122,7 +122,7 @@ P(
   r"Formula (b): $(1,0)=\tfrac{1}{\sqrt5}[(\varphi,1)-(\psi,1)]$, so $A^n(1,0)=\tfrac{1}{\sqrt5}[\varphi^n(\varphi,1)-\psi^n(\psi,1)]$, whose second entry is $F_n=(\varphi^n-\psi^n)/\sqrt5$. With $n=12$: $(321.9969-0.0031)/2.2361=144$, matching 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144.",
   r"Ratios: $F_{n+1}/F_n\to\varphi$ because $|\psi/\varphi|\approx0.382<1$, so the $\psi^n$ term fades by a factor of about 0.38 at every step.",
   r"Angle (c): $360^\circ(1-0.6180)\approx137.51^\circ$. In the model, turning by this angle between seeds makes the visible spirals come in consecutive Fibonacci numbers.",
-  r"Reality check: 82% of reliably counted spirals had Fibonacci structure, so the model captures most real sunflowers but not all; the study’s point is that the 18% of exceptions are informative about how real seed heads grow.",
+  r"Reality check: 82% of reliably counted spirals had Fibonacci structure, so the model captures most real sunflowers but not all. The study’s title stresses the other 18% too: its non-Fibonacci structure is something any account of how seed heads grow must also explain.",
  ],
  reflection=r"Lucas numbers satisfy the same recurrence but start $L_1=1$, $L_2=3$. Using the eigenvectors, what is $\lim L_{n+1}/L_n$, and why must it be the same as for Fibonacci numbers?",
  discussionSolution=r"Also $\varphi$. Any starting vector that is not a multiple of the eigenvector $(\psi,1)$ has a nonzero $\varphi$-component, and after many steps that component dominates because $|\varphi|>|\psi|$. The starting values change only the constants, not the eigenvalues, so every such sequence grows by the factor $\varphi$ in the long run.",

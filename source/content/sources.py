@@ -200,7 +200,7 @@ card("rs_sunstone", "Mysteries of the Viking sunstone (The Royal Society, news, 
      "Published news release about a peer-reviewed paper",
      "Accessed December 7, 2026. Reports research by Ropars and colleagues in Proceedings of the Royal Society A.",
      [("Summary", "Research published in Proceedings of the Royal Society A suggests that Vikings may have used Iceland spar to navigate at sea"),
-      ("Finding", "Iceland spar, a transparent variety of calcite, could well be the material of the ’sunstone’ of the sagas")])
+      ("Finding", "Iceland spar, a transparent variety of calcite, could well be the material of the ‘sunstone’ of the sagas")])
 
 # ---------------------------------------------------------------- Week 9
 card("brin_page", "The anatomy of a large-scale hypertextual Web search engine (S. Brin and L. Page, Stanford University, 1998)",
@@ -228,7 +228,7 @@ card("uom_turing", "Turing’s Sunflowers: Growing Alan Turing’s legacy (The U
      "Published university news release",
      "Accessed December 7, 2026.",
      [("Turing at Manchester", "From 1948 until his death, Turing worked at The University of Manchester"),
-      ("Fibonacci phyllotaxis", "Turing was one of a number of scientists who tried to explain ’Fibonacci phyllotaxis’"),
+      ("Fibonacci phyllotaxis", "Turing was one of a number of scientists who tried to explain ‘Fibonacci phyllotaxis’"),
       ("Project", "led by the Museum of Science and Industry in Manchester and the Manchester Science Festival")])
 card("glerl_gl", "Physical characteristics of the Great Lakes (NOAA Great Lakes Environmental Research Laboratory)",
      "https://apps.glerl.noaa.gov/coastwatch/webdata/statistic/physical.html",

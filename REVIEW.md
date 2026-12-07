@@ -15,3 +15,11 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the fir
 - `tests/validate_site.py`: pages, links, anchors, assets, PDFs, CSVs, MathJax and MathLive bundles, context length, model panels, figures, a storage key distinct from the sibling sites, and GitHub project-subpath compatibility.
 - `tests/browser_math_check.py`: every page rendered in headless Chrome at phone width with every hint revealed: no MathJax errors and no sideways scrolling.
 - Every figure was looked at and relabeled where text overlapped.
+- Before the first commit, every number in the prose was recomputed. Fixes made then: the air needed per kilogram of fuel (oxygen is 23% of air by mass, not a fifth); the Lake Huron powers $(98/99)^{20}$ and $(21/22)^{20}$; the ion deviations of the rounded ORS recipe (up to 1.4%, not 1%); the density gap for gypsum; the sum of the omitted tidal constituents; and an unsourced claim about the silver content of the medals, now removed.
+
+## Revision log: three exposition passes (December 7, 2026)
+1. **Problem prose.** Every context, prompt, hint, solution, and discussion was re-read against the computed values.
+   - Paris medals discussion: the reflection asked which combination "comes closest" to pure silver, which has no precise meaning without a projection. It now asks which combinations contain no iron ($x+y+z=0$, that is $x(\mathbf g-\mathbf s)+z(\mathbf b-\mathbf s)$) and shows that none of them is pure silver, which is a second proof that $(0,1,0,0)$ is not in the span.
+   - Unsourced or speculative statements were replaced by ones the sources support: uplift of the Santa Cruz Mountains (now just the relative motion of the two blocks at depth), the Fermi resonance in CO₂, the reason for the gap between the loggerhead model's 4.84% and the paper's 4.96%, and what the sunflower study says about its non-Fibonacci 18%.
+   - The jet fuel reality check now says what ICAO's constant implies about the fuel's carbon content, not what real fuel "must" be. The Hong Kong reality check quantifies the half-year harmonic: it shortens the residual from 2.24 °C to 0.53 °C.
+   - Smaller fixes: a garbled PageRank hint, the Loma Prieta context sentence on the span, and curly quotation marks throughout (opening quotes were checked separately).

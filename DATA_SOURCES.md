@@ -519,7 +519,7 @@ All pages accessed 2026-12-07. Values are quoted as published; secondary sources
 | Quantity | Published value |
 |---|---|
 | Summary | Research published in Proceedings of the Royal Society A suggests that Vikings may have used Iceland spar to navigate at sea |
-| Finding | Iceland spar, a transparent variety of calcite, could well be the material of the ’sunstone’ of the sagas |
+| Finding | Iceland spar, a transparent variety of calcite, could well be the material of the ‘sunstone’ of the sagas |
 
 ## Week 9: Web pages, sunflowers, and lakes
 
@@ -561,7 +561,7 @@ All pages accessed 2026-12-07. Values are quoted as published; secondary sources
 | Quantity | Published value |
 |---|---|
 | Turing at Manchester | From 1948 until his death, Turing worked at The University of Manchester |
-| Fibonacci phyllotaxis | Turing was one of a number of scientists who tried to explain ’Fibonacci phyllotaxis’ |
+| Fibonacci phyllotaxis | Turing was one of a number of scientists who tried to explain ‘Fibonacci phyllotaxis’ |
 | Project | led by the Museum of Science and Industry in Manchester and the Manchester Science Festival |
 
 ### Great Lakes maps: physical features of the Great Lakes basin (Environment and Climate Change Canada)
