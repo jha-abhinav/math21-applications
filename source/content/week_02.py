@@ -71,7 +71,7 @@ P(
  solution=[
   r"Pivots: the augmented matrix is already in echelon form, with pivots in the $u$, $d$, and $m$ columns. With all four products, $c$ is free, so the system has infinitely many solutions, one for each admissible amount of 10:26:26.",
   r"Three products (a): with $c=0$, the P₂O₅ row gives $d=50/0.46\approx108.70$ kg, the K₂O row gives $m=50/0.60\approx83.33$ kg, and the N row gives $u=(150-0.18\cdot108.70)/0.46=(150-19.57)/0.46\approx283.55$ kg per hectare.",
-  r"Parametric form: back substitution gives $d=\dfrac{50-0.26c}{0.46}$, $m=\dfrac{50-0.26c}{0.60}$, and $u=\dfrac{150-0.18d-0.10c}{0.46}=\dfrac{150{,}000}{529}+\dfrac{2}{529}\,c\approx283.55+0.0038\,c$.",
+  r"Parametric form: back substitution gives $d=\dfrac{50-0.26c}{0.46}$, $m=\dfrac{50-0.26c}{0.60}$, and, substituting this $d$ into the N row, $u=\dfrac{1}{0.46}\Big(150-0.18\cdot\dfrac{50-0.26c}{0.46}-0.10c\Big)=\dfrac{1}{0.46}\Big(\dfrac{3000}{23}+\dfrac{0.04}{23}\,c\Big)=\dfrac{150{,}000}{529}+\dfrac{2}{529}\,c\approx283.55+0.0038\,c$. The coefficient of $c$ is tiny because two nearly equal amounts of nitrogen cancel, as the reality check explains.",
   r"Adding the complex (b): at $c=100$, $d=(50-26)/0.46\approx52.17$ kg. The prediction holds: every kilogram of 10:26:26 replaces $0.26/0.46\approx0.57$ kg of DAP.",
   r"Largest amount (c): $d\ge0$ and $m\ge0$ both require $0.26c\le50$, that is $c\le50/0.26\approx192.31$ kg; there $u\approx284.28$ kg, still positive. So the admissible blends are the segment $0\le c\le192.31$ of a line in $\mathbb R^4$, and at its far end only urea and 10:26:26 are used.",
   r"Reality check: the urea amount barely moves because each kilogram of 10:26:26 brings 0.10 kg of N while displacing DAP that carried $0.18\times0.57\approx0.102$ kg of N. Every blend weighs about 476 kg per hectare. TNAU itself puts soil-test recommendations first; the blanket rule is the fallback, so these are reference amounts, not a prescription for a particular field.",
@@ -123,7 +123,7 @@ P(
      r"$M(\mathrm{O_2})=2(15.999)$ g/mol. Units check: (g/mol) divided by (g/mol) leaves kg per kg."]),
  ],
  solution=[
-  r"Row reduction: $A\sim\begin{bmatrix}1&0&0&-\tfrac{1}{13}\\0&1&0&-\tfrac{37}{26}\\0&0&1&-\tfrac{12}{13}\end{bmatrix}$, with pivots in the first three columns, so $x_4$ is free. A free variable is expected: four unknowns but only three independent atom balances, and any balanced equation can be scaled.",
+  r"Row reduction: swap the H and O rows, then subtract $\tfrac{26}{12}=\tfrac{13}{6}$ times the C row from the (new) third row: $A\sim\begin{bmatrix}12&0&-1&0\\0&2&-2&-1\\0&0&\tfrac{13}{6}&-2\end{bmatrix}$, an echelon form with pivots in the first three columns, so $x_4$ is free. Continuing to reduced echelon form gives $\begin{bmatrix}1&0&0&-\tfrac{1}{13}\\0&1&0&-\tfrac{37}{26}\\0&0&1&-\tfrac{12}{13}\end{bmatrix}$. A free variable is expected: four unknowns but only three independent atom balances, and any balanced equation can be scaled.",
   r"Parametric form: the reduced rows say $x_1=x_4/13$, $x_2=37x_4/26$, $x_3=12x_4/13$. Writing $x_1=t$ (so $x_4=13t$) gives $x_3=12t$ and $x_2=(2x_3+x_4)/2=\tfrac{37}{2}t$. So $\mathbf x=t\,(1,\tfrac{37}{2},12,13)$, a line through the origin.",
   r"Smallest whole numbers (a): $t=2$ gives $2\,\mathrm{C_{12}H_{26}}+37\,\mathrm{O_2}\to24\,\mathrm{CO_2}+26\,\mathrm{H_2O}$, so the O₂ coefficient is 37. Check: O atoms $74=48+26$.",
   r"CO₂ per kilogram (b): $M(\mathrm{C_{12}H_{26}})=144.132+26.208=170.340$ g/mol and $M(\mathrm{CO_2})=44.009$ g/mol, so $\dfrac{24(44.009)}{2(170.340)}=\dfrac{1056.216}{340.680}\approx3.10$ kg. The prediction holds: the CO₂ is heavier than the fuel because it carries oxygen taken from the air.",
@@ -172,7 +172,7 @@ P(
   Q(r"The first equation leaves one variable free. Using the FAO’s separate estimate that the Sudd loses $L=16.9$ km³/yr, find the Sobat’s flow $S$, in km³ per year.",
     "29.6-33.1+16.9", "km³/yr",
     [r"In parametric form the first row says $L=3.5+S$, so each value of $S$ fixes $L$.",
-     r"Substitute $L=16.9$. Size check: compare with the 29.6 km³/yr measured at Malakal."], decimals=1),
+     r"Substitute $L=16.9$. Size check: $S$ must be positive and smaller than the 29.6 km³/yr measured at Malakal, which includes it."], decimals=1),
   Q(r"FAO notes that the Ethiopian rivers contribute about twice as much as the White Nile system. Compute the ratio (Blue Nile + Atbara) ÷ (White Nile at Malakal) from the gauged flows.",
     "(50.1+10.6)/29.6", "",
     [r"Use the published flows only: Blue Nile at Khartoum, Atbara at its mouth, and White Nile at Malakal.",
@@ -181,8 +181,8 @@ P(
  solution=[
   r"Network and equations: conservation on the upper reach gives $33.1-L+S=29.6$, that is $-L+S=-3.5$; on the lower reach, $29.6+50.1+10.6-E=82.7$, that is $-E=-7.6$.",
   r"Pivots: the augmented matrix has pivots in the $L$ and $E$ columns, so $S$ is free. The general solution is $L=3.5+S$, $S$ free, $E=7.6$. Physically, the gauges at Mongalla and Malakal measure only the difference between the Sobat’s contribution and the Sudd’s loss, not either one separately.",
-  r"Lower reach (a): $E=90.3-82.7=7.6$ km³/yr, about 8.4% of the 90.3 km³/yr entering the main Nile.",
-  r"Sobat (b): with $L=16.9$, $S=L-3.5=13.4$ km³/yr. The prediction: closer to 13, since a loss of about half of 33 km³/yr must be made up by the Sobat to leave 29.6 at Malakal.",
+  r"Lower reach (a): the second row involves only $E$, so the gauges fix it: $E=(29.6+50.1+10.6)-82.7=90.3-82.7=7.6$ km³/yr, about 8.4% of the 90.3 km³/yr entering the main Nile.",
+  r"Sobat (b): with $L=16.9$, $S=L-3.5=13.4$ km³/yr. The prediction holds: about half of the 33 km³/yr entering the Sudd is lost there, so the Sobat must make up most of that loss for 29.6 km³/yr to reach Malakal.",
   r"Ratio (c): $(50.1+10.6)/29.6=60.7/29.6\approx2.05$, which matches the FAO’s ‘about twice’.",
   r"Reality check: both losses are positive, as evaporation must be. Mixing periods is the weak point: the Sudd loss is a 1905–1980 average while the other flows are 1912–1982 averages, and the FAO stresses that averages vary greatly with the period. The structure of the answer does not depend on this: the gauges alone can never separate $L$ from $S$.",
  ],

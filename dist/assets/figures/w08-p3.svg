@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-07T16:13:43.959593</dc:date>
+    <dc:date>2026-12-08T13:36:10.782382</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -431,39 +431,39 @@ L 52.95365 245.420938
 L 51.921546 243.737449 
 L 50.919237 242.036191 
 z
-" clip-path="url(#p5870a6b7d2)" style="fill: #e4eee6; stroke: #e4eee6; stroke-linejoin: miter"/>
+" clip-path="url(#p0ab049be55)" style="fill: #e4eee6; stroke: #e4eee6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 173.814143 171.078735 
 Q 232.661858 137.101052 289.185815 104.465067 
-" clip-path="url(#p5870a6b7d2)" style="fill: none; stroke: #c55d40; stroke-width: 2.4; stroke-linecap: round"/>
+" clip-path="url(#p0ab049be55)" style="fill: none; stroke: #c55d40; stroke-width: 2.4; stroke-linecap: round"/>
     <path d="M 282.936082 104.840351 
 L 289.185815 104.465067 
 L 285.736202 109.690024 
 z
-" clip-path="url(#p5870a6b7d2)" style="fill: #c55d40; stroke: #c55d40; stroke-width: 2.4; stroke-linecap: round"/>
+" clip-path="url(#p0ab049be55)" style="fill: #c55d40; stroke: #c55d40; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
    <g id="patch_4">
     <path d="M 171.079296 170.346829 
 Q 140.730531 117.784226 111.611657 67.351734 
-" clip-path="url(#p5870a6b7d2)" style="fill: none; stroke: #173d38; stroke-width: 2.2; stroke-linecap: round"/>
+" clip-path="url(#p0ab049be55)" style="fill: none; stroke: #173d38; stroke-width: 2.2; stroke-linecap: round"/>
     <path d="M 111.98694 73.601467 
 L 111.611657 67.351734 
 L 116.836613 70.801347 
 z
-" clip-path="url(#p5870a6b7d2)" style="fill: #173d38; stroke: #173d38; stroke-width: 2.2; stroke-linecap: round"/>
+" clip-path="url(#p0ab049be55)" style="fill: #173d38; stroke: #173d38; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="patch_5">
     <path d="M 224.055 172.08 
 C 224.055 167.537859 223.459587 163.015251 222.283995 158.62788 
 C 221.108402 154.240509 219.362741 150.02611 217.09167 146.0925 
-" clip-path="url(#p5870a6b7d2)" style="fill: none; stroke: #c55d40; stroke-linejoin: miter"/>
+" clip-path="url(#p0ab049be55)" style="fill: none; stroke: #c55d40; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 202.687936 154.4085 
 C 198.00296 146.293884 190.27812 140.366405 181.227442 137.941284 
 C 172.176763 135.516162 162.523116 136.787088 154.4085 141.472064 
-" clip-path="url(#p5870a6b7d2)" style="fill: none; stroke: #60726a; stroke-linejoin: miter"/>
+" clip-path="url(#p0ab049be55)" style="fill: none; stroke: #60726a; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 50.919237 242.036191 
@@ -601,17 +601,17 @@ L 57.3748 251.968921
 L 54.015294 247.08624 
 L 50.919237 242.036191 
 L 50.919237 242.036191 
-" clip-path="url(#p5870a6b7d2)" style="fill: none; stroke: #1d7165; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p0ab049be55)" style="fill: none; stroke: #1d7165; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 5.76 172.08 
 L 338.4 172.08 
-" clip-path="url(#p5870a6b7d2)" style="fill: none; stroke: #60726a; stroke-width: 0.7; stroke-linecap: square"/>
+" clip-path="url(#p0ab049be55)" style="fill: none; stroke: #60726a; stroke-width: 0.7; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 172.08 338.4 
 L 172.08 5.76 
-" clip-path="url(#p5870a6b7d2)" style="fill: none; stroke: #60726a; stroke-width: 0.7; stroke-linecap: square"/>
+" clip-path="url(#p0ab049be55)" style="fill: none; stroke: #60726a; stroke-width: 0.7; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <!-- optic axis -->
@@ -1300,7 +1300,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p5870a6b7d2">
+  <clipPath id="p0ab049be55">
    <rect x="5.76" y="5.76" width="332.64" height="332.64"/>
   </clipPath>
  </defs>

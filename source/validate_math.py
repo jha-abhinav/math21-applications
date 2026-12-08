@@ -370,6 +370,22 @@ def prose_checks():
     # W03-P1 discussion: x(g - s) + z(b - s) = (6x, -2x - 507z, 437z, 0)
     xg, zb = symbols("xg zb"); comb = xg*(gV - sV) + zb*(bV - sV)
     assert list(comb) == [6*xg, -2*xg - 507*zb, 437*zb, 0]
+    # Round 4 intermediate steps
+    assert abs(150 - 0.18*50/0.46 - 3000/23) < 1e-9 and abs(0.18*0.26/0.46 - 0.10 - 0.04/23) < 1e-12        # W02-P1
+    Ae = Matrix([[12, 0, -1, 0], [0, 2, -2, -1], [26, 0, 0, -2]]); Ae[2, :] = Ae[2, :] - Q(13, 6)*Ae[0, :]      # W02-P2
+    assert Ae == Matrix([[12, 0, -1, 0], [0, 2, -2, -1], [0, 0, Q(13, 6), -2]])
+    S_ = Matrix([[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1]]); r3 = S_[2, :] - S_[0, :]; r4 = S_[3, :] + r3 - S_[1, :]  # W05-P3
+    assert list(r3) == [0, -1, 1, 0] and list(r4) == [0, 0, 0, 0]
+    assert abs(0.0722*0.20079 - 0.01450) < 1e-5                                                                   # W04-P1
+    assert abs(28.984104*12 - 347.81) < 0.005 and abs(15.041069*12 - 180.49) < 0.005                            # W07-P2
+    mu = symbols("mu"); assert simplify((Lk - mu*eye(4)).det() - mu*(mu - 1)*(mu**2 + mu + Q(1, 2))) == 0      # W09-P1
+    assert abs(0.78625*0.0375 - 0.029484) < 1e-6 and abs(0.78625*0.85 - 0.668313) < 1e-6 and abs(0.130734/0.331688 - 0.3941) < 5e-5
+    assert abs(math.log(21/22)/math.log(98/99) - 4.582) < 5e-4 and abs(math.log(4.5822) - 1.5222) < 5e-4 and abs(math.log((98/99)/(21/22)) - 0.036368) < 1e-6  # W09-P3
+    Sx, Sy, Sxx, Sxy = 14.376973899902858, 17.36344868309795, 35.85465316922112, 43.710711047370935           # W10-P1
+    assert abs(6*Sxy - 262.2643) < 5e-5 and abs(Sx*Sy - 249.6338) < 5e-5 and abs(6*Sxx - 215.1279) < 5e-5 and abs(Sx**2 - 206.6974) < 5e-5
+    assert abs(math.log10(2867) - 3.4574) < 5e-5
+    dif = [yh_[k] - yh_[k + 6] for k in range(6)]; assert np.allclose(dif, [-12.4, -11.6, -8.4, -2.7, 4.1, 10.1])  # W10-P2
+    assert abs(sum(dif[k]*math.cos(2*math.pi*k/12) for k in range(6)) + 37.443) < 5e-4 and abs(sum(dif[k]*math.sin(2*math.pi*k/12) for k in range(6)) + 7.174) < 5e-4
     # W10-P3: residuals in the order of the results
     assert list(bmas - Amas*rat) == [Q(-9, 4), Q(1, 4), Q(3, 2), 1, Q(5, 4), Q(3, 4)]
     print("PASS: numbers quoted in solutions, hints, and discussions re-derived.")
