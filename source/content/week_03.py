@@ -83,6 +83,7 @@ P(
  discussionSolution=r"Every medal carries the same 18 g of iron, so $x\mathbf g+y\mathbf s+z\mathbf b$ has no iron exactly when $x+y+z=0$, that is, for the combinations $x(\mathbf g-\mathbf s)+z(\mathbf b-\mathbf s)$. The simplest, $\mathbf g-\mathbf s=(6,-2,0,0)$, trades a silver medal for a gold one: 6 g of gold gained and 2 g of silver given up. None of them is pure silver: $x(\mathbf g-\mathbf s)+z(\mathbf b-\mathbf s)=(6x,\,-2x-507z,\,437z,\,0)$ has no gold and no alloy only when $x=z=0$, which gives the zero vector. That is another way to see that $(0,1,0,0)$ is not in the span.",
  figure={"file": "w03-p1", "alt": "Stacked bars for the three medals showing grams of gold, silver, bronze alloy, and iron: gold medal 6 + 505 + 18 = 529 g, silver medal 507 + 18 = 525 g, bronze medal 437 + 18 = 455 g, with the 18 g iron segment the same in every bar.",
          "caption": r"The model: the material vectors $\mathbf g$, $\mathbf s$, and $\mathbf b$. Every medal carries the same 18 g of Eiffel Tower iron."},
+ photo={"file": "w03-p1.jpg", "alt": "Obverse and reverse of the Paris 2024 Olympic medals on display at the Monnaie de Paris", "credit": "AlSepPhoenix", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Medailles-olympiques-Paris2024.jpg"},
 ),
 P(
  title="Two routes from natural gas to hydrogen",
@@ -139,6 +140,7 @@ P(
  discussionSolution=r"Yes: $-3\mathbf r_1+\mathbf r_2+4\mathbf r_3=(3,3,-3,-9,0,0)+(0,-1,-1,1,1,0)+(-4,0,4,8,0,-2)=(-1,2,0,0,1,-2)$, which is exactly $\mathrm{CH_4+2O_2\to CO_2+2H_2O}$. A negative weight means running a reaction backward: here reforming runs in reverse three times ($\mathrm{CO+3H_2\to CH_4+H_2O}$). Being in the span only says that the atom bookkeeping can be assembled from these steps; it says nothing about whether a real reactor would run that combination.",
  figure={"file": "w03-p2", "alt": "A grid with one row per substance (CH4, H2O, CO, H2, CO2, O2) and one column per reaction vector r1, r2, r3, and r1 + r2, with negative entries shaded blue (used) and positive entries shaded orange (made); in r1 + r2 the CO entry is zero.",
          "caption": r"The model: each reaction is a column vector of moles used (negative) and made (positive); adding columns runs reactions in sequence."},
+ photo={"file": "w03-p2.jpg", "alt": "A natural gas processing plant in Aderklaa, Lower Austria", "credit": "C.Stadler/Bwag", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Aderklaa_-_Gasstation.JPG"},
 ),
 P(
  title="Which way did the Santa Cruz Mountains move in 1989?",
@@ -194,6 +196,7 @@ P(
  discussionSolution=r"No. The slip vector describes the jump across the fault itself, kilometers below the surface; the ground above bends elastically, so benchmarks move in directions that depend on where they sit. The geodetic model works the other way round: it finds the one in-plane slip vector whose elastic effects best match all the benchmark motions together.",
  figure={"file": "w03-p3", "alt": "A 3D sketch of the fault plane dipping 70 degrees to the southwest, with the strike vector s along its top edge, the up-dip vector u in the plane, the slip w = -1.6 s + 1.2 u drawn as the diagonal of the parallelogram they span, and the normal n perpendicular to the plane.",
          "caption": r"The model: the fault plane is $\operatorname{span}\{\mathbf s,\mathbf u\}$, and the slip $\mathbf w=-1.6\mathbf s+1.2\mathbf u$ lies in it. Not to scale."},
+ photo={"file": "w03-p3.jpg", "alt": "Aerial view of collapsed sections of the Cypress Viaduct of Interstate 880 in Oakland after the 1989 Loma Prieta earthquake", "credit": "H.G. Wilshire, U.S. Geological Survey", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Cypress_structure.jpeg"},
 ),
  ],
 }

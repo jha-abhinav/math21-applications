@@ -80,6 +80,7 @@ P(
  discussionSolution=r"Yes for 150 : 50 : 50, no for 150 : 60 : 40. With only $u$ and $c$, the rows read $0.46u+0.10c=150$, $0.26c=50$, and $0.26c=50$: consistent, with $c\approx192.31$ and $u\approx284.28$. For 150 : 60 : 40 the last two rows become $0.26c=60$ and $0.26c=40$; subtracting gives $0=20$, an inconsistent system. The complex supplies phosphate and potash in a fixed 1 : 1 ratio, so it cannot meet any target with a different ratio.",
  figure={"file": "w02-p1", "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at the same value of c, where the shaded range of admissible blends ends.",
          "caption": r"The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill the shaded interval of $c$."},
+ photo={"file": "w02-p1.jpg", "alt": "Green rice paddies in Thanjavur district, Tamil Nadu, India", "credit": "Ricardo.martins", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Paddy_Fields_Thanjavur.jpg"},
 ),
 P(
  title="Balancing the combustion of jet fuel",
@@ -134,6 +135,7 @@ P(
  discussionSolution=r"Closer. C₁₂H₂₄ has the same carbon with less hydrogen, so a kilogram of it holds more carbon. Balancing gives $\mathrm{C_{12}H_{24}}+18\,\mathrm{O_2}\to12\,\mathrm{CO_2}+12\,\mathrm{H_2O}$, and $\dfrac{12(44.009)}{12(12.011)+24(1.008)}=\dfrac{528.108}{168.324}\approx3.14$ kg of CO₂ per kilogram, within 0.6% of 3.157.",
  figure={"file": "w02-p2", "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
          "caption": r"The model: one row per element and one column per substance. Balanced equations are the vectors in $\operatorname{Nul}A$, a line through the origin."},
+ photo={"file": "w02-p2.jpg", "alt": "An EVA Air Boeing 777 being refueled on the apron at Taiwan Taoyuan International Airport", "credit": "Bahnfrend", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:EVA_Air_Boeing_777_B-16720_Taiwan_Taoyuan_2026_(01).jpg"},
 ),
 P(
  title="Following the Nile from swamp to desert",
@@ -190,6 +192,7 @@ P(
  discussionSolution=r"It would gain a row and lose its free variable. The new gauge splits the upper reach into two: $33.1-L=Q$ (the measured outflow $Q$) and $Q+S=29.6$. Now both $L$ and $S$ are pivot variables, so the system has a unique solution. For example, the FAO’s tail-of-swamps value $Q=16.1$ gives $L=17.0$ and $S=13.5$ km³/yr, close to the values above.",
  figure={"file": "w02-p3", "alt": "A schematic network of the Nile from Mongalla (33.1) through the Sudd (loss L) to Malakal (29.6), with the Sobat (S) joining above Malakal, the Blue Nile (50.1) joining at Khartoum, the Atbara (10.6) joining further north, a loss E along the main Nile, and Dongola (82.7) at the end.",
          "caption": r"The model: conservation on each reach. Gauged flows (km³/yr) are printed; the unknowns $L$, $S$, and $E$ are in italics. Not to scale."},
+ photo={"file": "w02-p3.jpg", "alt": "CBERS-4 satellite image of the Sudd wetlands in South Sudan, with the White Nile and its tributaries crossing the flooded plains", "credit": "Coordenação-Geral de Observação da Terra/INPE", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Pantanal_Sudd,_Sud%C3%A3o_do_Sul.jpg"},
 ),
  ],
 }

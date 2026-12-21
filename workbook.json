@@ -1168,6 +1168,14 @@
       "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at the same value of c, where the shaded range of admissible blends ends.",
       "caption": "The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill the shaded interval of $c$."
      },
+     "photo": {
+      "file": "w02-p1.jpg",
+      "alt": "Green rice paddies in Thanjavur district, Tamil Nadu, India",
+      "credit": "Ricardo.martins",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Paddy_Fields_Thanjavur.jpg"
+     },
      "extension": false,
      "id": "w02-p1"
     },
@@ -1259,6 +1267,14 @@
       "file": "w02-p2",
       "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
       "caption": "The model: one row per element and one column per substance. Balanced equations are the vectors in $\\operatorname{Nul}A$, a line through the origin."
+     },
+     "photo": {
+      "file": "w02-p2.jpg",
+      "alt": "An EVA Air Boeing 777 being refueled on the apron at Taiwan Taoyuan International Airport",
+      "credit": "Bahnfrend",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:EVA_Air_Boeing_777_B-16720_Taiwan_Taoyuan_2026_(01).jpg"
      },
      "extension": false,
      "id": "w02-p2"
@@ -1354,6 +1370,14 @@
       "file": "w02-p3",
       "alt": "A schematic network of the Nile from Mongalla (33.1) through the Sudd (loss L) to Malakal (29.6), with the Sobat (S) joining above Malakal, the Blue Nile (50.1) joining at Khartoum, the Atbara (10.6) joining further north, a loss E along the main Nile, and Dongola (82.7) at the end.",
       "caption": "The model: conservation on each reach. Gauged flows (km³/yr) are printed; the unknowns $L$, $S$, and $E$ are in italics. Not to scale."
+     },
+     "photo": {
+      "file": "w02-p3.jpg",
+      "alt": "CBERS-4 satellite image of the Sudd wetlands in South Sudan, with the White Nile and its tributaries crossing the flooded plains",
+      "credit": "Coordenação-Geral de Observação da Terra/INPE",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Pantanal_Sudd,_Sud%C3%A3o_do_Sul.jpg"
      },
      "extension": false,
      "id": "w02-p3"
@@ -1498,6 +1522,14 @@
       "alt": "Stacked bars for the three medals showing grams of gold, silver, bronze alloy, and iron: gold medal 6 + 505 + 18 = 529 g, silver medal 507 + 18 = 525 g, bronze medal 437 + 18 = 455 g, with the 18 g iron segment the same in every bar.",
       "caption": "The model: the material vectors $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$. Every medal carries the same 18 g of Eiffel Tower iron."
      },
+     "photo": {
+      "file": "w03-p1.jpg",
+      "alt": "Obverse and reverse of the Paris 2024 Olympic medals on display at the Monnaie de Paris",
+      "credit": "AlSepPhoenix",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Medailles-olympiques-Paris2024.jpg"
+     },
      "extension": false,
      "id": "w03-p1"
     },
@@ -1592,6 +1624,14 @@
       "alt": "A grid with one row per substance (CH4, H2O, CO, H2, CO2, O2) and one column per reaction vector r1, r2, r3, and r1 + r2, with negative entries shaded blue (used) and positive entries shaded orange (made); in r1 + r2 the CO entry is zero.",
       "caption": "The model: each reaction is a column vector of moles used (negative) and made (positive); adding columns runs reactions in sequence."
      },
+     "photo": {
+      "file": "w03-p2.jpg",
+      "alt": "A natural gas processing plant in Aderklaa, Lower Austria",
+      "credit": "C.Stadler/Bwag",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Aderklaa_-_Gasstation.JPG"
+     },
      "extension": false,
      "id": "w03-p2"
     },
@@ -1684,6 +1724,14 @@
       "file": "w03-p3",
       "alt": "A 3D sketch of the fault plane dipping 70 degrees to the southwest, with the strike vector s along its top edge, the up-dip vector u in the plane, the slip w = -1.6 s + 1.2 u drawn as the diagonal of the parallelogram they span, and the normal n perpendicular to the plane.",
       "caption": "The model: the fault plane is $\\operatorname{span}\\{\\mathbf s,\\mathbf u\\}$, and the slip $\\mathbf w=-1.6\\mathbf s+1.2\\mathbf u$ lies in it. Not to scale."
+     },
+     "photo": {
+      "file": "w03-p3.jpg",
+      "alt": "Aerial view of collapsed sections of the Cypress Viaduct of Interstate 880 in Oakland after the 1989 Loma Prieta earthquake",
+      "credit": "H.G. Wilshire, U.S. Geological Survey",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:Cypress_structure.jpeg"
      },
      "extension": false,
      "id": "w03-p3"
@@ -1811,6 +1859,14 @@
       "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum drawn as a fourth vector. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, b) lying in it.",
       "caption": "The model: the columns of $M$ are the primaries, and their sum is white (left). The kernel of the luminance map is a plane (right)."
      },
+     "photo": {
+      "file": "w04-p1.jpg",
+      "alt": "Macro photograph of a laptop LCD screen showing the red, green, and blue subpixels of a rainbow pattern",
+      "credit": "Politelyinsulting",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg"
+     },
      "extension": false,
      "id": "w04-p1"
     },
@@ -1899,6 +1955,14 @@
       "file": "w04-p2",
       "alt": "A sketch of Earth with its polar axis, the Earth-centered x, y, and z axes, and ALMA at latitude 23 degrees south, where three short arrows show the local east, north, and up directions; north tilts toward the North Pole and up points away from Earth’s center.",
       "caption": "The model: the local frame at ALMA. The rows of $R$ are the east, north, and up unit vectors written in Earth’s frame. Not to scale."
+     },
+     "photo": {
+      "file": "w04-p2.jpg",
+      "alt": "Antennas of the Atacama Large Millimeter/submillimeter Array (ALMA) on the Chajnantor Plateau, Chile, in a long-exposure night photograph",
+      "credit": "ESO/B. Tafreshi (twanight.org)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:ALMA_antennas_on_Chajnantor.jpg"
      },
      "extension": false,
      "id": "w04-p2"
@@ -1992,6 +2056,14 @@
       "file": "w04-p3",
       "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle theta east of north.",
       "caption": "The model: sunlight projects each point along $\\mathbf s$ onto the ground. The kernel of $P$ is the line of the sun’s rays. Not to scale."
+     },
+     "photo": {
+      "file": "w04-p3.jpg",
+      "alt": "The Brihat Samrat Yantra, the giant sundial at Jantar Mantar in Jaipur, India",
+      "credit": "Jakub Hałun",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:20191218_Brihat_Samrat_Yantra,_Jantar_Mantar,_Jaipur,_0909_8993.jpg"
      },
      "extension": false,
      "id": "w04-p3"
@@ -2123,6 +2195,14 @@
       "alt": "Bars comparing the five ion concentrations from the published recipe with the published targets (75, 65, 20, 10, 75 mmol per liter), each target drawn with a plus or minus 10 percent band; every recipe bar falls inside its band.",
       "caption": "The model: $A\\mathbf g$ for the published recipe against the targets and their ±10% tolerance."
      },
+     "photo": {
+      "file": "w05-p1.jpg",
+      "alt": "A UNICEF packet of oral rehydration salts",
+      "credit": "Cjp24",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Oral_rehydration_salts_-_Packet.jpg"
+     },
      "extension": false,
      "id": "w05-p1"
     },
@@ -2211,6 +2291,14 @@
       "file": "w05-p2",
       "alt": "A pipeline diagram: linear screen RGB goes through M to XYZ under D65, then through A to XYZ under D50; arrows back show B = A inverse and M inverse. Below, the D65 white point (0.950, 1, 1.089), which A maps to the white of D50 light.",
       "caption": "The model: matrix products as a pipeline. $AM$ goes forward; $(AM)^{-1}=M^{-1}B$ comes back."
+     },
+     "photo": {
+      "file": "w05-p2.jpg",
+      "alt": "An X-Rite ColorChecker Passport Photo 2 colour target",
+      "credit": "Jacek Halicki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:2024_X-Rite_ColorChecker_Passport_Photo_2_(1).jpg"
      },
      "extension": false,
      "id": "w05-p2"
@@ -2306,6 +2394,14 @@
       "file": "w05-p3",
       "alt": "Left: a 2 by 2 grid of pixels mu1 to mu4 with two horizontal beams, two vertical beams, and a diagonal beam through mu1 and mu4. Right: the same grid with each pixel unknown and the five measurements: row sums 0.38 and 0.59, column sums 0.38 and 0.59, and the diagonal 0.59 times the square root of 2.",
       "caption": "The model: each beam measures a sum of attenuations along its path. Four row and column beams give four equations in four unknowns; the diagonal beam adds a fifth."
+     },
+     "photo": {
+      "file": "w05-p3.jpg",
+      "alt": "A patient model positioned in a computed tomography (CT) scanner",
+      "credit": "Daniel Sone / National Cancer Institute",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:Model_positioned_in_computed_tomography_scanner.jpg"
      },
      "extension": false,
      "id": "w05-p3"
@@ -2436,6 +2532,14 @@
       "alt": "A side view, looking along b, of the slanted unit cell: the vector a horizontal, c leaning back at 118.6 degrees, and the dashed vector c’ = c + 2a leaning forward at a smaller angle beta’; the two parallelograms spanned by (a, c) and (a, c’) have the same base and height, hence the same area.",
       "caption": "The model, seen along $\\mathbf b$: cells spanned by $(\\mathbf a,\\mathbf c)$ and $(\\mathbf a,\\mathbf c+2\\mathbf a)$ have the same base and height, so the same determinant."
      },
+     "photo": {
+      "file": "w06-p1.jpg",
+      "alt": "Huge gypsum crystals in the Cueva de los Cristales at Naica, Mexico, with a person visible for scale",
+      "credit": "Alexander Van Driessche",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Cristales_cueva_de_Naica.JPG"
+     },
      "extension": false,
      "id": "w06-p1"
     },
@@ -2525,6 +2629,14 @@
       "file": "w06-p2",
       "alt": "Left: the two columns of E drawn as vectors in the plane for 660 and 940 nanometers, far from parallel, spanning a large parallelogram; and for 800 and 940 nanometers, nearly parallel, spanning a thin parallelogram. Right: absorption of HbO2 and Hb against wavelength at the three tabulated points.",
       "caption": "The model: $|\\det E|$ is the area spanned by the columns. Nearly parallel columns (800/940 nm) span a thin parallelogram and give unstable answers."
+     },
+     "photo": {
+      "file": "w06-p2.jpg",
+      "alt": "A finger-mounted Pulox pulse oximeter showing oxygen saturation and pulse rate",
+      "credit": "Stefan Bellini",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Pulox_Pulse_Oximeter.JPG"
      },
      "extension": false,
      "id": "w06-p2"
@@ -2618,6 +2730,14 @@
       "file": "w06-p3",
       "alt": "A globe in orthographic projection centered on the central Pacific, with dots at Honolulu, Hanga Roa, and Auckland joined by great-circle arcs that enclose the shaded Polynesian Triangle, and the three vectors from Earth’s center to the corners sketched in an inset.",
       "caption": "The model: the spherical triangle with corners $\\mathbf h$, $\\mathbf r$, $\\mathbf a$. Land outlines: Natural Earth (public domain)."
+     },
+     "photo": {
+      "file": "w06-p3.jpg",
+      "alt": "The double-hulled Hawaiian voyaging canoe Hōkūleʻa sailing off Honolulu",
+      "credit": "HongKongHuey",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Hokule%27aSailing2009.jpg"
      },
      "extension": false,
      "id": "w06-p3"
@@ -2743,6 +2863,14 @@
       "alt": "Three overlapping circles, one per parity check, with the seven positions placed in the regions: positions 1, 2, and 4 each in one circle only, 3, 5, and 6 in two circles, and 7 in all three.",
       "caption": "The model: each parity check is a circle; position $j$ sits in the circles given by the binary digits of $j$. Failed checks locate a single error."
      },
+     "photo": {
+      "file": "w07-p1.jpg",
+      "alt": "Aerial view of the AT&T Bell Laboratories site in Murray Hill, New Jersey",
+      "credit": "U.S. Geological Survey",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:AT%26T_Murray_Hill.jpg"
+     },
      "extension": false,
      "id": "w07-p1"
     },
@@ -2834,6 +2962,14 @@
       "alt": "The model tide h(t) over 48 hours, a curve with two unequal highs per day, drawn as the sum of the M2 component, a 12.4-hour oscillation of amplitude 0.49 m, and the K1 component, a 23.9-hour oscillation of amplitude 0.37 m, with the point t = 12 hours marked.",
       "caption": "The model: $h(t)$ (solid) is a linear combination of the M2 and K1 curves (dashed), which are themselves combinations of cosines and sines."
      },
+     "photo": {
+      "file": "w07-p2.jpg",
+      "alt": "The coast of Monterey Bay, California",
+      "credit": "Joe Milmoe / U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:Monterey_Bay_Coast_(7161010684).jpg"
+     },
      "extension": false,
      "id": "w07-p2"
     },
@@ -2924,6 +3060,14 @@
       "file": "w07-p3",
       "alt": "A cycle diagram: ClO pairs into (ClO)2, sunlight splits (ClO)2 into ClOO and Cl, ClOO splits into Cl and O2, and Cl reacts with O3 to make ClO and O2, closing the loop; the arrows are labeled with unknown weights x1 to x4.",
       "caption": "The model: a cycle runs reaction $j$ a number $x_j$ of times, with weights that return every chlorine species: $N_{\\text{Cl}}\\mathbf x=\\mathbf 0$."
+     },
+     "photo": {
+      "file": "w07-p3.jpg",
+      "alt": "NOAA satellite map of the Antarctic ozone hole over the South Pole at its annual maximum in October 2015",
+      "credit": "NOAA",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:Ozone_Hole_Over_Antarctica_Reaches_Annual_Maximum_(24270792702).jpg"
      },
      "extension": false,
      "id": "w07-p3"
@@ -3060,6 +3204,14 @@
       "alt": "The three normal modes of the model CO2 molecule drawn as arrows on three dots, oxygen, carbon, oxygen: translation with three equal arrows; the symmetric stretch with the oxygens moving apart and the carbon still; and the antisymmetric stretch with both oxygens moving one way and the carbon moving the other way, by an amount marked with a question mark. The measured frequencies 1333 and 2349 per centimeter label the two stretches.",
       "caption": "The model: the eigenvectors of $M^{-1}K$ are the normal modes; arrows show the eigenvector entries, and the carbon’s entry in the antisymmetric mode is part (b)."
      },
+     "photo": {
+      "file": "w08-p1.jpg",
+      "alt": "Ball-and-stick molecular model of carbon dioxide, with a central black carbon atom and two red oxygen atoms",
+      "credit": "Jynto",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Carbon_dioxide_3D_ball.png"
+     },
      "extension": false,
      "id": "w08-p1"
     },
@@ -3148,6 +3300,14 @@
       "file": "w08-p2",
       "alt": "Left: the share of the population in each of the five stages over 60 years, starting from 1000 adults, settling to the stable distribution of about 24, 65, 10, 0.7, and 0.3 percent. Right: the total population on a logarithmic scale, which after the first decades falls along a straight line: the same factor every year.",
       "caption": "The model: repeated multiplication by $A$ (the power method) settles into the dominant eigenvector, after which the population shrinks by the same factor $\\lambda$ each year."
+     },
+     "photo": {
+      "file": "w08-p2.jpg",
+      "alt": "Underside of a loggerhead sea turtle as it swims overhead",
+      "credit": "ukanda",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"
      },
      "extension": false,
      "id": "w08-p2"
@@ -3242,6 +3402,14 @@
       "file": "w08-p3",
       "alt": "The ellipse x transpose E x = 1 in the plane, tilted so that its long and short axes lie along the two perpendicular eigenvectors of E, with the optic axis (the eigenvector of the smaller eigenvalue, along the long axis) drawn as an arrow and the perpendicular polarization drawn as a second arrow.",
       "caption": "The model: the eigenvectors of the symmetric matrix $E$ are the axes of the ellipse $\\mathbf x^TE\\mathbf x=1$ and are perpendicular; the optic axis lies along the eigenvector for the smaller eigenvalue."
+     },
+     "photo": {
+      "file": "w08-p3.jpg",
+      "alt": "Printed text seen doubled through a transparent Iceland spar calcite crystal, demonstrating double refraction",
+      "credit": "Furrfu",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:3310.calcite_(Iceland_Spar)_birefringence.jpg"
      },
      "extension": false,
      "id": "w08-p3"
@@ -3374,6 +3542,14 @@
       "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, falling along a straight line.",
       "caption": "The model: the four-page web, with circle areas proportional to PageRank (the steady state of $G$); the right panel shows the distance shrinking by a constant factor $|\\lambda|$ per click."
      },
+     "photo": {
+      "file": "w09-p1.jpg",
+      "alt": "Exterior of the Gates Computer Science Building on the Stanford University campus",
+      "credit": "Frank Schulenburg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Gates_Computer_Science_Building_(2025)-L1007406.jpg"
+     },
      "extension": false,
      "id": "w09-p1"
     },
@@ -3463,6 +3639,14 @@
       "file": "w09-p2",
       "alt": "Left: a model seed head of 500 dots, each turned by the same angle from the one before, with radius growing like the square root of the seed number, in which spiral arms are visible. Right: the ratios of consecutive Fibonacci numbers, 1, 2, 1.5, 1.67, 1.6, and so on, approaching a dashed line at the golden ratio.",
       "caption": "The model: seeds turned by $360^\\circ(1-1/\\varphi)$ form Fibonacci spirals (left); $F_{n+1}/F_n\\to\\varphi$, the dominant eigenvalue (right)."
+     },
+     "photo": {
+      "file": "w09-p2.jpg",
+      "alt": "Close-up of a sunflower head (Helianthus annuus) in Las Cruces, New Mexico",
+      "credit": "NathanScientific",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Close-up_sunflower_head,_New_Mexico,_U.S.jpg"
      },
      "extension": false,
      "id": "w09-p2"
@@ -3554,6 +3738,14 @@
       "file": "w09-p3",
       "alt": "The fractions of the pollutant in Lake Michigan and Lake Huron over 150 years after it enters Lake Michigan: Michigan’s fraction decays slowly from 1, while Huron’s rises from 0 to a single peak and then decays alongside Michigan, at a fixed fraction of its level.",
       "caption": "The model: $m_k$ and $h_k$ from $\\mathbf x_k=A^k(1,0)$. After the fast mode fades, $h_k$ stays a fixed fraction of $m_k$: the ratio in the slow eigenvector."
+     },
+     "photo": {
+      "file": "w09-p3.jpg",
+      "alt": "Lake Michigan and Lake Huron photographed from the International Space Station in April 2022",
+      "credit": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:ISS067-E-14016_Lake_Michigan%E2%80%93Huron.jpg"
      },
      "extension": false,
      "id": "w09-p3"
@@ -3693,6 +3885,14 @@
       "alt": "A log-log plot of orbital period against distance from the sun for Mercury through Saturn, with the least-squares line passing almost exactly through the six points, and Uranus plotted beyond the data, just above the extended line.",
       "caption": "The model: the least-squares line through the six classical planets, extended to Uranus."
      },
+     "photo": {
+      "file": "w10-p1.jpg",
+      "alt": "A montage of spacecraft images of the planets of the Solar System, from Mercury at the top to Pluto at the bottom",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Solar_System_Montage_-_GPN-2000-000454.jpg"
+     },
      "extension": false,
      "id": "w10-p1"
     },
@@ -3782,6 +3982,14 @@
       "file": "w10-p2",
       "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted constant-plus-cosine curve, the mean drawn as a dashed line, and the residuals drawn as short vertical segments.",
       "caption": "The model: $\\hat{\\mathbf y}=a_0\\mathbf 1+a_1\\mathbf c+b_1\\mathbf s$, the projection of the twelve monthly normals onto three orthogonal vectors."
+     },
+     "photo": {
+      "file": "w10-p2.jpg",
+      "alt": "Front view of the Hong Kong Observatory headquarters in Tsim Sha Tsui during an open day",
+      "credit": "Stewart~惡龍",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "page": "https://commons.wikimedia.org/wiki/File:Front_View_-_TST_Observatory,_HK_-_2007-03-25.jpg"
      },
      "extension": false,
      "id": "w10-p2"
@@ -3873,6 +4081,14 @@
       "file": "w10-p3",
       "alt": "The four teams as circles at the corners of a square, labeled with their unknown ratings, and the six games as lines between them, each labeled with its score; the Argentina–Saudi Arabia game, 1–2, is highlighted.",
       "caption": "The model: each game is an edge whose goal difference measures the difference of two ratings. Only differences are determined, because $(1,1,1,1)\\in\\operatorname{Nul}A$."
+     },
+     "photo": {
+      "file": "w10-p3.jpg",
+      "alt": "Education City Stadium in Doha during a 2022 FIFA World Cup match",
+      "credit": "Mohammed Sardar/Kushared",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Education_city_stadium_2022.jpg"
      },
      "extension": false,
      "id": "w10-p3"

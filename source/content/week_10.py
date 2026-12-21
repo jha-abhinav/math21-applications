@@ -79,6 +79,7 @@ P(
  discussionSolution=r"On log axes the law is linear, so the unknowns enter linearly and ordinary least squares applies; and every planet counts by its relative error. Fitting raw periods would weight absolute errors in days, so Saturn’s 10,747 days would dominate and Mercury’s 88 days would barely matter.",
  figure={"file": "w10-p1", "alt": "A log-log plot of orbital period against distance from the sun for Mercury through Saturn, with the least-squares line passing almost exactly through the six points, and Uranus plotted beyond the data, just above the extended line.",
          "caption": r"The model: the least-squares line through the six classical planets, extended to Uranus."},
+ photo={"file": "w10-p1.jpg", "alt": "A montage of spacecraft images of the planets of the Solar System, from Mercury at the top to Pluto at the bottom", "credit": "NASA/JPL", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:The_Solar_System_Montage_-_GPN-2000-000454.jpg"},
 ),
 P(
  title="Hong Kong’s year as a projection onto a cosine",
@@ -132,6 +133,7 @@ P(
  discussionSolution=r"No. The half-year vectors are orthogonal to $\mathbf 1$, $\mathbf c$, and $\mathbf s$ when sampled at twelve equally spaced months, so the projection onto the larger subspace is the old projection plus two new, independent terms. Orthogonality is what lets each coefficient be computed on its own; without it, adding a column would change every coefficient.",
  figure={"file": "w10-p2", "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted constant-plus-cosine curve, the mean drawn as a dashed line, and the residuals drawn as short vertical segments.",
          "caption": r"The model: $\hat{\mathbf y}=a_0\mathbf 1+a_1\mathbf c+b_1\mathbf s$, the projection of the twelve monthly normals onto three orthogonal vectors."},
+ photo={"file": "w10-p2.jpg", "alt": "Front view of the Hong Kong Observatory headquarters in Tsim Sha Tsui during an open day", "credit": "Stewart~惡龍", "license": "CC BY-SA 2.5", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/", "page": "https://commons.wikimedia.org/wiki/File:Front_View_-_TST_Observatory,_HK_-_2007-03-25.jpg"},
 ),
 P(
  title="Rating the teams of a World Cup group",
@@ -186,6 +188,7 @@ P(
  discussionSolution=r"Every rating increases by 0.5: $(1.25,\ 0.5,\ 0.25,\ 0)$. The predicted differences $r_i-r_j$ do not change at all, because the two solutions differ by a vector in $\operatorname{Nul}A$, namely $0.5(1,1,1,1)$. Only differences of ratings are meaningful; the extra condition only chooses which solution to report.",
  figure={"file": "w10-p3", "alt": "The four teams as circles at the corners of a square, labeled with their unknown ratings, and the six games as lines between them, each labeled with its score; the Argentina–Saudi Arabia game, 1–2, is highlighted.",
          "caption": r"The model: each game is an edge whose goal difference measures the difference of two ratings. Only differences are determined, because $(1,1,1,1)\in\operatorname{Nul}A$."},
+ photo={"file": "w10-p3.jpg", "alt": "Education City Stadium in Doha during a 2022 FIFA World Cup match", "credit": "Mohammed Sardar/Kushared", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Education_city_stadium_2022.jpg"},
 ),
  ],
 }
