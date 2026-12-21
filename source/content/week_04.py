@@ -75,6 +75,7 @@ P(
  discussionSolution=r"It is onto but not one-to-one. Onto: every brightness $y$ is reached, for example by $(y/0.2126,0,0)$. Not one-to-one: $\ker L$ is a whole plane, so infinitely many colors share each luminance. A printer that knows only luminance cannot recover the color: it can print the gray, not the hue.",
  figure={"file": "w04-p1", "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum drawn as a fourth vector. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, b) lying in it.",
          "caption": r"The model: the columns of $M$ are the primaries, and their sum is white (left). The kernel of the luminance map is a plane (right)."},
+ photo={"file": "w04-p1.jpg", "alt": "Macro photograph of a laptop LCD screen showing the red, green, and blue subpixels of a rainbow pattern", "credit": "Politelyinsulting", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg"},
 ),
 P(
  title="Pointing ALMA’s antennas: from Earth’s frame to the local sky",
@@ -127,6 +128,7 @@ P(
  discussionSolution=r"No. For example, row 1, column 3 of $R_3R_1$ is $(-\sin\lambda)(0)+\cos\lambda\cos\varphi+0\approx0.348$, while in $R_1R_3$ it is $0$. Matrix multiplication is not commutative because rotations about different axes do not commute: tilting first and then turning about the original polar axis moves the axes somewhere else.",
  figure={"file": "w04-p2", "alt": "A sketch of Earth with its polar axis, the Earth-centered x, y, and z axes, and ALMA at latitude 23 degrees south, where three short arrows show the local east, north, and up directions; north tilts toward the North Pole and up points away from Earth’s center.",
          "caption": r"The model: the local frame at ALMA. The rows of $R$ are the east, north, and up unit vectors written in Earth’s frame. Not to scale."},
+ photo={"file": "w04-p2.jpg", "alt": "Antennas of the Atacama Large Millimeter/submillimeter Array (ALMA) on the Chajnantor Plateau, Chile, in a long-exposure night photograph", "credit": "ESO/B. Tafreshi (twanight.org)", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "page": "https://commons.wikimedia.org/wiki/File:ALMA_antennas_on_Chajnantor.jpg"},
 ),
 P(
  title="The shadow of the world’s largest sundial",
@@ -182,6 +184,7 @@ P(
  discussionSolution=r"Neither. Its kernel is the line spanned by $\mathbf s$, so it is not one-to-one, and every shadow lies in the plane $z=0$, so it is not onto $\mathbb R^3$. Its rank is 2: three dimensions are flattened to two. A single shadow cannot recover a shape, because moving any point along the sun’s rays leaves the shadow unchanged; shadows at two different times of day can.",
  figure={"file": "w04-p3", "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle theta east of north.",
          "caption": r"The model: sunlight projects each point along $\mathbf s$ onto the ground. The kernel of $P$ is the line of the sun’s rays. Not to scale."},
+ photo={"file": "w04-p3.jpg", "alt": "The Brihat Samrat Yantra, the giant sundial at Jantar Mantar in Jaipur, India", "credit": "Jakub Hałun", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:20191218_Brihat_Samrat_Yantra,_Jantar_Mantar,_Jaipur,_0909_8993.jpg"},
 ),
  ],
 }

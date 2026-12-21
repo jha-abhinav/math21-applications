@@ -78,6 +78,7 @@ P(
  discussionSolution=r"No. Any recipe gives chloride $=$ sodium $+$ potassium $-3\times$citrate, because every ingredient is electrically neutral. With the other four targets fixed, chloride must be $75+20-30=65$, not 70, so the $5\times4$ system is inconsistent. To change the chloride independently, another ingredient (for example sodium bicarbonate, which adds sodium without chloride) would be needed, adding a column to $A$.",
  figure={"file": "w05-p1", "alt": "Bars comparing the five ion concentrations from the published recipe with the published targets (75, 65, 20, 10, 75 mmol per liter), each target drawn with a plus or minus 10 percent band; every recipe bar falls inside its band.",
          "caption": r"The model: $A\mathbf g$ for the published recipe against the targets and their ±10% tolerance."},
+ photo={"file": "w05-p1.jpg", "alt": "A UNICEF packet of oral rehydration salts", "credit": "Cjp24", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Oral_rehydration_salts_-_Packet.jpg"},
 ),
 P(
  title="Matching a photo on screen to the same photo on paper",
@@ -130,6 +131,7 @@ P(
  discussionSolution=r"$M^{-1}B$: first $B=A^{-1}$ takes XYZ under D50 back to XYZ under D65, then $M^{-1}$ takes XYZ to linear RGB. It undoes $AM$ in reverse order, since $(AM)^{-1}=M^{-1}A^{-1}=M^{-1}B$.",
  figure={"file": "w05-p2", "alt": "A pipeline diagram: linear screen RGB goes through M to XYZ under D65, then through A to XYZ under D50; arrows back show B = A inverse and M inverse. Below, the D65 white point (0.950, 1, 1.089), which A maps to the white of D50 light.",
          "caption": r"The model: matrix products as a pipeline. $AM$ goes forward; $(AM)^{-1}=M^{-1}B$ comes back."},
+ photo={"file": "w05-p2.jpg", "alt": "An X-Rite ColorChecker Passport Photo 2 colour target", "credit": "Jacek Halicki", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:2024_X-Rite_ColorChecker_Passport_Photo_2_(1).jpg"},
 ),
 P(
  title="Why a CT scanner needs more than one direction",
@@ -188,6 +190,7 @@ P(
  discussionSolution=r"The other diagonal works too: the checkerboard gives $-1-1=-2\neq0$ along it, so it is not invisible. A second pass along the top row does not help: it repeats the equation $\mu_1+\mu_2=r_1$, adding a dependent row that cannot raise the rank. A new beam helps exactly when the null-space pattern gives a nonzero sum along it.",
  figure={"file": "w05-p3", "alt": "Left: a 2 by 2 grid of pixels mu1 to mu4 with two horizontal beams, two vertical beams, and a diagonal beam through mu1 and mu4. Right: the same grid with each pixel unknown and the five measurements: row sums 0.38 and 0.59, column sums 0.38 and 0.59, and the diagonal 0.59 times the square root of 2.",
          "caption": r"The model: each beam measures a sum of attenuations along its path. Four row and column beams give four equations in four unknowns; the diagonal beam adds a fifth."},
+ photo={"file": "w05-p3.jpg", "alt": "A patient model positioned in a computed tomography (CT) scanner", "credit": "Daniel Sone / National Cancer Institute", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Model_positioned_in_computed_tomography_scanner.jpg"},
 ),
  ],
 }

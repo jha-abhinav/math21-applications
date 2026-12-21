@@ -76,6 +76,7 @@ P(
  discussionSolution=r"With $d<1$, every entry of $G$ is at least $(1-d)/4>0$: from any page the surfer can reach any page in one click. A Markov matrix with all entries positive has a single steady state with positive entries, and every other eigenvalue is smaller than 1 in size (Perron’s theorem). Without the jumps ($d=1$), a web in two pieces would have two independent steady states, and a page with no outgoing links would leak probability.",
  figure={"file": "w09-p1", "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, falling along a straight line.",
          "caption": r"The model: the four-page web, with circle areas proportional to PageRank (the steady state of $G$); the right panel shows the distance shrinking by a constant factor $|\lambda|$ per click."},
+ photo={"file": "w09-p1.jpg", "alt": "Exterior of the Gates Computer Science Building on the Stanford University campus", "credit": "Frank Schulenburg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Gates_Computer_Science_Building_(2025)-L1007406.jpg"},
 ),
 P(
  title="Fibonacci spirals in Manchester’s sunflowers",
@@ -128,6 +129,7 @@ P(
  discussionSolution=r"Also $\varphi$. Any starting vector that is not a multiple of the eigenvector $(\psi,1)$ has a nonzero $\varphi$-component, and after many steps that component dominates because $|\varphi|>|\psi|$. The starting values change only the constants, not the eigenvalues, so every such sequence grows by the factor $\varphi$ in the long run.",
  figure={"file": "w09-p2", "alt": "Left: a model seed head of 500 dots, each turned by the same angle from the one before, with radius growing like the square root of the seed number, in which spiral arms are visible. Right: the ratios of consecutive Fibonacci numbers, 1, 2, 1.5, 1.67, 1.6, and so on, approaching a dashed line at the golden ratio.",
          "caption": r"The model: seeds turned by $360^\circ(1-1/\varphi)$ form Fibonacci spirals (left); $F_{n+1}/F_n\to\varphi$, the dominant eigenvalue (right)."},
+ photo={"file": "w09-p2.jpg", "alt": "Close-up of a sunflower head (Helianthus annuus) in Las Cruces, New Mexico", "credit": "NathanScientific", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Close-up_sunflower_head,_New_Mexico,_U.S.jpg"},
 ),
 P(
  title="How long does pollution stay in Lakes Michigan and Huron?",
@@ -181,6 +183,7 @@ P(
  discussionSolution=r"Then $(m_0,h_0)=(0,1)$ is itself the eigenvector for $\lambda_2=21/22$, so Michigan stays clean and Huron’s share is $(21/22)^k$: about 4.5% leaves each year, and it falls to half in about 15 years. Only the fast eigenvalue matters, because the starting vector has no component along the slow mode.",
  figure={"file": "w09-p3", "alt": "The fractions of the pollutant in Lake Michigan and Lake Huron over 150 years after it enters Lake Michigan: Michigan’s fraction decays slowly from 1, while Huron’s rises from 0 to a single peak and then decays alongside Michigan, at a fixed fraction of its level.",
          "caption": r"The model: $m_k$ and $h_k$ from $\mathbf x_k=A^k(1,0)$. After the fast mode fades, $h_k$ stays a fixed fraction of $m_k$: the ratio in the slow eigenvector."},
+ photo={"file": "w09-p3.jpg", "alt": "Lake Michigan and Lake Huron photographed from the International Space Station in April 2022", "credit": "NASA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:ISS067-E-14016_Lake_Michigan%E2%80%93Huron.jpg"},
 ),
  ],
 }
