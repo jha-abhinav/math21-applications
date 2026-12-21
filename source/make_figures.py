@@ -14,10 +14,19 @@ OUT.mkdir(parents=True, exist_ok=True)
 PNG = Path(__file__).resolve().parent / "figures_png"  # raster copies for the PDFs (not served)
 PNG.mkdir(exist_ok=True)
 INK, TEAL, ACC, MUTED, LIGHT, GOLD = "#173d38", "#1d7165", "#c55d40", "#60726a", "#e4eee6", "#b8892b"
-plt.rcParams.update({"font.size": 10.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
-                     "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
-                     "svg.fonttype": "path", "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
-                     "figure.dpi": 100})
+MIN_FONT = 10.5  # smallest type allowed in any figure; anything smaller is raised in save()
+plt.rcParams.update({
+    "font.size": 11.5, "axes.labelsize": 12, "axes.titlesize": 12.5,
+    "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 11,
+    "axes.edgecolor": MUTED, "axes.labelcolor": INK, "axes.titlecolor": INK, "text.color": INK,
+    "axes.linewidth": 0.9, "xtick.color": MUTED, "ytick.color": MUTED,
+    "xtick.major.width": 0.8, "ytick.major.width": 0.8, "xtick.major.size": 3.5, "ytick.major.size": 3.5,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "lines.solid_capstyle": "round", "patch.linewidth": 0.9,
+    "figure.facecolor": "white", "savefig.facecolor": "white",
+    "svg.fonttype": "path", "svg.hashsalt": "math-applications-figures-v1",
+    "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
+    "figure.dpi": 100})
 FIGS = {}
 
 def fig(name):
@@ -30,8 +39,12 @@ def arrow(ax, p, q, color=INK, lw=2, **kw):
     ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=14, color=color, lw=lw, **kw))
 
 def save(f, name):
-    f.savefig(OUT / f"{name}.svg", bbox_inches="tight", pad_inches=0.08)
-    f.savefig(PNG / f"{name}.png", bbox_inches="tight", pad_inches=0.08, dpi=150)
+    from matplotlib.text import Text
+    for t in f.findobj(Text):
+        if t.get_fontsize() < MIN_FONT:
+            t.set_fontsize(MIN_FONT)
+    f.savefig(OUT / f"{name}.svg", bbox_inches="tight", pad_inches=0.1, metadata={"Date": None})
+    f.savefig(PNG / f"{name}.png", bbox_inches="tight", pad_inches=0.1, dpi=220)
     plt.close(f)
 
 BLUE = "#4a78a8"
