@@ -79,7 +79,7 @@ function readCell(text,name,env){
 // Matrices arrive as rows of strings. With compare 'rows', each row stands for an equation, so any nonzero
 // multiple of the expected row is the same equation and is accepted; otherwise entries are compared one by one.
 function checkMatrix(question,input){
- const rows=question.expected,name=i=>question.rows?question.rows[i]:'Row '+(i+1);
+ const rows=question.expected,name=i=>'row '+(question.rows?.[i]??i+1);
  const cells=rows.map((row,i)=>row.map((_,j)=>String(input?.[i]?.[j]??'').trim()));
  if(cells.every(row=>row.every(cell=>!cell)))return {correct:false,invalid:true,message:'Enter an answer first.'};
  if(cells.some(row=>row.some(cell=>!cell)))return {correct:false,invalid:true,message:'Fill in every entry; write 0 where a term is missing.'};

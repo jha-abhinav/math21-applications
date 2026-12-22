@@ -1,6 +1,6 @@
 # Skill coverage
 
-Each week’s skills (from the UCSC catalog description and recent public Math 21 course pages and syllabi) and where every skill is practiced: problem (p) and step.
+Each week’s skills (from the UCSC catalog description and recent public course pages and syllabi) and where every skill is practiced: problem (p) and step.
 
 ## Week 2: Rice, jet fuel, and the Nile
 

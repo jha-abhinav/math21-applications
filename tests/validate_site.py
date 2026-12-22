@@ -6,10 +6,12 @@ import json, re, sys
 ROOT = Path(__file__).resolve().parents[1]; DIST = ROOT / 'dist'
 sys.path.insert(0, str(ROOT / 'source' / 'content'))
 from course import REPO, STORE, SUBJECT  # noqa: E402
+sys.path.insert(0, str(ROOT / 'source'))
+from build import slim  # noqa: E402
 assert not list(DIST.glob('browser-qa*.html')), 'Remove temporary QA pages'
 data = json.loads((ROOT / 'workbook.json').read_text())  # full content; the site ships a slim copy
-raw = (DIST / 'assets/workbook.js').read_text(); slim = json.loads(re.sub(r';\s*$', '', re.sub(r'^window\.WORKBOOK=', '', raw)))
-assert slim == {'weeks': [{'week': w['week'], 'problems': [{'id': p['id'], 'questions': [{k: v for k, v in q.items() if k != 'prompt'} for q in p['questions']]} for p in w['problems']]} for w in data['weeks']]}, 'assets/workbook.js is out of date'
+raw = (DIST / 'assets/workbook.js').read_text(); shipped = json.loads(re.sub(r';\s*$', '', re.sub(r'^window\.WORKBOOK=', '', raw)))
+assert shipped == slim(data), 'assets/workbook.js is out of date'
 assert [w['week'] for w in data['weeks']] == list(range(2, 11))
 used = {k for w in data['weeks'] for p in w['problems'] for k in p['sources']}
 assert set(data['sources']) == used, ('unused or missing sources', set(data['sources']) ^ used)
@@ -89,7 +91,7 @@ for path in DIST.glob('*.html'):
     assert len(parser.ids) == len(set(parser.ids)), (path, 'duplicate IDs')
     assert all(image.get('alt') for image in parser.images), (path, 'missing alt')
     assert '<iframe' not in path.read_text(), (path, 'external embed')
-assert len(pages) == 12, (len(pages), 'expected home, sources, acknowledgements, and nine weeks')
+assert len(pages) == 13, (len(pages), 'expected home, sources, acknowledgements, accessibility, and nine weeks')
 assert len(list((DIST / 'assets/photos').glob('*.jpg'))) == len(problems), 'photo files'
 links = 0
 for filename, page in pages.items():
@@ -126,4 +128,4 @@ config = (DIST / 'assets/mathjax-config.js').read_text()
 for component in re.findall(r"'((?:input|output)/[\w-]+)'", config): assert (MJ / (component + '.js')).is_file(), ('MathJax component', component)
 assert not re.search(r'https?:|//[a-z]', config), 'MathJax must stay self-hosted'
 assert all(f'data-store="{STORE}"' in (DIST / name).read_text() for name in pages), 'every page names where its answers are kept'
-print(f"PASS: 12 pages, 27 problems, 27 photos, {len(questions)} answer checks, 18 PDF downloads, {len(data['sources'])} CSV datasets, {links} local links/assets, and GitHub project-subpath compatibility.")
+print(f"PASS: 13 pages, 27 problems, 27 photos, {len(questions)} answer checks, 18 PDF downloads, {len(data['sources'])} CSV datasets, {links} local links/assets, and GitHub project-subpath compatibility.")

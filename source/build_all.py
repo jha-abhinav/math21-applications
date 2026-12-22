@@ -12,7 +12,7 @@ STEPS = [
     ["python3", "source/build_pdfs.py"],
     ["python3", "tests/validate_site.py"],
     ["node", "tests/checker.test.cjs"],
-    ["python3", "tests/browser_math_check.py"],
+    ["python3", "tests/browser_check.py"],
 ]
 for step in STEPS:
     print("==>", " ".join(step), flush=True)

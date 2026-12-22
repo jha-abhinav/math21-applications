@@ -45,7 +45,7 @@ P(
   step("The springs make a matrix",
    r"A stretched spring pulls its two ends together. The first oxygen feels one spring, the carbon feels two.",
    r"The pull back on the first oxygen is $k(x_1-x_2)$, and on the carbon it is $k(x_2-x_1)+k(x_2-x_3)$. Collect the coefficients of the three pulls in a matrix $K$.",
-   matrix(r"Enter $K$, with $k=1$.", [["1", "-1", "0"], ["-1", "2", "-1"], ["0", "-1", "1"]], [r"The third atom is the mirror image of the first."], cols=["$x_1$", "$x_2$", "$x_3$"], rows=["O", "C", "O"]),
+   matrix(r"Enter $K$, with $k=1$.", [["1", "-1", "0"], ["-1", "2", "-1"], ["0", "-1", "1"]], [r"The third atom is the mirror image of the first."], cols=["$x_1$", "$x_2$", "$x_3$"], rows=["O (left)", "C", "O (right)"]),
    worked=r"$K=\begin{bmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{bmatrix}$. It is symmetric, because a spring pulls equally hard on both ends.", space=2.0),
   step("A mode is an eigenvector",
    r"In a mode, the pull on each atom is proportional to its own mass and displacement, so all atoms swing in step.",

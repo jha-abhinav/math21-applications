@@ -166,7 +166,7 @@ P(
   step("The shadow of the edge tells the hour",
    r"A sundial’s hour is read from the direction in which the edge’s shadow lies.",
    r"The edge has direction $\mathbf g=(0,\cos26.925^\circ,\sin26.925^\circ)\approx(0,0.8916,0.4528)$. A linear map sends lines to lines, so its shadow has direction $P(\mathbf g)$.",
-   fields(r"Use $P$ from Step 2 to find the angle, east of north, at which the shadow lies.", [field("the angle", "atan((0.4528*0.7071/0.6305)/(0.8916+0.4528*0.3202/0.6305))*180/pi", "degrees", "Angle:", decimals=1)],
+   fields(r"Use $P$ from Step 2 to find the angle $\theta$, east of north, at which the shadow lies.", [field("the angle", "atan((0.4528*0.7071/0.6305)/(0.8916+0.4528*0.3202/0.6305))*180/pi", "degrees", r"$\theta=$", decimals=1)],
     [r"$P(\mathbf g)$ has east entry $0.4528(1.1215)$ and north entry $0.8916+0.4528(0.5079)$.", r"The angle from north is the arctangent of east over north."]),
    worked=r"$P(\mathbf g)\approx(0.5078,\ 1.1216,\ 0)$, and $\arctan(0.5078/1.1216)\approx24.4^\circ$. Three hours after noon the shadow has turned by $24.4^\circ$, not $45^\circ$: on level ground, hour lines are not evenly spaced.", space=2.6),
   step("What a shadow loses is the kernel",

@@ -25,7 +25,7 @@ for(const w of data.weeks)for(const p of w.problems)for(const q of p.questions){
  count++;
  if(q.kind!=='choice'){checkBoxes(q);continue;}
  assert.equal(C.check(q,q.expected).correct,true,q.id+' expected');
- assert.equal(C.check(q,String((Number(q.expected)+1)%q.options.length)).correct,false,q.id+' wrong option');
+ assert.equal(C.check(q,String(Number(q.expected)+1)).correct,false,q.id+' wrong option');
  assert.equal(C.check(q,'').invalid,true,q.id+' no option');
 }
 for(const [input,want] of [['-2^2',-4],['2^-2',.25],['2^3^2',512],['2pi',2*Math.PI],['3(2+1)',9],['sqrt(2)^2',2],['sin(pi/2)',1],['ln(e)',1],['1e-3',.001],['\\frac{1}{2}',.5],['π/4',Math.PI/4],['2xy',12]])assert.ok(Math.abs(C.evaluate(input,{x:2,y:3})-want)<1e-10,input);

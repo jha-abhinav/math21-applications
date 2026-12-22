@@ -40,6 +40,7 @@ function writeAnswer(q,form,value){
 function markCells(q,section,result){  // point to the box in a list, but only to the row in a matrix
  const wrong=new Set(result?.wrong||[]);
  cells(section).forEach((cell,i)=>{const bad=wrong.has(Math.floor(i/width(q)));cell.classList.toggle('cell-wrong',bad);if(bad)cell.setAttribute('aria-invalid','true');else cell.removeAttribute('aria-invalid');});
+ const group=section.querySelector('[role=radiogroup]');if(group)group.setAttribute('aria-invalid',String(!!result&&!result.correct&&!result.invalid));
 }
 function listNames(names){return names.length<2?names.join(''):names.slice(0,-1).join(', ')+' and '+names[names.length-1];}
 const attempts={};  // wrong tries per part in this visit, so a repeated wrong answer visibly registers
@@ -50,11 +51,11 @@ function feedback(id,result,restoring){  // restoring: re-showing a saved check 
  line.replaceChildren();line.className='feedback';markCells(q,section,result);
  if(!result)return;
  const head=document.createElement('strong'),body=document.createElement('span');line.append(head,' ',body);
- if(result.correct){head.textContent='✓ Correct.';line.classList.add('success');}
- else if(result.invalid){head.textContent='⚠ Not checked yet:';body.textContent=result.message;line.classList.add('format-error');}
+ if(result.correct){head.textContent='Correct.';line.classList.add('success');}
+ else if(result.invalid){head.textContent='Not checked yet:';body.textContent=result.message;line.classList.add('format-error');}
  else{
   if(!restoring)attempts[id]=(attempts[id]||0)+1;
-  head.textContent='✗ Incorrect'+(attempts[id]>1?' (try '+attempts[id]+').':'.');
+  head.textContent='Incorrect'+(attempts[id]>1?' (try '+attempts[id]+').':'.');
   const wrong=(result.wrong||[]).map(i=>result.names[i]),rest=(result.names||[]).length-wrong.length;
   body.textContent=q.kind==='choice'?'That option is not the right one.':'Look again at '+listNames(wrong)+(rest?'; the rest is right.':'.');line.classList.add('retry');
   if(!restoring){void line.offsetWidth;line.classList.add('pulse');}  // restart the nudge animation on every wrong try
@@ -71,7 +72,7 @@ function renderHints(id){
  if(!panel)return;panel.hidden=count===0;button.setAttribute('aria-expanded',String(count>0));const list=panel.querySelector('ol');if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([list]);list.replaceChildren();
  for(const hint of q.hints.slice(0,count)){const li=document.createElement('li');li.textContent=hint;list.append(li);}
  if(count&&window.typesetCoastalMath)window.typesetCoastalMath(list);  // hints may contain $...$ math
- button.textContent=count===0?'Need a hint?':count===q.hints.length?'All hints shown':'Another hint';button.disabled=count===q.hints.length;
+ button.textContent=count===0?'Need a hint?':count===q.hints.length?'All hints shown':'Another hint';button.setAttribute('aria-disabled',String(count===q.hints.length));  // not "disabled", which would drop the keyboard focus
 }
 for(const form of document.querySelectorAll('[data-answer-form]')){
  const id=form.dataset.answerForm,q=questions.get(id),saved=state.answers[id];
@@ -80,7 +81,7 @@ for(const form of document.querySelectorAll('[data-answer-form]')){
  form.addEventListener('input',()=>{state.answers[id]={value:readAnswer(q,form),checked:false};feedback(id,null);save();updateProgress();});
 }
 for(const button of document.querySelectorAll('[data-hint]')){
- const id=button.dataset.hint;renderHints(id);button.addEventListener('click',()=>{state.hints[id]=(Number(state.hints[id])||0)+1;renderHints(id);save();});
+ const id=button.dataset.hint;renderHints(id);button.addEventListener('click',()=>{if(button.getAttribute('aria-disabled')==='true')return;state.hints[id]=(Number(state.hints[id])||0)+1;renderHints(id);save();});
 }
 for(const button of document.querySelectorAll('[data-reset-week]'))button.addEventListener('click',()=>{
  const n=Number(button.dataset.resetWeek),w=weeks.get(n);if(!window.confirm('Clear saved answers and hints for Week '+n+' on this browser?'))return;

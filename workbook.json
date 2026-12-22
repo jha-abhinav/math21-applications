@@ -1605,7 +1605,7 @@
      "figure": {
       "file": "w02-p2",
       "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
-      "caption": "One row per element, one column per substance. Orange entries count atoms used, blue entries atoms made."
+      "caption": "One row per element, one column per substance. Positive entries count atoms used, negative entries atoms made."
      },
      "photo": {
       "file": "w02-p2.jpg",
@@ -3954,7 +3954,7 @@
       },
       {
        "kind": "fields",
-       "prompt": "Use $P$ from Step 2 to find the angle, east of north, at which the shadow lies.",
+       "prompt": "Use $P$ from Step 2 to find the angle $\\theta$, east of north, at which the shadow lies.",
        "expected": null,
        "hints": [
         "$P(\\mathbf g)$ has east entry $0.4528(1.1215)$ and north entry $0.8916+0.4528(0.5079)$.",
@@ -3963,7 +3963,7 @@
        "fields": [
         {
          "name": "the angle",
-         "lead": "Angle:",
+         "lead": "$\\theta=$",
          "expected": "atan((0.4528*0.7071/0.6305)/(0.8916+0.4528*0.3202/0.6305))*180/pi",
          "units": "degrees",
          "decimals": 1
@@ -6523,9 +6523,9 @@
         "$x_3$"
        ],
        "rows": [
-        "O",
+        "O (left)",
         "C",
-        "O"
+        "O (right)"
        ],
        "bar": null,
        "compare": "entries",
@@ -8260,7 +8260,7 @@
      "figure": {
       "file": "w10-p2",
       "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted constant-plus-cosine curve, the mean drawn as a dashed line, and the residuals drawn as short vertical segments.",
-      "caption": "The twelve months and the best single wave. Red segments are the residuals."
+      "caption": "The twelve months and the best single wave. The short vertical segments are the residuals."
      },
      "photo": {
       "file": "w10-p2.jpg",
