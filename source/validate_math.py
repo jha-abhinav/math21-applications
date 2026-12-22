@@ -260,29 +260,55 @@ D["w05-p3-s5"] = [i for i, r_ in enumerate(extra) if Sct.col_join(r_).rank() == 
 # ---------------------------------------------------------------- Week 6
 ag, bg, cg, beta = Q(5670, 1000), Q(15201, 1000), Q(6533, 1000), Q(11860, 100)*deg
 cell = Matrix.hstack(Matrix([ag, 0, 0]), Matrix([0, bg, 0]), Matrix([cg*cos(beta), 0, cg*sin(beta)]))
-D["w06-p1-a"] = abs(cell.det())
-assert abs(N(D["w06-p1-a"]) - 494.4) < 0.1
+known["w06-p1-a"] = abs(cell.det())
+assert abs(N(known["w06-p1-a"]) - 494.4) < 0.1
 Mgyp = Q(40078, 1000) + Q(3206, 100) + 4*MO + 2*(2*MH + MO)
-D["w06-p1-b"] = 4*Mgyp / (Q(602214076, 10**8)*10**23 * D["w06-p1-a"] * Q(1, 10**24))
-assert abs(N(D["w06-p1-b"]) - 2.31) < 0.01
+known["w06-p1-b"] = 4*Mgyp / (Q(602214076, 10**8)*10**23 * known["w06-p1-a"] * Q(1, 10**24))
+assert abs(N(known["w06-p1-b"]) - 2.31) < 0.01
 cprime = cell[:, 2] + 2*cell[:, 0]
-assert abs(N(abs(Matrix.hstack(cell[:, 0], cell[:, 1], cprime).det()) - D["w06-p1-a"])) < 1e-9
-D["w06-p1-c"] = atan2(cprime[2], cprime[0]) / deg
+assert abs(N(abs(Matrix.hstack(cell[:, 0], cell[:, 1], cprime).det()) - known["w06-p1-a"])) < 1e-9
+known["w06-p1-c"] = atan2(cprime[2], cprime[0]) / deg
 E2 = Matrix([[Q(3196, 10), Q(322656, 100)], [1214, Q(69344, 100)]])
-D["w06-p2-a"] = E2.det() / 10**6
+known["w06-p2-a"] = E2.det() / 10**6
 bvec = Matrix([Q(946, 1000), Q(2787, 1000)])
 xO = Matrix.hstack(bvec, E2[:, 1]).det()/E2.det(); xD = Matrix.hstack(E2[:, 0], bvec).det()/E2.det()
 assert E2*Matrix([xO, xD]) == bvec
-D["w06-p2-b"] = 1000*xO
-D["w06-p2-c"] = 100*xO/(xO + xD)
+known["w06-p2-b"] = 1000*xO
+known["w06-p2-c"] = 100*xO/(xO + xD)
 assert abs(N(Matrix([[816, Q(76172, 100)], [1214, Q(69344, 100)]]).det()/E2.det()) - 0.097) < 0.002  # ten times smaller
 def unit(lat, lon): return Matrix([cos(lat*deg)*cos(lon*deg), cos(lat*deg)*sin(lon*deg), sin(lat*deg)])
 hv, rv, av = unit(21.300, -157.850), unit(-27.133, -109.417), unit(-36.8492, 174.7653)
 Dpol = Matrix.hstack(hv, rv, av).det()
-D["w06-p3-a"] = Dpol
+known["w06-p3-a"] = Dpol
 Om = 2*atan(abs(Dpol)/(1 + hv.dot(rv) + rv.dot(av) + av.dot(hv)))
-D["w06-p3-b"] = Om*6371**2/10**6
-D["w06-p3-c"] = 100*Om/(4*pi)
+known["w06-p3-b"] = Om*6371**2/10**6
+known["w06-p3-c"] = 100*Om/(4*pi)
+# -- steps, week 6
+c6 = [cell[i, j] for i in range(3) for j in range(3)]
+D["w06-p1-s1"] = cell
+D["w06-p1-s2"] = [known["w06-p1-a"]]; assert np_ok([563.08], [Q("5.670")*Q("15.201")*Q("6.533")], 0.005)
+assert abs(Mgyp - Q("172.164")) < Q("0.0005")
+D["w06-p1-s3"] = [4*Q("172.164")/(Q("0.602214")*D["w06-p1-s2"][0])]; assert abs(N(D["w06-p1-s3"][0] - known["w06-p1-b"])) < 1e-4
+D["w06-p1-s4a"] = [known["w06-p1-c"]]; D["w06-p1-s4b"] = 1; assert cprime[2] == cell[2, 2]
+b6 = Matrix([Q("0.946"), Q("2.787")])
+D["w06-p2-s1"] = Matrix.hstack(E2, b6)
+D["w06-p2-s2"] = [known["w06-p2-a"]]
+x6 = E2.solve(b6); D["w06-p2-s3"] = [1000*x6[0], 1000*x6[1]]
+D["w06-p2-s4a"] = [100*x6[0]/(x6[0] + x6[1])]; D["w06-p2-s4b"] = 1
+E800 = Matrix([[816, Q("761.72")], [1214, Q("693.44")]])
+D["w06-p2-s5a"] = [E800.det()/10**6]; assert 10 < N(E2.det()/E800.det()) < 10.5
+D["w06-p2-s5b"] = 2
+def geo_(la, lo): return Matrix([cos(la*deg)*cos(lo*deg), cos(la*deg)*sin(lo*deg), sin(la*deg)])
+H6, R6, A6 = geo_(Q("21.300"), -Q("157.850")), geo_(-Q("27.133"), -Q("109.417")), geo_(-Q("36.8492"), Q("174.7653"))
+assert np_ok([-0.8629, -0.3513, 0.3633, -0.2959, -0.8393, -0.4561], [N(v) for v in [*H6, *R6]], 5e-5)
+D["w06-p3-s1"] = A6.T
+D["w06-p3-s2a"] = [N(Matrix.hstack(H6, R6, A6).det())]; D["w06-p3-s2b"] = 1
+s6 = H6.dot(R6) + R6.dot(A6) + A6.dot(H6); om6 = 2*atan(-D["w06-p3-s2a"][0]/(1 + N(s6)))
+assert np_ok([0.3845, 0.4480, 0.4442], [N(H6.dot(R6)), N(R6.dot(A6)), N(A6.dot(H6))], 5e-5)
+D["w06-p3-s3"] = [N(s6), om6]
+D["w06-p3-s4"] = [om6*6371**2/10**6, 100*om6/(4*pi)]
+D["w06-p3-s5"] = 2
+# -- end steps
 
 # ---------------------------------------------------------------- Week 7
 Hm = [[1, 0, 1, 0, 1, 0, 1], [0, 1, 1, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1, 1]]
@@ -457,7 +483,7 @@ def prose_checks():
     # W05-P2: A w65 equals w50 to five places
     Aw = np.array(N(Ab*w65), dtype=float).ravel(); assert np.allclose(Aw, [0.96430, 1.0, 0.82510], atol=5e-6)
     # W06-P1: density about 0.1% above 2.31; c' = (8.213, 0, 5.736), |c'| = 10.017; 1.7e10 cells
-    rho = float(N(D["w06-p1-b"])); assert 0.0005 < rho/2.31 - 1 < 0.0015 and abs(1.1e11/6.533 - 1.68e10) < 1e8
+    rho = float(N(known["w06-p1-b"])); assert 0.0005 < rho/2.31 - 1 < 0.0015 and abs(1.1e11/6.533 - 1.68e10) < 1e8
     # W06-P2: S moves by less than 0.01 percentage point because of rounding; 800/940 nm determinant
     xs_ = np.linalg.solve(np.array([[319.6, 3226.56], [1214, 693.44]]), [0.946, 2.787]); assert abs(100*xs_[0]/xs_.sum() - 97) < 0.01
     assert abs(816*693.44 - 761.72*1214 + 358881) < 1

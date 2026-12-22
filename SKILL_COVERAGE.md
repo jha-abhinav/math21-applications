@@ -42,10 +42,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Compute determinants by cofactor expansion and by row reduction | p1 (a), p2 (a), p3 (a) |
-| Use how row and column operations change a determinant, and $\det(AB)=\det A\det B$ | p1 (c); p3 checklist (order of the corners) |
-| Interpret $/\det A/$ as an area or volume scale factor, and compute areas and volumes of parallelograms and parallelepipeds | p1 (a)(b), p3 (b)(c) |
-| Solve small systems with Cramer’s rule and relate a small determinant to sensitivity to errors | p2 (b)(c); p2 checklist (800/940 nm) |
+| Compute determinants by expansion and by row or column operations | p1 step 2; p2 steps 2 and 5; p3 step 2 |
+| Read $/\det A/$ as an area or a volume | p1 steps 2 and 3; p3 steps 2 to 4 |
+| Know which operations on rows or columns leave a determinant unchanged | p1 step 4; p3 step 2 |
+| Solve a small system with Cramer’s rule, and say what a small determinant means for its accuracy | p2 steps 3 to 5 |
 
 ## Week 7: Codes, tides, and the ozone hole
 
