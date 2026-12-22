@@ -1,6 +1,6 @@
 # Review of The World in Rows and Columns
 
-Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the first version (December 2026), built from the Math 23B playbook.
+Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Built from the Math 23B playbook in December 2026. The first two sections describe the first version; the revision logs say what changed since.
 
 ## Content
 - 27 problems (9 weeks × 3 core problems), 81 checked parts (79 numerical, 2 multiple choice), two hints per part, a whiteboard checklist, a full solution, and a discussion answer per problem.
@@ -12,8 +12,8 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the fir
 - `source/validate_math.py`: every checked answer re-derived independently in SymPy from the model (row reduction, null spaces, determinants, characteristic polynomials, normal equations), plus sanity checks against published values: ICAO's 3.157 kg of CO₂ per kg of fuel, the D65 and D50 white points, the published gypsum cell volume and density, the published loggerhead stable stage distribution, Hamming's 16 codewords, NOAA's net 2 O₃ → 3 O₂, and the Uranus period. `prose_checks` re-derives the numbers quoted in solutions, hints, and discussions.
 - `tests/checker.test.cjs`: every expected answer accepted, a wrong answer rejected, rounded answers accepted at each part's precision, coarser answers rejected, LaTeX and Unicode input.
 - `source/build_pdfs.py`: all 18 PDFs compile with no errors, overfull boxes, or missing glyphs.
-- `tests/validate_site.py`: pages, links, anchors, assets, PDFs, CSVs, MathJax and MathLive bundles, context length, model panels, figures, a storage key distinct from the sibling sites, and GitHub project-subpath compatibility.
-- `tests/browser_math_check.py`: every page rendered in headless Chrome at phone width with every hint revealed: no MathJax errors and no sideways scrolling.
+- `tests/validate_site.py`: pages, links, anchors, assets, PDFs, CSVs, the MathJax bundle, context length, model panels, figures, a storage key distinct from the sibling sites, and GitHub project-subpath compatibility.
+- `tests/browser_check.py`: every page rendered in headless Chrome at phone width with every hint revealed: no MathJax errors and no sideways scrolling.
 - Every figure was looked at and relabeled where text overlapped.
 - Before the first commit, every number in the prose was recomputed. Fixes made then: the air needed per kilogram of fuel (oxygen is 23% of air by mass, not a fifth); the Lake Huron powers $(98/99)^{20}$ and $(21/22)^{20}$; the ion deviations of the rounded ORS recipe (up to 1.4%, not 1%); the density gap for gypsum; the sum of the omitted tidal constituents; and an unsourced claim about the silver content of the medals, now removed.
 
@@ -37,3 +37,22 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the fir
    - Eigenvalue arguments now carry their reasons: the trace in the CO₂ model; the $M$-orthogonality of the modes, derived from the symmetry of $K$ and $M$; the Perron–Frobenius theorem for why every turtle population settles into the same mix; and why the eigenvalues of the Google matrix other than 1 are $d$ times those of $L$ ($\mathbf 1^T\mathbf v=0$ for those eigenvectors, so $J\mathbf v=\mathbf 0$). The characteristic polynomial of $L$ is computed by expanding along page D's row.
    - Least squares: the Kepler slope via Cramer's rule with its numbers, the residual's orthogonality as the normal equations restated, the full orthogonality argument for $\mathbf 1$, $\mathbf c$, $\mathbf s$, and the month-pairing that halves the Hong Kong dot products. For the World Cup, why $A^TA=4I-J$ and why its null space is exactly the constant ratings.
    - Smaller fixes: unit bookkeeping for the ORS matrix, the triangular structure of $A_4$, determinant size versus cancellation in the oximeter, the bound $|\det|\le1$ for unit vectors, the tide angles at $t=12$, the derivative behind the Lake Huron peak, and $(98/99)^{99}\approx1/e$. Every new intermediate number is re-derived in `validate_math.py`.
+
+## Revision log: linear steps, Week 2 (December 21, 2026)
+5. **One line of reasoning.** The designer found that a paper checklist beside separate answer boxes made the problems non-linear. The three Week 2 problems are now written in steps: a paragraph of paper work, then boxes that check that same work.
+   - The model panel no longer prints the equations or the matrix, which the first step asks students to write. The model figure is offered only after the step that derives it.
+   - The checklists and discussion questions became checked steps: the inconsistent fertilizer target, the conservation-of-mass test, the C₁₂H₂₄ comparison, and the extra Nile gauge.
+   - Each thing is said once: the paragraph gives the idea, the question gives the task and its data source, and the published values appear only at the top of the problem. `validate_site.py` limits the length of every part.
+   - Each step pairs the field’s idea with its counterpart in the matrix, following `source/WRITING_GUIDE.md`; two questions now ask why.
+   - Week 2 has 28 checks (9 before). `validate_math.py` derives each one from the published grades, chemical formulas, and gauge readings.
+   - The Blue Nile and Atbara arrows no longer cross the station names, and the wrong-answer message no longer refers to bounds and orientation.
+
+## Revision log: every week in steps (December 22, 2026)
+6. **Weeks 3–10.** All 27 problems now follow `source/WRITING_GUIDE.md`: 174 checks (81 in the first version), each asking for the work described just above it. The former checklists, discussion questions, and reality checks became checked steps, or were cut where they only repeated something.
+   - `validate_math.py` derives all 174 answers again from the published values and re-derives the numbers in the prose.
+   - Figures were redrawn where labels touched lines, and captions now match the step after which they appear.
+   - The first format, the unused visual math editor (MathLive), and the unused code for videos and picture hints were removed.
+7. **Accessibility.** The site was rebuilt to WCAG 2.1 AA. What was wrong before: formulas had no text for screen readers, answer boxes had no names that said which entry they were, several colors and most figure labels had too little contrast, some figures used color alone, and pages scrolled sideways at 320 px. `tests/browser_check.py` now tests all of this on every page.
+   - The PDFs are now built with LuaLaTeX and tagged, with every formula in words. `tests/check_pdfs.py` reads all 18 by their tags, in the order of the website.
+   - veraPDF 1.30.4 accepts all 18 PDFs as PDF/UA-1. Its first run found two font problems, now fixed: an optional font table that LuaTeX fills wrongly, and large brackets, roots, and integral signs without Unicode characters.
+   - Still open: a test by someone who uses a screen reader, on the pages and on the PDFs.

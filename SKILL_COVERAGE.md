@@ -1,84 +1,84 @@
 # Skill coverage
 
-Each week’s skills (from the UCSC catalog description and recent public Math 21 course pages and syllabi) and where every skill is practiced in a checked part (a, b, c) or a whiteboard checklist item.
+Each week’s skills (from the UCSC catalog description and recent public course pages and syllabi) and where every skill is practiced: problem (p) and step.
 
 ## Week 2: Rice, jet fuel, and the Nile
 
 | Skill | Practiced in |
 |---|---|
-| Write a real-world problem as a linear system and as an augmented matrix, naming the unknowns and their units | p1 (a), p2 (a), p3 (a); the first checklist item of every problem |
-| Row reduce to echelon and reduced echelon form, and identify pivot and free variables | p2 (a), p3 (a)(b); p1 and p3 checklists (pivots) |
-| Describe the solution set of a consistent system in parametric form, and decide when a system has no solution | p1 (b), p2 (a); p1 discussion (an inconsistent target) |
-| Use extra information or physical constraints (such as nonnegativity) to choose among infinitely many solutions | p1 (c), p2 (a), p3 (b) |
+| Turn a real problem into a linear system and its augmented matrix | p1 steps 1 and 6, p2 step 1, p3 steps 1 and 6 |
+| Row reduce, and identify the pivots and the free unknowns | p1 steps 2 and 3, p2 step 2, p3 step 2 |
+| Write the solution set in parametric form, or show that there is no solution | p1 steps 4 and 6 (no solution), p2 step 3, p3 step 3 |
+| Use a condition from the real situation to choose among many solutions | p1 step 5, p2 step 3, p3 steps 3 and 4 |
 
 ## Week 3: Medals, hydrogen, and an earthquake
 
 | Skill | Practiced in |
 |---|---|
-| Compute linear combinations of vectors, and interpret $A\mathbf x$ as a linear combination of the columns of $A$ | p1 (a), p2 (a)(b), p3 (a)(b) |
-| Decide whether a vector is in the span of a set of vectors by solving $A\mathbf x=\mathbf b$ | p1 (b)(c); p2 discussion |
-| Decide whether a set of vectors is linearly independent, and find a dependence relation when it is not | p2 (c); p2 checklist (a dependence relation) |
-| Describe a plane in $\mathbb R^3$ as the span of two vectors, and express a vector in it as a combination of them | p3 (a)(b)(c) |
+| Write a linear combination as $A\mathbf x$, and read $A\mathbf x$ as a combination of columns | p1 steps 1 and 2; p2 steps 1 and 2; p3 step 3 |
+| Decide whether a vector lies in a span by solving $A\mathbf x=\mathbf b$ | p1 steps 3 and 4; p2 step 6; p3 step 4 |
+| Decide whether vectors are independent, and find how one depends on the others | p1 step 5; p2 steps 4 and 5 |
+| Describe a plane as the span of two vectors, and find coordinates in it | p3 steps 1 to 5 |
 
 ## Week 4: Color, telescopes, and a sundial
 
 | Skill | Practiced in |
 |---|---|
-| Check whether a transformation is linear, and find its standard matrix from the images of the basis vectors | p1 (a)(b); p1 and p3 checklists |
-| Apply rotation and projection matrices in two and three dimensions, and interpret their columns | p2 (a)(b), p3 (a)(b)(c) |
-| Compose transformations by multiplying their matrices, in the correct order | p2 (c); p2 discussion |
-| Find the kernel (null space) and range of a transformation and decide whether it is one-to-one or onto | p1 (c); p1 and p3 discussions |
+| Recognize a linear transformation, and build its matrix from the images of the basis vectors | p1 steps 1 and 2; p3 step 2 |
+| Use rotations and projections in space, and read their rows and columns | p2 steps 1 to 3; p3 steps 2 to 4 |
+| Compose transformations by multiplying matrices in the right order | p2 step 4 |
+| Find a kernel, and decide whether a transformation is one-to-one or onto | p1 steps 4 and 5; p3 step 5 |
 
 ## Week 5: Salts, prints, and scanners
 
 | Skill | Practiced in |
 |---|---|
-| Multiply matrices and interpret the product as a composition, checking dimensions and order | p1 (a)(c), p2 (a)(b); p2 checklist (order of the product) |
-| Find the inverse of a square matrix (for example by row reducing $[\,A\mid I\,]$) and use it to solve $A\mathbf x=\mathbf b$ | p1 (b), p2 (c) |
-| Use the invertible matrix theorem to decide invertibility from pivots, rank, or the null space | p3 (a); p1 checklist |
-| Interpret a non-invertible matrix in an application: which inputs it cannot distinguish | p3 (b)(c); p1 discussion |
+| Multiply matrices, and read the product as one transformation after another | p1 steps 1 and 2; p2 steps 1 and 2 |
+| Find an inverse, and use it to solve $A\mathbf x=\mathbf b$ | p1 step 3; p2 steps 3 and 4 |
+| Decide whether a matrix is invertible from its pivots, its rank, or its null space | p3 steps 2 and 3 |
+| Say what a non-invertible matrix cannot distinguish | p1 step 4; p3 steps 3 to 5 |
 
 ## Week 6: Crystals, oximeters, and an ocean triangle
 
 | Skill | Practiced in |
 |---|---|
-| Compute determinants by cofactor expansion and by row reduction | p1 (a), p2 (a), p3 (a) |
-| Use how row and column operations change a determinant, and $\det(AB)=\det A\det B$ | p1 (c); p3 checklist (order of the corners) |
-| Interpret $/\det A/$ as an area or volume scale factor, and compute areas and volumes of parallelograms and parallelepipeds | p1 (a)(b), p3 (b)(c) |
-| Solve small systems with Cramer’s rule and relate a small determinant to sensitivity to errors | p2 (b)(c); p2 checklist (800/940 nm) |
+| Compute determinants by expansion and by row or column operations | p1 step 2; p2 steps 2 and 5; p3 step 2 |
+| Read $/\det A/$ as an area or a volume | p1 steps 2 and 3; p3 steps 2 to 4 |
+| Know which operations on rows or columns leave a determinant unchanged | p1 step 4; p3 step 2 |
+| Solve a small system with Cramer’s rule, and say what a small determinant means for its accuracy | p2 steps 3 to 5 |
 
 ## Week 7: Codes, tides, and the ozone hole
 
 | Skill | Practiced in |
 |---|---|
-| Decide whether a set is a subspace, and find bases for the null space and column space of a matrix | p1 (c), p3 (a); p1 and p3 checklists |
-| Use the rank theorem, $\operatorname{rank}A+\dim\operatorname{Nul}A=n$, to count free parameters | p1 (a)(c), p3 (c) |
-| Find coordinates of a vector relative to a basis, including in spaces of functions | p2 (a)(b)(c) |
-| Interpret null spaces and column spaces in applications: codewords, cycles, and conservation laws | p1 (b), p3 (b); p3 checklist (conservation) |
+| Find a basis and the dimension of a null space and of a column space | p1 steps 1 and 2; p3 step 2 |
+| Use the rank theorem to count free choices | p1 step 2; p2 step 2; p3 step 4 |
+| Find the coordinates of a vector in a basis, including when the vectors are functions | p2 steps 1 to 3 |
+| Read a null space as a code, a cycle, or a conservation law | p1 steps 3 to 5; p3 steps 2 to 4 |
 
 ## Week 8: Molecules, turtles, and Viking crystals
 
 | Skill | Practiced in |
 |---|---|
-| Check whether a vector is an eigenvector, and find eigenvalues from the characteristic equation $\det(A-\lambda I)=0$ | p2 (a), p3 (a); p1 checklist |
-| Find a basis for each eigenspace as the null space of $A-\lambda I$ | p1 (b), p3 (b) |
-| Interpret eigenvalues and eigenvectors in applications: modes of vibration, long-run growth rates, and principal directions | p1 (a)(c), p2 (b)(c), p3 (c) |
-| Use the special properties of triangular and symmetric matrices, and estimate a dominant eigenvalue by repeated multiplication | p3 (b); p2 checklist (power method) |
+| Test whether a vector is an eigenvector, and find its eigenvalue | p1 step 2; p2 step 2; p3 steps 1 and 2 |
+| Find eigenvalues from the characteristic equation, and eigenvectors by solving $(A-\lambda I)\mathbf v=\mathbf 0$ | p1 steps 2 and 3; p3 step 3 |
+| Say what eigenvalues and eigenvectors mean in a vibrating, a growing, and an optical system | p1 step 4; p2 steps 3 to 5; p3 step 4 |
+| Use the special properties of symmetric matrices, and the dominance of the largest eigenvalue | p2 step 4; p3 steps 3 and 5 |
 
 ## Week 9: Web pages, sunflowers, and lakes
 
 | Skill | Practiced in |
 |---|---|
-| Diagonalize a matrix, $A=PDP^{-1}$, when it has enough independent eigenvectors, and compute $A^k=PD^kP^{-1}$ | p2 (b); p2 checklist |
-| Solve a discrete dynamical system $\mathbf x_{k+1}=A\mathbf x_k$ by writing $\mathbf x_0$ in terms of eigenvectors | p3 (a)(b)(c) |
-| Find the steady state of a Markov chain as an eigenvector for the eigenvalue 1 | p1 (a)(b) |
-| Use the eigenvalues to describe long-run behavior: growth, decay, convergence speed, and which mode dominates | p1 (c), p2 (a)(c) |
+| Diagonalize a matrix, and use $A=PDP^{-1}$ to compute its powers | p1 step 3; p2 steps 2 and 3 |
+| Follow a system $\mathbf x_{k+1}=A\mathbf x_k$ by writing its start in eigenvectors | p2 step 3; p3 steps 2 and 3 |
+| Find the steady state of a Markov matrix | p1 steps 1 to 3 |
+| Read long-run behavior and speed from the sizes of the eigenvalues | p1 step 4; p2 step 4; p3 steps 4 and 5 |
 
 ## Week 10: Planets, seasons, and a World Cup group
 
 | Skill | Practiced in |
 |---|---|
-| Compute dot products, lengths, and orthogonal projections onto a line and onto a subspace with an orthogonal basis | p2 (a)(b)(c) |
-| Set up and solve the normal equations $A^TA\hat{\mathbf x}=A^T\mathbf b$ for a least-squares fit, and interpret the residuals | p1 (a)(b), p3 (b)(c) |
-| Fit lines and other linear models to real data, including after a change of variables such as logarithms | p1 (a)(b)(c) |
-| Recognize when $A^TA$ is not invertible, describe the non-uniqueness, and fix it with a constraint | p3 (a)(b) |
+| Project a vector onto a line, and onto a subspace with an orthogonal basis | p2 steps 1 and 2 |
+| Set up and solve the normal equations for a model with unknown coefficients | p1 steps 2 to 4; p3 steps 3 and 4 |
+| Interpret residuals, and say what a model misses | p1 step 5; p2 step 4; p3 step 5 |
+| Recognize when a least-squares solution is not unique, and choose one | p3 steps 2 and 5 |
