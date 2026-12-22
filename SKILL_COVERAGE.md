@@ -15,10 +15,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Compute linear combinations of vectors, and interpret $A\mathbf x$ as a linear combination of the columns of $A$ | p1 steps 1 and 2; p2 steps 1 and 2; p3 step 3 |
-| Decide whether a vector is in the span of a set of vectors by solving $A\mathbf x=\mathbf b$ | p1 steps 3 and 4; p2 step 6; p3 step 4 |
-| Decide whether a set of vectors is linearly independent, and find a dependence relation when it is not | p1 step 5; p2 steps 4 and 5 |
-| Describe a plane in $\mathbb R^3$ as the span of two vectors, and express a vector in it as a combination of them | p3 steps 1 to 5 |
+| Write a linear combination as $A\mathbf x$, and read $A\mathbf x$ as a combination of columns | p1 steps 1 and 2; p2 steps 1 and 2; p3 step 3 |
+| Decide whether a vector lies in a span by solving $A\mathbf x=\mathbf b$ | p1 steps 3 and 4; p2 step 6; p3 step 4 |
+| Decide whether vectors are independent, and find how one depends on the others | p1 step 5; p2 steps 4 and 5 |
+| Describe a plane as the span of two vectors, and find coordinates in it | p3 steps 1 to 5 |
 
 ## Week 4: Color, telescopes, and a sundial
 

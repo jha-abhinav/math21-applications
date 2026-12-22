@@ -2313,18 +2313,18 @@
    "week": 3,
    "title": "Medals, hydrogen, and an earthquake",
    "subtitle": "Pride and Independence",
-   "overview": "A vector is a list of numbers that describes one thing: the grams of each metal in a medal, the moles of each substance a reaction uses or makes, the east, north, and up components of a motion. A linear combination $c_1\\mathbf v_1+\\dots+c_k\\mathbf v_k$ builds new vectors from old ones, and the matrix-vector product $A\\mathbf x$ is exactly the linear combination of the columns of $A$ with weights $\\mathbf x$. So asking whether $A\\mathbf x=\\mathbf b$ has a solution is the same as asking whether $\\mathbf b$ lies in the span of the columns. Can this pile of metal be used up exactly as medals? Can this net reaction be built from these steps? Does this motion lie in the fault plane? Vectors are linearly dependent when one of them is a combination of the others, so it adds nothing new to the span. The number of independent vectors in a set measures how many genuinely different directions it contains, and it is the number of pivots when the vectors are the columns of a matrix.",
+   "overview": "A vector is a list of numbers that describes one thing: the metals in a medal, the substances in a reaction, the parts of a motion. A linear combination builds new vectors from old ones, and $A\\mathbf x$ is exactly the combination of the columns of $A$ with weights $\\mathbf x$. One question runs through the week: can this vector be built from those?",
    "skills": [
-    "Compute linear combinations of vectors, and interpret $A\\mathbf x$ as a linear combination of the columns of $A$",
-    "Decide whether a vector is in the span of a set of vectors by solving $A\\mathbf x=\\mathbf b$",
-    "Decide whether a set of vectors is linearly independent, and find a dependence relation when it is not",
-    "Describe a plane in $\\mathbb R^3$ as the span of two vectors, and express a vector in it as a combination of them"
+    "Write a linear combination as $A\\mathbf x$, and read $A\\mathbf x$ as a combination of columns",
+    "Decide whether a vector lies in a span by solving $A\\mathbf x=\\mathbf b$",
+    "Decide whether vectors are independent, and find how one depends on the others",
+    "Describe a plane as the span of two vectors, and find coordinates in it"
    ],
    "formulas": [
-    "$A\\mathbf x=x_1\\mathbf a_1+x_2\\mathbf a_2+\\dots+x_n\\mathbf a_n$, where $\\mathbf a_j$ are the columns of $A$",
-    "$\\mathbf b\\in\\operatorname{span}\\{\\mathbf a_1,\\dots,\\mathbf a_n\\}$ exactly when $A\\mathbf x=\\mathbf b$ is consistent",
-    "$\\{\\mathbf a_1,\\dots,\\mathbf a_n\\}$ is linearly independent exactly when $A\\mathbf x=\\mathbf 0$ has only the solution $\\mathbf x=\\mathbf 0$, that is, when every column of $A$ has a pivot",
-    "The number of pivots of $A$ is the largest number of linearly independent columns; more than $m$ vectors in $\\mathbb R^m$ are always dependent"
+    "$A\\mathbf x=x_1\\mathbf a_1+\\dots+x_n\\mathbf a_n$, where $\\mathbf a_1,\\dots,\\mathbf a_n$ are the columns of $A$",
+    "$\\mathbf b$ lies in $\\operatorname{span}\\{\\mathbf a_1,\\dots,\\mathbf a_n\\}$ exactly when $A\\mathbf x=\\mathbf b$ has a solution",
+    "$\\mathbf a_1,\\dots,\\mathbf a_n$ are linearly independent exactly when every column of $A$ has a pivot",
+    "The number of pivots is the largest number of independent columns"
    ],
    "theory": [
     [
@@ -2359,89 +2359,101 @@
      "place": "Paris, France",
      "lat": 48.86,
      "lon": 2.35,
-     "context": "Each of the 5,084 medals made for the Paris 2024 Olympic and Paralympic Games has a hexagon of iron from the Eiffel Tower at its center. According to the organizers, a gold medal weighs 529 g, a silver 525 g, and a bronze 455 g, and the iron piece is 18 g. News reports add that the gold medals are silver plated with 6 g of gold. Each kind of medal is a vector of grams of gold, silver, bronze alloy, and iron, and a batch of medals is a linear combination of three such vectors. How much silver does a batch need, how many medals of each kind can a stock of metal make, and when can a stock not be used up exactly?",
+     "views": [
+      "At the mint",
+      "In vectors"
+     ],
+     "context": "A manufacturer plans its metal from a *bill of materials*, the list of what goes into one finished piece. For the Paris 2024 Games, every medal holds a hexagon of iron from the Eiffel Tower, set in silver or bronze. Which batches of medals can a stock of metal make, and which stocks can never be used up exactly?",
+     "modelSpec": {
+      "data": [
+       "Total mass: gold medal 529 g, silver medal 525 g, bronze medal 455 g",
+       "Every medal contains 18 g of iron; a gold medal is silver plated with 6 g of gold"
+      ],
+      "assume": [
+       "The rest of a gold or silver medal is pure silver, and the rest of a bronze medal is bronze alloy.",
+       "The stocks of metal below are invented for this problem."
+      ]
+     },
+     "steps": [
+      {
+       "title": "A bill of materials is a vector",
+       "scene": "A bill of materials lists the grams of each metal in one medal, always in the same order: gold, silver, bronze alloy, iron.",
+       "algebra": "Such a list is a vector in $\\mathbb R^4$. Call the three medals $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$, and let them be the columns of a matrix $A$.",
+       "worked": [
+        "Silver in a gold medal: $529-18-6=505$. Silver in a silver medal: $525-18=507$. Alloy in a bronze medal: $455-18=437$. So $\\mathbf g=(6,505,0,18)$, $\\mathbf s=(0,507,0,18)$, and $\\mathbf b=(0,0,437,18)$."
+       ],
+       "picture": true,
+       "space": 3.0,
+       "id": "w03-p1-s1",
+       "checks": [
+        "w03-p1-s1"
+       ]
+      },
+      {
+       "title": "A batch is a linear combination",
+       "scene": "A batch uses the metals of each medal as many times as that medal is made.",
+       "algebra": "So $x$ gold, $y$ silver, and $z$ bronze medals use $x\\mathbf g+y\\mathbf s+z\\mathbf b$, a *linear combination* of the columns. The product $A\\mathbf x$ means exactly this.",
+       "worked": [
+        "$505(100)+507(100)=101{,}200$ g, or 101.2 kg. That is about half a kilogram for each gold or silver medal, as the masses suggest."
+       ],
+       "picture": false,
+       "space": 2.0,
+       "id": "w03-p1-s2",
+       "checks": [
+        "w03-p1-s2"
+       ]
+      },
+      {
+       "title": "Using up a stock means solving a system",
+       "scene": "Now the stock is known and the batch is not. The mint holds 1,800 g of gold, 308,670 g of silver, 157,320 g of alloy, and 17,460 g of iron.",
+       "algebra": "The stock is a vector $\\mathbf b_1$ in $\\mathbb R^4$. Using it up exactly means finding weights $\\mathbf x$ with $A\\mathbf x=\\mathbf b_1$.",
+       "worked": [
+        "Gold: $6x=1800$, so $x=300$. Alloy: $437z=157{,}320$, so $z=360$. Silver: $507y=308{,}670-505(300)$, so $y=310$. The iron row agrees: $18(300+310+360)=17{,}460$."
+       ],
+       "picture": false,
+       "space": 3.4,
+       "id": "w03-p1-s3",
+       "checks": [
+        "w03-p1-s3"
+       ]
+      },
+      {
+       "title": "Some stocks lie outside the span",
+       "scene": "A second stock has the same gold, silver, and alloy, but only 17,000 g of iron.",
+       "algebra": "All the combinations $A\\mathbf x$ together form the *span* of the columns. A stock can be used up exactly only if it lies in that span.",
+       "worked": [
+        "The iron row becomes $0=17{,}000-17{,}460=-460$, so the system has no solution. The first three metals force the batch of Step 3, and that batch needs 460 g more iron than the stock holds."
+       ],
+       "picture": false,
+       "space": 3.4,
+       "id": "w03-p1-s4",
+       "checks": [
+        "w03-p1-s4a",
+        "w03-p1-s4b"
+       ]
+      },
+      {
+       "title": "Independent columns leave a gap",
+       "scene": "Recasting a silver medal as a gold one changes the gold and silver but needs no new iron.",
+       "algebra": "Weights may be negative, so $\\mathbf g-\\mathbf s$ also lies in the span. The three columns are *linearly independent*: none is a combination of the other two. Three such columns cannot fill $\\mathbb R^4$.",
+       "worked": [
+        "$\\mathbf g-\\mathbf s=(6,-2,0,0)$: 6 g of gold gained and 2 g of silver given up. For $(0,1,0,0)$, the gold row gives $x=0$, the alloy row $z=0$, and the iron row then $y=0$, which leaves no silver either."
+       ],
+       "picture": false,
+       "space": 2.4,
+       "id": "w03-p1-s5",
+       "checks": [
+        "w03-p1-s5a",
+        "w03-p1-s5b"
+       ]
+      }
+     ],
+     "closing": "A stock can be used up exactly when it lies in the span of the bills of materials. Three of its metals fix the batch, and the fourth then has no freedom: 18 g of iron for every medal.",
      "model": "The medal masses, the iron piece, and the gold plating are published; splitting each medal into exactly four materials, and the batches of metal, are modeling choices.",
      "sources": [
       "ioc_medals",
       "npr_medals"
      ],
-     "modelSpec": {
-      "data": [
-       "Medals produced: 5,084; gold 529 g, silver 525 g, bronze 455 g; Eiffel Tower iron 18 g (IOC)",
-       "Gold medals: silver plated with 6 grams of gold; bronze medals: a copper, tin and zinc alloy (NPR/AP)"
-      ],
-      "assume": [
-       "A medal consists of exactly four materials: gold, silver, bronze alloy, and the 18 g of iron. Everything in a gold or silver medal other than the iron and the plating is silver.",
-       "The stocks of metal in (b) and (c) are illustrative, not records of the mint."
-      ],
-      "model": [
-       "Material vectors (g of gold, silver, bronze alloy, iron): $\\mathbf g=(6,505,0,18)$, $\\mathbf s=(0,507,0,18)$, $\\mathbf b=(0,0,437,18)$",
-       "A batch of $x$ gold, $y$ silver, and $z$ bronze medals uses $x\\mathbf g+y\\mathbf s+z\\mathbf b=A\\mathbf x$, with $A=[\\,\\mathbf g\\ \\mathbf s\\ \\mathbf b\\,]$ ($4\\times3$) and $\\mathbf x=(x,y,z)$"
-      ]
-     },
-     "work": [
-      "Derive the four entries of $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$ from the published masses.",
-      "Write $A$ and explain why $A\\mathbf x$ is the total metal in a batch.",
-      "Before (b): decide in which order to read the four equations so that each one gives a new unknown directly.",
-      "Row reduce the augmented matrix for the stock in (b) and for the stock in (c); compare the last rows."
-     ],
-     "questions": [
-      {
-       "prompt": "How many kilograms of silver does a batch of 100 gold, 100 silver, and 100 bronze medals need?",
-       "expected": "(100*505+100*507)/1000",
-       "units": "kg",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "The silver entry of $A\\mathbf x$ is $505x+507y+0z$.",
-        "Convert grams to kilograms. Size check: about half a kilogram per gold or silver medal."
-       ],
-       "id": "w03-p1-a",
-       "label": "a"
-      },
-      {
-       "prompt": "A stock of metal holds 1,800 g of gold, 308,670 g of silver, 157,320 g of bronze alloy, and 17,460 g of iron. If it is used up exactly, how many silver medals does it make?",
-       "expected": "310",
-       "units": "medals",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Solve $A\\mathbf x=(1800,\\,308670,\\,157320,\\,17460)$. The gold row involves only $x$, and the alloy row only $z$.",
-        "Then the silver row gives $507y=308670-505x$. Check your answer in the iron row."
-       ],
-       "id": "w03-p1-b",
-       "label": "b"
-      },
-      {
-       "prompt": "A second stock has the same gold, silver, and alloy as in (b) but 17,000 g of iron. What does that tell you?",
-       "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
-       "hints": [
-        "The first three rows fix $x$, $y$, and $z$ exactly as in (b). What must the iron row then say?",
-        "A system is inconsistent if row reduction produces a row $[\\,0\\ 0\\ 0\\mid c\\,]$ with $c\\neq0$."
-       ],
-       "options": [
-        "It makes the same medals as in (b), with 460 g of iron left over",
-        "No batch uses it up exactly: the vector of metal is not in the span of $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$",
-        "It makes fewer medals of every kind, because iron runs out first",
-        "It makes exactly one more bronze medal than the stock in (b)"
-       ],
-       "id": "w03-p1-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Vectors: a gold medal is $529-6-18=505$ g of silver plus 6 g of gold and 18 g of iron, so $\\mathbf g=(6,505,0,18)$; similarly $\\mathbf s=(0,525-18,0,18)=(0,507,0,18)$ and $\\mathbf b=(0,0,455-18,18)=(0,0,437,18)$.",
-      "Silver (a): the silver entry of $A(100,100,100)$ is $100(505)+100(507)=101{,}200$ g $=101.2$ kg. The column picture: the batch is $100\\mathbf g+100\\mathbf s+100\\mathbf b$.",
-      "Stock (b): the gold row gives $6x=1800$, so $x=300$; the alloy row gives $437z=157{,}320$, so $z=360$; the silver row gives $507y=308{,}670-505(300)=157{,}170$, so $y=310$. The iron row checks: $18(300+310+360)=17{,}460$.",
-      "Stock (c): the first three rows force $x=300$, $y=310$, $z=360$ again, but the iron row then requires $17{,}460=17{,}000$. Row reduction ends in $[\\,0\\ 0\\ 0\\mid-460\\,]$, so the system is inconsistent: this vector of metal is not a combination of $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$.",
-      "Geometry: $A$ has three pivots, so its columns are independent and span a 3-dimensional subspace of $\\mathbb R^4$. A stock can be used up exactly only if it lies in that subspace. Here that means one condition: the gold, silver, and alloy rows fix $x$, $y$, and $z$, and the iron must then be exactly $18(x+y+z)$ grams, 18 g for every medal. The stock in (c) misses this by 460 g.",
-      "Reality check: 101 kg of silver for 200 gold and silver medals is about 0.5 kg each, consistent with the published masses. The assumption that matters most is that the gold and silver medals are otherwise pure silver. The sources give only the total masses and the gold plating, so if the silver is an alloy, the real silver content is a little lower."
-     ],
-     "reflection": "The vector $(0,\\,1,\\,0,\\,0)$, a single gram of silver, is not in the span of $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$. Which combinations of the three medals contain no iron at all? What does the simplest one mean physically, and can any of them be pure silver?",
-     "discussionSolution": "Every medal carries the same 18 g of iron, so $x\\mathbf g+y\\mathbf s+z\\mathbf b$ has no iron exactly when $x+y+z=0$, that is, for the combinations $x(\\mathbf g-\\mathbf s)+z(\\mathbf b-\\mathbf s)$. The simplest, $\\mathbf g-\\mathbf s=(6,-2,0,0)$, trades a silver medal for a gold one: 6 g of gold gained and 2 g of silver given up. None of them is pure silver: $x(\\mathbf g-\\mathbf s)+z(\\mathbf b-\\mathbf s)=(6x,\\,-2x-507z,\\,437z,\\,0)$ has no gold and no alloy only when $x=z=0$, which gives the zero vector. That is another way to see that $(0,1,0,0)$ is not in the span.",
      "figure": {
       "file": "w03-p1",
       "alt": "Stacked bars for the three medals showing grams of gold, silver, bronze alloy, and iron: gold medal 6 + 505 + 18 = 529 g, silver medal 507 + 18 = 525 g, bronze medal 437 + 18 = 455 g, with the 18 g iron segment the same in every bar.",
@@ -2456,7 +2468,194 @@
       "page": "https://commons.wikimedia.org/wiki/File:Medailles-olympiques-Paris2024.jpg"
      },
      "extension": false,
-     "id": "w03-p1"
+     "id": "w03-p1",
+     "questions": [
+      {
+       "prompt": "Use the [[data]] to enter $A$, in grams.",
+       "expected": [
+        [
+         "6",
+         "0",
+         "0"
+        ],
+        [
+         "505",
+         "507",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "437"
+        ],
+        [
+         "18",
+         "18",
+         "18"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "The silver in a gold medal is what remains of 529 g after the iron and the gold plating."
+       ],
+       "cols": [
+        "$\\mathbf g$",
+        "$\\mathbf s$",
+        "$\\mathbf b$"
+       ],
+       "rows": [
+        "gold",
+        "silver",
+        "alloy",
+        "iron"
+       ],
+       "bar": null,
+       "compare": "entries",
+       "note": "",
+       "id": "w03-p1-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Use your matrix from Step 1 to find the silver needed for 100 medals of each kind.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The silver entry of $A\\mathbf x$ is $505x+507y$, in grams."
+       ],
+       "fields": [
+        {
+         "name": "the silver",
+         "lead": "Silver:",
+         "expected": "(100*505+100*507)/1000",
+         "units": "kg"
+        }
+       ],
+       "id": "w03-p1-s2",
+       "label": ""
+      },
+      {
+       "prompt": "Use your matrix from Step 1 to find the batch that uses up this stock.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Start with the rows that contain one unknown: gold gives $x$, and alloy gives $z$.",
+        "Then use the silver row for $y$, and test your answer in the iron row."
+       ],
+       "fields": [
+        {
+         "name": "gold medals",
+         "lead": "Gold:",
+         "expected": "300",
+         "units": ""
+        },
+        {
+         "name": "silver medals",
+         "lead": "Silver:",
+         "expected": "310",
+         "units": ""
+        },
+        {
+         "name": "bronze medals",
+         "lead": "Bronze:",
+         "expected": "360",
+         "units": ""
+        }
+       ],
+       "id": "w03-p1-s3",
+       "label": ""
+      },
+      {
+       "prompt": "Row reduce the augmented matrix for this stock, using your matrix from Step 1. What remains in the last column of the iron row when its other entries are 0?",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The other rows still give $x=300$, $y=310$, $z=360$. Subtract 18 times each from the iron row."
+       ],
+       "fields": [
+        {
+         "name": "the last entry",
+         "lead": "Last entry:",
+         "expected": "17000-18*(300+310+360)",
+         "units": ""
+        }
+       ],
+       "id": "w03-p1-s4a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why can no batch use up this stock?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "How many of the four rows are needed to find $x$, $y$, and $z$?"
+       ],
+       "options": [
+        "There are more metals than kinds of medal, so no stock can be used up",
+        "Gold, silver, and alloy already fix the batch, and that batch needs a different amount of iron",
+        "The iron runs out before any medal is finished",
+        "The three columns are dependent"
+       ],
+       "id": "w03-p1-s4b",
+       "label": "b"
+      },
+      {
+       "prompt": "Enter $\\mathbf g-\\mathbf s$, using your matrix from Step 1.",
+       "expected": [
+        [
+         "6",
+         "-2",
+         "0",
+         "0"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "Subtract entry by entry."
+       ],
+       "cols": [
+        "gold",
+        "silver",
+        "alloy",
+        "iron"
+       ],
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "",
+       "id": "w03-p1-s5a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why is one gram of pure silver, $(0,1,0,0)$, not in the span?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Which rows contain only one of the three weights?"
+       ],
+       "options": [
+        "Silver appears in two of the medals",
+        "A combination needs whole-number weights",
+        "No gold and no alloy force $x=z=0$, and then no iron forces $y=0$",
+        "The entry for silver is too small"
+       ],
+       "id": "w03-p1-s5b",
+       "label": "b"
+      }
+     ]
     },
     {
      "title": "Two routes from natural gas to hydrogen",
@@ -2464,86 +2663,118 @@
      "place": "Natural gas reforming (U.S. Department of Energy)",
      "lat": null,
      "lon": null,
-     "context": "According to the U.S. Department of Energy, 95% of the hydrogen produced in the United States is made from natural gas. In steam-methane reforming, methane and steam make carbon monoxide and hydrogen; the water-gas shift then turns the carbon monoxide and more steam into carbon dioxide and more hydrogen. Partial oxidation instead burns some of the methane with a limited amount of oxygen. Each reaction is a vector that records how many moles of each substance it uses (negative) or makes (positive), and running reactions one after another adds their vectors. How much hydrogen does each route make, how much carbon dioxide comes with it, and how many genuinely different reactions are on the list?",
+     "views": [
+      "In the plant",
+      "In vectors"
+     ],
+     "context": "A chemical engineer describes a reaction by its *stoichiometry*: how many moles of each substance it uses or makes. Most of the hydrogen produced in the United States comes from natural gas, and two routes to it end with the same reaction. Which route gives more hydrogen, and how many truly different reactions are involved?",
+     "modelSpec": {
+      "data": [
+       "Reforming: $\\mathrm{CH_4+H_2O\\to CO+3H_2}$",
+       "Partial oxidation: $\\mathrm{CH_4+\\tfrac12O_2\\to CO+2H_2}$",
+       "Shift, the last reaction of both routes: $\\mathrm{CO+H_2O\\to CO_2+H_2}$",
+       "Atomic weights (g/mol): H 1.008, C 12.011, O 15.999"
+      ],
+      "assume": [
+       "Every reaction runs to completion, with no side reactions.",
+       "The fuel burned to heat the reforming step is not counted."
+      ]
+     },
+     "steps": [
+      {
+       "title": "A reaction is a vector",
+       "scene": "Count the moles that a reaction uses as negative, and the moles that it makes as positive.",
+       "algebra": "In the order $\\mathrm{CH_4},\\mathrm{H_2O},\\mathrm{CO},\\mathrm{H_2},\\mathrm{CO_2},\\mathrm{O_2}$, every reaction is a vector in $\\mathbb R^6$. Reforming is $\\mathbf r_1=(-1,-1,1,3,0,0)$.",
+       "worked": [
+        "$\\mathbf r_2=(0,-1,-1,1,1,0)$ and $\\mathbf r_3=(-1,0,1,2,0,-\\tfrac12)$."
+       ],
+       "picture": false,
+       "space": 2.4,
+       "id": "w03-p2-s1",
+       "checks": [
+        "w03-p2-s1"
+       ]
+      },
+      {
+       "title": "Reactions in sequence add",
+       "scene": "The shift consumes the carbon monoxide that the first reaction makes, so a plant runs the two in sequence.",
+       "algebra": "Running reactions in sequence adds their vectors. A substance made by one and used up by the next has entry 0 in the sum.",
+       "worked": [
+        "$\\mathbf r_1+\\mathbf r_2=(-1,-2,0,4,1,0)$ reads $\\mathrm{CH_4+2H_2O\\to CO_2+4H_2}$. $\\mathbf r_3+\\mathbf r_2=(-1,-1,0,3,1,-\\tfrac12)$ reads $\\mathrm{CH_4+H_2O+\\tfrac12O_2\\to CO_2+3H_2}$."
+       ],
+       "picture": true,
+       "space": 2.8,
+       "id": "w03-p2-s2",
+       "checks": [
+        "w03-p2-s2"
+       ]
+      },
+      {
+       "title": "Compare the yields",
+       "scene": "Engineers judge a route by its *yield*, the hydrogen made from each mole of methane, and by the CO₂ that comes with that hydrogen.",
+       "algebra": "",
+       "worked": [
+        "The yields are 4 and 3 mol of H₂ per mole of methane. One mole of CO₂ weighs 44.009 g and four of H₂ weigh 8.064 g, so $44.009/8.064\\approx5.46$ kg of CO₂ come with each kilogram of hydrogen."
+       ],
+       "picture": false,
+       "space": 2.8,
+       "id": "w03-p2-s3",
+       "checks": [
+        "w03-p2-s3a",
+        "w03-p2-s3b"
+       ]
+      },
+      {
+       "title": "A difference of vectors explains the gap",
+       "scene": "Both routes start from the same methane, so the extra hydrogen must come from something else.",
+       "algebra": "The difference $\\mathbf r_1-\\mathbf r_3$ is also a combination of reactions. It shows what reforming does that partial oxidation does not.",
+       "worked": [
+        "$\\mathbf r_1-\\mathbf r_3=(0,-1,0,1,0,\\tfrac12)$ reads $\\mathrm{H_2O\\to H_2+\\tfrac12O_2}$. In effect, reforming splits one more water molecule, and its hydrogen joins the product."
+       ],
+       "picture": false,
+       "space": 2.2,
+       "id": "w03-p2-s4",
+       "checks": [
+        "w03-p2-s4a",
+        "w03-p2-s4b"
+       ]
+      },
+      {
+       "title": "Count the independent reactions",
+       "scene": "The list has grown to six: three reactions, two routes, and the splitting of water. A chemist asks how many of them are really different.",
+       "algebra": "Vectors are *linearly independent* when none is a combination of the others. The number of pivots in the matrix of columns counts how many independent ones there are.",
+       "worked": [
+        "If $c_1\\mathbf r_1+c_2\\mathbf r_2+c_3\\mathbf r_3=\\mathbf 0$, the CO₂ entry gives $c_2=0$, the O₂ entry gives $c_3=0$, and then $c_1=0$. So the three are independent, and every other vector on the list is built from them."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w03-p2-s5",
+       "checks": [
+        "w03-p2-s5a",
+        "w03-p2-s5b"
+       ]
+      },
+      {
+       "title": "Test a new reaction against the span",
+       "scene": "Burning methane, $\\mathrm{CH_4+2O_2\\to CO_2+2H_2O}$, is not one of the plant’s reactions. It may still be hidden among them.",
+       "algebra": "Its vector is $(-1,2,0,0,1,-2)$. If it lies in the span of $\\mathbf r_1,\\mathbf r_2,\\mathbf r_3$, there are weights that give it. A negative weight runs a reaction backward.",
+       "worked": [
+        "CO₂: $c_2=1$. O₂: $-\\tfrac12c_3=-2$, so $c_3=4$. CH₄: $-c_1-c_3=-1$, so $c_1=-3$. The other three entries agree. The atoms can be booked this way, but that does not mean a real reactor runs so."
+       ],
+       "picture": false,
+       "space": 3.0,
+       "id": "w03-p2-s6",
+       "checks": [
+        "w03-p2-s6"
+       ]
+      }
+     ],
+     "closing": "Three independent reactions account for everything on the list. The CO₂ in Step 3 is a lower limit, because the heat for reforming also comes from burning natural gas.",
      "model": "The reactions and the 95% share are published by the DOE; the atomic weights are published by IUPAC; ideal, complete reactions are the model.",
      "sources": [
       "doe_smr",
       "ciaaw"
      ],
-     "modelSpec": {
-      "data": [
-       "Steam-methane reforming: $\\mathrm{CH_4+H_2O\\to CO+3H_2}$; water-gas shift: $\\mathrm{CO+H_2O\\to CO_2+H_2}$",
-       "Partial oxidation: $\\mathrm{CH_4+\\tfrac12O_2\\to CO+2H_2}$",
-       "Conventional atomic weights: H 1.008, C 12.011, O 15.999"
-      ],
-      "assume": [
-       "Every reaction runs to completion with exactly these proportions; side reactions and unreacted gas are ignored.",
-       "The heat needed by the endothermic reforming step is not counted; real plants burn extra natural gas to supply it."
-      ],
-      "model": [
-       "Species order: $(\\mathrm{CH_4},\\mathrm{H_2O},\\mathrm{CO},\\mathrm{H_2},\\mathrm{CO_2},\\mathrm{O_2})$; a reaction is a vector in $\\mathbb R^6$",
-       "$\\mathbf r_1=(-1,-1,1,3,0,0)$ (reforming), $\\mathbf r_2=(0,-1,-1,1,1,0)$ (shift), $\\mathbf r_3=(-1,0,1,2,0,-\\tfrac12)$ (partial oxidation)",
-       "Running reactions in sequence adds their vectors; the net reaction is a linear combination"
-      ]
-     },
-     "work": [
-      "Write $\\mathbf r_1$, $\\mathbf r_2$, and $\\mathbf r_3$, and check that each one balances C, H, and O atoms.",
-      "Compute $\\mathbf r_1+\\mathbf r_2$ and $\\mathbf r_3+\\mathbf r_2$, and read each as a chemical equation.",
-      "Before (a): predict which route gives more hydrogen per methane, and why.",
-      "Compute $\\mathbf r_1-\\mathbf r_3$ and read it as a chemical equation.",
-      "After (c): find a dependence relation among the six vectors listed in (c)."
-     ],
-     "questions": [
-      {
-       "prompt": "In the net reaction $\\mathbf r_3+\\mathbf r_2$ (partial oxidation followed by the shift), how many moles of H₂ are produced per mole of CH₄?",
-       "expected": "3",
-       "units": "mol",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Add the vectors entry by entry; the H₂ entry is the fourth.",
-        "Divide by the moles of CH₄ used (the first entry is $-1$)."
-       ],
-       "id": "w03-p2-a",
-       "label": "a"
-      },
-      {
-       "prompt": "In the net reaction $\\mathbf r_1+\\mathbf r_2$ (reforming followed by the shift), how many kilograms of CO₂ are produced per kilogram of H₂?",
-       "expected": "(12.011+2*15.999)/(4*2*1.008)",
-       "units": "kg",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "$\\mathbf r_1+\\mathbf r_2=(-1,-2,0,4,1,0)$: one CO₂ for every four H₂.",
-        "Use $M(\\mathrm{CO_2})=12.011+2(15.999)$ and $M(\\mathrm{H_2})=2(1.008)$ g/mol."
-       ],
-       "id": "w03-p2-b",
-       "label": "b"
-      },
-      {
-       "prompt": "What is the largest number of linearly independent vectors in the set $\\{\\mathbf r_1,\\ \\mathbf r_2,\\ \\mathbf r_3,\\ \\mathbf r_1+\\mathbf r_2,\\ \\mathbf r_3+\\mathbf r_2,\\ \\mathbf r_1-\\mathbf r_3\\}$?",
-       "expected": "3",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "The last three vectors are built from the first three. So the answer is at most 3; are $\\mathbf r_1$, $\\mathbf r_2$, $\\mathbf r_3$ themselves independent?",
-        "Put $\\mathbf r_1,\\mathbf r_2,\\mathbf r_3$ as columns and row reduce, or look at the O₂ and CO₂ entries: only one vector has each."
-       ],
-       "id": "w03-p2-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Combinations: $\\mathbf r_1+\\mathbf r_2=(-1,-2,0,4,1,0)$ reads $\\mathrm{CH_4+2H_2O\\to CO_2+4H_2}$; $\\mathbf r_3+\\mathbf r_2=(-1,-1,0,3,1,-\\tfrac12)$ reads $\\mathrm{CH_4+H_2O+\\tfrac12O_2\\to CO_2+3H_2}$. The CO cancels in both, because the shift consumes exactly what the first step makes.",
-      "Partial oxidation route (a): 3 mol of H₂ per mol of CH₄, against 4 for reforming. The prediction holds: in partial oxidation, oxygen from the air, not from water, binds the first share of the carbon, so less water is split and less of its hydrogen is released.",
-      "Carbon dioxide (b): $M(\\mathrm{CO_2})=44.009$ g/mol and four H₂ weigh $8.064$ g, so $44.009/8.064\\approx5.46$ kg of CO₂ per kilogram of H₂.",
-      "Independence (c): in $[\\,\\mathbf r_1\\ \\mathbf r_2\\ \\mathbf r_3\\,]$ only $\\mathbf r_2$ has a CO₂ entry and only $\\mathbf r_3$ has an O₂ entry, so $c_1\\mathbf r_1+c_2\\mathbf r_2+c_3\\mathbf r_3=\\mathbf 0$ forces $c_2=c_3=0$ and then $c_1=0$: the three are independent. The other three vectors are their combinations, so the set has exactly 3 independent vectors; for example $(\\mathbf r_1+\\mathbf r_2)-\\mathbf r_1-\\mathbf r_2=\\mathbf 0$ is a dependence relation.",
-      "A hidden reaction: $\\mathbf r_1-\\mathbf r_3=(0,-1,0,1,0,\\tfrac12)$ reads $\\mathrm{H_2O\\to H_2+\\tfrac12O_2}$, the splitting of water. It lies in the span of the two methane reactions, which explains the difference in yield: reforming effectively splits one extra water molecule.",
-      "Reality check: 5.46 kg of CO₂ per kilogram of hydrogen is a lower limit set by the chemistry. The DOE notes that reforming is endothermic, so heat must be supplied, and burning natural gas for that heat adds CO₂ that this model leaves out."
-     ],
-     "reflection": "Is the vector for burning methane completely, $\\mathrm{CH_4+2O_2\\to CO_2+2H_2O}$, in the span of $\\mathbf r_1$, $\\mathbf r_2$, and $\\mathbf r_3$? What would that mean?",
-     "discussionSolution": "Yes: $-3\\mathbf r_1+\\mathbf r_2+4\\mathbf r_3=(3,3,-3,-9,0,0)+(0,-1,-1,1,1,0)+(-4,0,4,8,0,-2)=(-1,2,0,0,1,-2)$, which is exactly $\\mathrm{CH_4+2O_2\\to CO_2+2H_2O}$. A negative weight means running a reaction backward: here reforming runs in reverse three times ($\\mathrm{CO+3H_2\\to CH_4+H_2O}$). Being in the span only says that the atom bookkeeping can be assembled from these steps; it says nothing about whether a real reactor would run that combination.",
      "figure": {
       "file": "w03-p2",
       "alt": "A grid with one row per substance (CH4, H2O, CO, H2, CO2, O2) and one column per reaction vector r1, r2, r3, and r1 + r2, with negative entries shaded blue (used) and positive entries shaded orange (made); in r1 + r2 the CO entry is zero.",
@@ -2558,7 +2789,281 @@
       "page": "https://commons.wikimedia.org/wiki/File:Aderklaa_-_Gasstation.JPG"
      },
      "extension": false,
-     "id": "w03-p2"
+     "id": "w03-p2",
+     "questions": [
+      {
+       "prompt": "Use the [[data]] to enter $\\mathbf r_2$ for the shift and $\\mathbf r_3$ for partial oxidation.",
+       "expected": [
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "-1",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "-1/2"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "A substance that does not appear in a reaction has entry 0."
+       ],
+       "cols": [
+        "$\\mathbf r_2$",
+        "$\\mathbf r_3$"
+       ],
+       "rows": [
+        "CH₄",
+        "H₂O",
+        "CO",
+        "H₂",
+        "CO₂",
+        "O₂"
+       ],
+       "bar": null,
+       "compare": "entries",
+       "note": "",
+       "id": "w03-p2-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Use your vectors from Step 1 to enter the net reaction of each route.",
+       "expected": [
+        [
+         "-1",
+         "-1"
+        ],
+        [
+         "-2",
+         "-1"
+        ],
+        [
+         "0",
+         "0"
+        ],
+        [
+         "4",
+         "3"
+        ],
+        [
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "-1/2"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "Add entry by entry. The CO entry should be 0 in both sums."
+       ],
+       "cols": [
+        "$\\mathbf r_1+\\mathbf r_2$",
+        "$\\mathbf r_3+\\mathbf r_2$"
+       ],
+       "rows": [
+        "CH₄",
+        "H₂O",
+        "CO",
+        "H₂",
+        "CO₂",
+        "O₂"
+       ],
+       "bar": null,
+       "compare": "entries",
+       "note": "",
+       "id": "w03-p2-s2",
+       "label": ""
+      },
+      {
+       "prompt": "Use the net reactions from Step 2 to find the yield of each route.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Compare the H₂ entry with the CH₄ entry."
+       ],
+       "fields": [
+        {
+         "name": "the yield of reforming",
+         "lead": "Reforming:",
+         "expected": "4",
+         "units": "mol"
+        },
+        {
+         "name": "the yield of partial oxidation",
+         "lead": "Partial oxidation:",
+         "expected": "3",
+         "units": "mol"
+        }
+       ],
+       "id": "w03-p2-s3a",
+       "label": "a"
+      },
+      {
+       "prompt": "For the reforming route, how many kilograms of CO₂ come with each kilogram of H₂? Atomic weights are in the [[data]].",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "One mole of CO₂ comes with four moles of H₂."
+       ],
+       "fields": [
+        {
+         "name": "the CO₂",
+         "lead": "CO₂:",
+         "expected": "(12.011+2*15.999)/(4*2*1.008)",
+         "units": "kg"
+        }
+       ],
+       "id": "w03-p2-s3b",
+       "label": "b"
+      },
+      {
+       "prompt": "Enter $\\mathbf r_1-\\mathbf r_3$, using the vectors from Step 1.",
+       "expected": [
+        [
+         "0",
+         "-1",
+         "0",
+         "1",
+         "0",
+         "1/2"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "Subtracting $-\\tfrac12$ adds $\\tfrac12$."
+       ],
+       "cols": [
+        "CH₄",
+        "H₂O",
+        "CO",
+        "H₂",
+        "CO₂",
+        "O₂"
+       ],
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "",
+       "id": "w03-p2-s4a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why does reforming give more hydrogen?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Read your vector as a chemical equation."
+       ],
+       "options": [
+        "It uses more methane",
+        "It splits one more molecule of water for each methane",
+        "It makes more carbon monoxide",
+        "It takes hydrogen from the air"
+       ],
+       "id": "w03-p2-s4b",
+       "label": "b"
+      },
+      {
+       "prompt": "How many pivots does $[\\,\\mathbf r_1\\ \\mathbf r_2\\ \\mathbf r_3\\,]$ from Step 1 have?",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Only $\\mathbf r_2$ has a CO₂ entry, and only $\\mathbf r_3$ has an O₂ entry."
+       ],
+       "fields": [
+        {
+         "name": "the number of pivots",
+         "lead": "Pivots:",
+         "expected": "3",
+         "units": ""
+        }
+       ],
+       "id": "w03-p2-s5a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why do the other three vectors on the list not raise this number?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "How did you obtain them?"
+       ],
+       "options": [
+        "They have fewer nonzero entries",
+        "They are not real reactions",
+        "They are combinations of the first three",
+        "They contain fractions"
+       ],
+       "id": "w03-p2-s5b",
+       "label": "b"
+      },
+      {
+       "prompt": "Use the vectors from Step 1 to find the weights.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The CO₂ entry gives $c_2$, and the O₂ entry gives $c_3$.",
+        "Then the CH₄ entry gives $c_1$."
+       ],
+       "fields": [
+        {
+         "name": "c₁",
+         "lead": "$c_1=$",
+         "expected": "-3",
+         "units": ""
+        },
+        {
+         "name": "c₂",
+         "lead": "$c_2=$",
+         "expected": "1",
+         "units": ""
+        },
+        {
+         "name": "c₃",
+         "lead": "$c_3=$",
+         "expected": "4",
+         "units": ""
+        }
+       ],
+       "id": "w03-p2-s6",
+       "label": ""
+      }
+     ]
     },
     {
      "title": "Which way did the Santa Cruz Mountains move in 1989?",
@@ -2566,85 +3071,100 @@
      "place": "Loma Prieta, Santa Cruz Mountains, California",
      "lat": 37.04,
      "lon": -121.88,
-     "context": "On October 17, 1989, the Loma Prieta earthquake ruptured a fault deep beneath the Santa Cruz Mountains. The fault plane strikes N130°E and dips 70° to the southwest, and a USGS analysis of survey benchmarks found 1.6 m of right-lateral slip along the strike and 1.2 m of reverse slip up the dip. Every motion within the fault plane is a linear combination of two directions in it: one along the strike, one up the dip. So the slip vector lies in the span of those two vectors, a plane through the origin in three-dimensional space. Which way, in east, north, and up components, did the rock above the fault move, how much did it rise, and does the combination agree with the published rake angle?",
+     "views": [
+      "In the rock",
+      "In vectors"
+     ],
+     "context": "Geologists give a fault by its *strike*, the compass direction of a level line on it, and its *dip*, the angle at which it slopes down. In the 1989 Loma Prieta earthquake, the rock above such a fault slid sideways and upward at once, deep beneath the Santa Cruz Mountains. Which way did it go, and how much did it rise?",
+     "modelSpec": {
+      "data": [
+       "Fault: strike N130°E, measured clockwise from north; dip 70° toward the southwest",
+       "Slip from survey benchmarks: 1.6 ± 0.3 m right-lateral and 1.2 ± 0.3 m reverse",
+       "Rake from the earthquake’s seismic waves: 140°"
+      ],
+      "assume": [
+       "The fault is one flat plane, and the slip is the same everywhere on it.",
+       "Slip means the motion of the southwest block relative to the northeast block."
+      ]
+     },
+     "steps": [
+      {
+       "title": "The strike is a horizontal unit vector",
+       "scene": "Picture the fault as a tilted sheet. A level line drawn on it runs along the strike.",
+       "algebra": "Take $x$ east, $y$ north, and $z$ up. A level direction at compass angle $\\alpha$ is $(\\sin\\alpha,\\cos\\alpha,0)$, because compass angles start at north and turn toward east.",
+       "worked": [
+        "$\\mathbf s=(\\sin130^\\circ,\\cos130^\\circ,0)\\approx(0.7660,-0.6428,0)$."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w03-p3-s1",
+       "checks": [
+        "w03-p3-s1"
+       ]
+      },
+      {
+       "title": "The dip gives a second direction",
+       "scene": "The fault slopes down toward the southwest, compass angle 220°. Straight up the slope is therefore toward 40°, and climbing at 70°.",
+       "algebra": "A unit vector that climbs at 70° has a horizontal part of length $\\cos70^\\circ$ and a vertical part of $\\sin70^\\circ$.",
+       "worked": [
+        "$\\mathbf u=(\\cos70^\\circ\\sin40^\\circ,\\ \\cos70^\\circ\\cos40^\\circ,\\ \\sin70^\\circ)\\approx(0.2198,0.2620,0.9397)$. It is perpendicular to $\\mathbf s$: $0.7660(0.2198)-0.6428(0.2620)\\approx0$."
+       ],
+       "picture": false,
+       "space": 2.8,
+       "id": "w03-p3-s2",
+       "checks": [
+        "w03-p3-s2"
+       ]
+      },
+      {
+       "title": "Slip is a linear combination",
+       "scene": "The southwest block lies on top, so geologists call it the *hanging wall*. Its slip was *right-lateral*, here toward the northwest, and *reverse*, up the slope.",
+       "algebra": "Since $\\mathbf s$ points southeast, moving northwest means a negative weight. The slip is $\\mathbf w=-1.6\\,\\mathbf s+1.2\\,\\mathbf u$.",
+       "worked": [
+        "$\\mathbf w\\approx(-0.96,\\ 1.34,\\ 1.13)$ m. The block moved west, north, and up. Only $\\mathbf u$ has a vertical entry, so all of the 1.13 m rise comes from the reverse slip."
+       ],
+       "picture": true,
+       "space": 3.0,
+       "id": "w03-p3-s3",
+       "checks": [
+        "w03-p3-s3"
+       ]
+      },
+      {
+       "title": "The fault plane is a span",
+       "scene": "Rock on a fault can only slide along it, in some mixture of the two directions.",
+       "algebra": "All combinations $c_1\\mathbf s+c_2\\mathbf u$ form $\\operatorname{span}\\{\\mathbf s,\\mathbf u\\}$, a plane through the origin. A motion is possible on this fault exactly when it lies in that plane.",
+       "worked": [
+        "The east and north entries give $0.7660c_1+0.2198c_2=0$ and $-0.6428c_1+0.2620c_2=0$. These rows have two pivots, so $c_1=c_2=0$, and then nothing moves. The vector $(0,0,1)$ is not in the span."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w03-p3-s4",
+       "checks": [
+        "w03-p3-s4"
+       ]
+      },
+      {
+       "title": "The rake tests one survey against another",
+       "scene": "The *rake* is the angle, measured in the fault, from the strike to the slip. It was found from seismic waves, not from benchmarks, so it is an independent check.",
+       "algebra": "Because $\\mathbf s$ and $\\mathbf u$ are perpendicular unit vectors, they serve as axes in the plane. There $\\mathbf w$ has coordinates $(-1.6,1.2)$.",
+       "worked": [
+        "The length is $\\sqrt{1.6^2+1.2^2}=2.0$ m. The rake is $180^\\circ-\\arctan(1.2/1.6)\\approx143.13^\\circ$, about 3° from the seismic value. The $\\pm0.3$ m in each slip can shift it by more than that."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w03-p3-s5",
+       "checks": [
+        "w03-p3-s5"
+       ]
+      }
+     ],
+     "closing": "Two directions describe every motion the fault allows. With them, two numbers from a survey became a motion in space: about 1 m west, 1.3 m north, and 1.1 m up.",
      "model": "The fault orientation, rake, and slip components are published by the USGS; uniform slip on one flat plane is the model.",
      "sources": [
       "usgs_lp_mech",
       "usgs_lp_slip"
      ],
-     "modelSpec": {
-      "data": [
-       "Main shock mechanism: strike N130°E, dip 70°SW, rake 140° (Oppenheimer, 1990)",
-       "Geodetic slip: 1.6 ± 0.3 m right-lateral strike slip and 1.2 ± 0.3 m reverse slip; rupture 37 km along strike, about 5 to 17.5 km deep (Lisowski et al., 1990)"
-      ],
-      "assume": [
-       "The fault is one flat plane and the slip is the same everywhere on it (the USGS model’s own assumption).",
-       "Slip is the motion of the southwest (upper, hanging-wall) block relative to the northeast block."
-      ],
-      "model": [
-       "Coordinates: $x$ east, $y$ north, $z$ up (m)",
-       "Along strike: $\\mathbf s=(\\sin130^\\circ,\\cos130^\\circ,0)$; up dip: $\\mathbf u=(-\\cos70^\\circ\\sin220^\\circ,\\,-\\cos70^\\circ\\cos220^\\circ,\\,\\sin70^\\circ)$, both unit vectors",
-       "Slip: $\\mathbf w=-1.6\\,\\mathbf s+1.2\\,\\mathbf u$ (right-lateral motion of the southwest block is toward $-\\mathbf s$)"
-      ]
-     },
-     "work": [
-      "Sketch the fault plane from above and from the side; draw $\\mathbf s$, the horizontal dip direction (azimuth $220^\\circ$), and $\\mathbf u$.",
-      "Compute $\\mathbf s$ and $\\mathbf u$ and check that both are unit vectors and that $\\mathbf s\\cdot\\mathbf u=0$.",
-      "Before (a): predict the signs of the east, north, and up components of $\\mathbf w$.",
-      "Compute a normal vector $\\mathbf n=\\mathbf s\\times\\mathbf u$ and check that $\\mathbf w\\cdot\\mathbf n=0$: the slip lies in the plane.",
-      "After (c): compare your rake with the published 140°, and say which published numbers carry the most uncertainty."
-     ],
-     "questions": [
-      {
-       "prompt": "Find the north component of the slip vector $\\mathbf w=-1.6\\,\\mathbf s+1.2\\,\\mathbf u$, in meters.",
-       "expected": "-1.6*cos(130*pi/180)+1.2*(-cos(70*pi/180)*cos(220*pi/180))",
-       "units": "m",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "$\\mathbf s=(0.7660,-0.6428,0)$ and $\\mathbf u=(0.2198,\\,0.2620,\\,0.9397)$, to four places.",
-        "The north component is $-1.6(-0.6428)+1.2(0.2620)$. Sign check: both terms point north."
-       ],
-       "id": "w03-p3-a",
-       "label": "a"
-      },
-      {
-       "prompt": "How far did the southwest block rise relative to the northeast block: the vertical component of $\\mathbf w$, in meters?",
-       "expected": "1.2*sin(70*pi/180)",
-       "units": "m",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Only $\\mathbf u$ has a vertical component.",
-        "The up component of $\\mathbf w$ is $1.2\\sin70^\\circ$. Size check: less than the 1.2 m of slip up the dip."
-       ],
-       "id": "w03-p3-b",
-       "label": "b"
-      },
-      {
-       "prompt": "The rake is the angle, measured within the fault plane, from the strike direction $\\mathbf s$ to the slip $\\mathbf w$. What rake, in degrees, do the two published slip components imply?",
-       "expected": "180-atan(1.2/1.6)*180/pi",
-       "units": "degrees",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "In the plane, $\\mathbf w$ has coordinates $(-1.6,\\,1.2)$ with respect to the perpendicular unit vectors $\\mathbf s$ and $\\mathbf u$.",
-        "The angle of the point $(-1.6,1.2)$ from the positive axis is $180^\\circ-\\arctan(1.2/1.6)$."
-       ],
-       "id": "w03-p3-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Plane vectors: a horizontal direction with azimuth $\\alpha$, measured clockwise from north, is $(\\sin\\alpha,\\cos\\alpha,0)$ in east–north–up coordinates, so $\\mathbf s=(\\sin130^\\circ,\\cos130^\\circ,0)\\approx(0.7660,-0.6428,0)$. The fault dips toward azimuth $130^\\circ+90^\\circ=220^\\circ$, the southwest. A unit vector pointing down the dip makes the angle $70^\\circ$ with the horizontal. Its horizontal part therefore has length $\\cos70^\\circ$ in the direction $(\\sin220^\\circ,\\cos220^\\circ,0)$ and its vertical part is $-\\sin70^\\circ$: down dip is $(\\cos70^\\circ\\sin220^\\circ,\\cos70^\\circ\\cos220^\\circ,-\\sin70^\\circ)\\approx(-0.2198,-0.2620,-0.9397)$, and $\\mathbf u$ is its negative, $(0.2198,0.2620,0.9397)$. Both have length 1 and $\\mathbf s\\cdot\\mathbf u=0.1684-0.1684=0$.",
-      "Slip (a): right-lateral means that, seen from either block, the other block moves to the right. Standing on the northeast block and looking southwest across the fault, right is northwest, the direction $-\\mathbf s$; reverse slip moves the hanging wall up the dip, along $+\\mathbf u$. So $\\mathbf w=-1.6\\,\\mathbf s+1.2\\,\\mathbf u\\approx(-1.2257+0.2638,\\ 1.0285+0.3144,\\ 1.1276)=(-0.962,\\ 1.343,\\ 1.128)$ m. The north component is about $1.34$ m. The prediction: west, north, and up, a northwestward and upward motion of the southwest block.",
-      "Uplift (b): $1.2\\sin70^\\circ\\approx1.128$ m. The size $|\\mathbf w|=\\sqrt{1.6^2+1.2^2}=2.0$ m, because $\\mathbf s$ and $\\mathbf u$ are perpendicular unit vectors.",
-      "In the plane: $\\mathbf n=\\mathbf s\\times\\mathbf u\\approx(-0.6040,-0.7198,0.3420)$ and $\\mathbf w\\cdot\\mathbf n\\approx0.581-0.967+0.386=0$, so $\\mathbf w$ lies in $\\operatorname{span}\\{\\mathbf s,\\mathbf u\\}$, the fault plane, as it must.",
-      "Rake (c): because $\\mathbf s$ and $\\mathbf u$ are perpendicular unit vectors, they serve as axes in the fault plane, and $\\mathbf w$ has coordinates $(-1.6,\\,1.2)$ there, in the second quadrant. Its angle from $\\mathbf s$ is $180^\\circ-\\arctan(1.2/1.6)=180^\\circ-36.87^\\circ\\approx143.13^\\circ$, within $3^\\circ$ of the published 140°.",
-      "Reality check: the two estimates come from different data (survey benchmarks versus seismograms) and the slip components carry $\\pm0.3$ m uncertainties, enough to move the rake by several degrees, so the agreement is good. The vertical component says that, at depth, the southwest block rose about 1.1 m relative to the northeast block."
-     ],
-     "reflection": "A survey benchmark at the surface moved by a vector that is not perpendicular to $\\mathbf n$. Does that contradict the claim that the slip lies in the fault plane?",
-     "discussionSolution": "No. The slip vector describes the jump across the fault itself, kilometers below the surface; the ground above bends elastically, so benchmarks move in directions that depend on where they sit. The geodetic model works the other way round: it finds the one in-plane slip vector whose elastic effects best match all the benchmark motions together.",
      "figure": {
       "file": "w03-p3",
       "alt": "A 3D sketch of the fault plane dipping 70 degrees to the southwest, with the strike vector s along its top edge, the up-dip vector u in the plane, the slip w = -1.6 s + 1.2 u drawn as the diagonal of the parallelogram they span, and the normal n perpendicular to the plane.",
@@ -2659,7 +3179,134 @@
       "page": "https://commons.wikimedia.org/wiki/File:Cypress_structure.jpeg"
      },
      "extension": false,
-     "id": "w03-p3"
+     "id": "w03-p3",
+     "questions": [
+      {
+       "prompt": "Use the strike in the [[data]] to enter the unit vector $\\mathbf s$.",
+       "expected": [
+        [
+         "sin(130*pi/180)",
+         "cos(130*pi/180)",
+         "0"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "$\\alpha=130^\\circ$ points southeast, so the east entry is positive and the north entry negative."
+       ],
+       "cols": [
+        "east",
+        "north",
+        "up"
+       ],
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "Keep four decimals for the later steps.",
+       "id": "w03-p3-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Enter the unit vector $\\mathbf u$ that points straight up the slope.",
+       "expected": [
+        [
+         "cos(70*pi/180)*sin(40*pi/180)",
+         "cos(70*pi/180)*cos(40*pi/180)",
+         "sin(70*pi/180)"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "The horizontal part is $\\cos70^\\circ$ times $(\\sin40^\\circ,\\cos40^\\circ)$."
+       ],
+       "cols": [
+        "east",
+        "north",
+        "up"
+       ],
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "Keep four decimals.",
+       "id": "w03-p3-s2",
+       "label": ""
+      },
+      {
+       "prompt": "Use $\\mathbf s$ and $\\mathbf u$ from Steps 1 and 2 to enter $\\mathbf w$, in meters.",
+       "expected": [
+        [
+         "-1.6*sin(130*pi/180)+1.2*cos(70*pi/180)*sin(40*pi/180)",
+         "-1.6*cos(130*pi/180)+1.2*cos(70*pi/180)*cos(40*pi/180)",
+         "1.2*sin(70*pi/180)"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "Work entry by entry. For the east entry, $-1.6(0.7660)+1.2(0.2198)$."
+       ],
+       "cols": [
+        "east",
+        "north",
+        "up"
+       ],
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "Two decimals.",
+       "id": "w03-p3-s3",
+       "label": ""
+      },
+      {
+       "prompt": "Why could the block not have moved straight up, along $(0,0,1)$?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Which weights make both the east and the north entries of $c_1\\mathbf s+c_2\\mathbf u$ equal 0?"
+       ],
+       "options": [
+        "$\\mathbf s$ and $\\mathbf u$ are perpendicular",
+        "The horizontal parts of $\\mathbf s$ and $\\mathbf u$ are independent, so they cancel only when $c_1=c_2=0$",
+        "The slip was longer than the rise",
+        "$\\mathbf s$ has no vertical entry"
+       ],
+       "id": "w03-p3-s4",
+       "label": ""
+      },
+      {
+       "prompt": "Find the length of $\\mathbf w$ and the rake that these coordinates give. Compare it with the rake in the [[data]].",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The point $(-1.6,1.2)$ lies in the second quadrant, so its angle is between 90° and 180°."
+       ],
+       "fields": [
+        {
+         "name": "the length",
+         "lead": "Length:",
+         "expected": "2",
+         "units": "m"
+        },
+        {
+         "name": "the rake",
+         "lead": "Rake:",
+         "expected": "180-atan(1.2/1.6)*180/pi",
+         "units": "degrees"
+        }
+       ],
+       "id": "w03-p3-s5",
+       "label": ""
+      }
+     ]
     }
    ]
   },

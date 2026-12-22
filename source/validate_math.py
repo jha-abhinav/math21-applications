@@ -99,28 +99,53 @@ D["w02-p3-s6c"] = 1; assert diff(finer - Sv, Sv) == 0  # for any reading gx at M
 # ---------------------------------------------------------------- Week 3
 gV, sV, bV = Matrix([6, 529-6-18, 0, 18]), Matrix([0, 525-18, 0, 18]), Matrix([0, 0, 455-18, 18])
 AM = Matrix.hstack(gV, sV, bV)
-D["w03-p1-a"] = (AM*Matrix([100, 100, 100]))[1] / 1000
+known["w03-p1-a"] = (AM*Matrix([100, 100, 100]))[1] / 1000
 stock = Matrix([1800, 308670, 157320, 17460])
 xs = (AM.T*AM).solve(AM.T*stock); assert AM*xs == stock
-D["w03-p1-b"] = xs[1]
+known["w03-p1-b"] = xs[1]
 stock2 = Matrix([1800, 308670, 157320, 17000])
-D["w03-p1-c"] = 1 if Matrix.hstack(AM, stock2).rank() > AM.rank() else 0
+known["w03-p1-c"] = 1 if Matrix.hstack(AM, stock2).rank() > AM.rank() else 0
 r1 = Matrix([-1, -1, 1, 3, 0, 0]); r2 = Matrix([0, -1, -1, 1, 1, 0]); r3 = Matrix([-1, 0, 1, 2, 0, Q(-1, 2)])
 v32 = r3 + r2
-D["w03-p2-a"] = v32[3] / (-v32[0])
+known["w03-p2-a"] = v32[3] / (-v32[0])
 v12 = r1 + r2
-D["w03-p2-b"] = v12[4]*(MC + 2*MO) / (v12[3]*2*MH)
-D["w03-p2-c"] = Matrix.hstack(r1, r2, r3, r1 + r2, r3 + r2, r1 - r3).rank()
+known["w03-p2-b"] = v12[4]*(MC + 2*MO) / (v12[3]*2*MH)
+known["w03-p2-c"] = Matrix.hstack(r1, r2, r3, r1 + r2, r3 + r2, r1 - r3).rank()
 assert -3*r1 + r2 + 4*r3 == Matrix([-1, 2, 0, 0, 1, -2])  # discussion: combustion is in the span
 sdir = Matrix([sin(130*deg), cos(130*deg), 0])
 hdip = Matrix([sin(220*deg), cos(220*deg), 0])
 updip = -(cos(70*deg)*hdip + sin(70*deg)*Matrix([0, 0, -1]))
 assert abs(N(sdir.dot(updip))) < 1e-12 and abs(N(updip.norm()) - 1) < 1e-12
 wv = -Q(16, 10)*sdir + Q(12, 10)*updip
-D["w03-p3-a"] = wv[1]
-D["w03-p3-b"] = wv[2]
-D["w03-p3-c"] = atan2(wv.dot(updip), wv.dot(sdir)) / deg
-assert abs(N(D["w03-p3-c"]) - 140) < 5 and abs(N(wv.norm()) - 2) < 1e-12
+known["w03-p3-a"] = wv[1]
+known["w03-p3-b"] = wv[2]
+known["w03-p3-c"] = atan2(wv.dot(updip), wv.dot(sdir)) / deg
+assert abs(N(known["w03-p3-c"]) - 140) < 5 and abs(N(wv.norm()) - 2) < 1e-12
+# -- steps, week 3
+D["w03-p1-s1"] = AM
+D["w03-p1-s2"] = [known["w03-p1-a"]]
+D["w03-p1-s3"] = list(xs)
+D["w03-p1-s4a"] = [(stock2 - AM*xs)[3]]; assert list(stock2 - AM*xs)[:3] == [0, 0, 0]
+D["w03-p1-s4b"] = 1; assert AM[:3, :].rank() == 3
+D["w03-p1-s5a"] = (gV - sV).T
+D["w03-p1-s5b"] = 2; assert Matrix.hstack(AM, Matrix([0, 1, 0, 0])).rank() == 4
+D["w03-p2-s1"] = Matrix.hstack(r2, r3)
+D["w03-p2-s2"] = Matrix.hstack(v12, v32)
+D["w03-p2-s3a"] = [v12[3]/(-v12[0]), v32[3]/(-v32[0])]
+D["w03-p2-s3b"] = [known["w03-p2-b"]]
+D["w03-p2-s4a"] = (r1 - r3).T
+D["w03-p2-s4b"] = 1
+D["w03-p2-s5a"] = [Matrix.hstack(r1, r2, r3).rank()]; assert known["w03-p2-c"] == 3
+D["w03-p2-s5b"] = 2
+burn = Matrix([-1, 2, 0, 0, 1, -2]); RM = Matrix.hstack(r1, r2, r3); cw = (RM.T*RM).solve(RM.T*burn); assert RM*cw == burn
+D["w03-p2-s6"] = list(cw)
+D["w03-p3-s1"] = sdir.T
+D["w03-p3-s2"] = updip.T
+D["w03-p3-s3"] = wv.T
+D["w03-p3-s4"] = 1; assert abs(N(Matrix.hstack(sdir, updip)[:2, :].det())) > 0.1
+D["w03-p3-s5"] = [sqrt(wv.dot(wv)), known["w03-p3-c"]]
+assert np_ok([0.7660, -0.6428], [N(v) for v in sdir[:2]], 5e-5) and np_ok([0.2198, 0.2620, 0.9397], [N(v) for v in updip], 5e-5)
+# -- end steps
 
 # ---------------------------------------------------------------- Week 4
 Mx = Matrix([[Q(506752, 1228815), Q(87881, 245763), Q(12673, 70218)],
