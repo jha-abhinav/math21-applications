@@ -1042,19 +1042,19 @@
    "week": 2,
    "title": "Rice, jet fuel, and the Nile",
    "subtitle": "Crime and Row Reduction",
-   "overview": "A linear system asks for numbers that satisfy several equations at once: amounts of fertilizer, the coefficients of a reaction, the flows of a river. Row operations simplify a system without changing its solutions. The echelon form then answers three questions: is there a solution, is there only one, and which unknowns are we free to choose?",
+   "overview": "A linear system asks for numbers that satisfy several equations at once: amounts of fertilizer, the coefficients of a reaction, the flows of a river. Row operations simplify a system without changing its solutions. The row echelon form then answers three questions: is there a solution, is there only one, and which unknowns are we free to choose?",
    "skills": [
     "Turn a real problem into a linear system and its augmented matrix",
-    "Row reduce, and identify the pivots and the free unknowns",
-    "Write the solution set in parametric form, or show that there is no solution",
+    "Row reduce, and identify the pivots and the free variables",
+    "Give a parametric description of the solution set, or show that there is no solution",
     "Use a condition from the real situation to choose among many solutions"
    ],
    "formulas": [
     "Row operations (swap two rows, multiply a row by a nonzero number, add a multiple of one row to another) do not change the solutions",
-    "A system has no solution exactly when its echelon form has a row $[\\,0\\ \\cdots\\ 0\\mid b\\,]$ with $b\\neq0$",
-    "A system with a solution has exactly one if every unknown has a pivot, and infinitely many if some unknown is free",
-    "Parametric form writes each pivot unknown in terms of the free ones; one free unknown gives a line, two give a plane",
-    "$A\\mathbf x=\\mathbf 0$ always has the solution $\\mathbf x=\\mathbf 0$; it has others exactly when some unknown is free"
+    "A system has no solution exactly when its row echelon form has a row $[\\,0\\ \\cdots\\ 0\\mid b\\,]$ with $b\\neq0$",
+    "A system with a solution has exactly one if every variable is basic, and infinitely many if some variable is free",
+    "A parametric description writes each basic variable in terms of the free variables; one free variable gives a line, two give a plane",
+    "$A\\mathbf x=\\mathbf 0$ always has the solution $\\mathbf x=\\mathbf 0$; it has others exactly when some variable is free"
    ],
    "theory": [
     [
@@ -1118,11 +1118,11 @@
        ]
       },
       {
-       "title": "A choice of products is a free unknown",
+       "title": "A choice of products is a free variable",
        "scene": "With four products for three nutrients, the agronomist has a choice to make.",
-       "algebra": "The matrix shows where the choice lies. It is already in *echelon form*, so the first nonzero entry of each row is a *pivot*. An unknown whose column has no pivot is *free*: you choose its value, and the others follow.",
+       "algebra": "The matrix shows where the choice lies. It is already in *row echelon form*, so the first nonzero entry of each row is a *leading entry*. A variable whose column has no pivot is *free*: you choose its value, and the basic variables follow.",
        "worked": [
-        "The pivots are in the $u$, $d$, and $m$ columns, so $c$ is free. No row says $0=b$ with $b\\neq0$, so solutions exist, one for each value of $c$: infinitely many."
+        "The pivots are in the $u$, $d$, and $m$ columns, so $c$ is a free variable. No row says $0=b$ with $b\\neq0$, so solutions exist, one for each value of $c$: infinitely many."
        ],
        "picture": false,
        "space": 1.0,
@@ -1149,7 +1149,7 @@
       {
        "title": "The blends form a line",
        "scene": "The complex brings phosphate and potash of its own, so each kilogram of it replaces some DAP and some muriate of potash.",
-       "algebra": "To see every such trade at once, keep $c$ as a letter and repeat the back substitution. The result is the *parametric form* of the solutions. With one free unknown, they form a line, here in $\\mathbb R^4$.",
+       "algebra": "To see every such trade at once, keep $c$ as a letter and repeat the back substitution. The result is a *parametric description* of the solutions. With one free variable, they form a line, here in $\\mathbb R^4$.",
        "worked": [
         "$d=\\dfrac{50-0.26c}{0.46}$, $m=\\dfrac{50-0.26c}{0.60}$, and $u=\\dfrac{1}{0.46}\\Big(150-0.18\\cdot\\dfrac{50-0.26c}{0.46}-0.10c\\Big)\\approx283.55+0.0038\\,c$.",
         "The urea hardly changes. A kilogram of the complex brings 0.10 kg of N, but it replaces $0.26/0.46\\approx0.57$ kg of DAP, which carried about the same amount."
@@ -1259,7 +1259,7 @@
       },
       {
        "kind": "choice",
-       "prompt": "In your matrix from Step 1, which unknown is free?",
+       "prompt": "In your matrix from Step 1, which variable is free?",
        "expected": "3",
        "hints": [
         "Circle the first nonzero entry of each row. Which column to the left of the bar has no circle?"
@@ -1278,7 +1278,7 @@
        "prompt": "How many solutions does the system have, if negative amounts are allowed?",
        "expected": "3",
        "hints": [
-        "Is there a row that says $0=b$ with $b\\neq0$? If not, what does each choice of the free unknown give you?"
+        "Is there a row that says $0=b$ with $b\\neq0$? If not, what does each choice of the free variable give you?"
        ],
        "options": [
         "None",
@@ -1528,10 +1528,10 @@
       {
        "title": "Three elements cannot settle four amounts",
        "scene": "The reaction has four unknown amounts but only three elements to count.",
-       "algebra": "So at most three columns have pivots, and at least one unknown is free. The *reduced echelon form* shows how the others depend on it, because each pivot is 1 and stands alone in its column.",
+       "algebra": "So at most three columns have pivots, and at least one variable is free. The *reduced row echelon form* shows how the basic variables depend on it, because each leading entry is 1 and stands alone in its column.",
        "worked": [
         "Swapping the H and O rows and subtracting $\\tfrac{13}{6}$ times the C row from the H row gives $\\begin{bmatrix}12&0&-1&0\\\\0&2&-2&-1\\\\0&0&\\tfrac{13}{6}&-2\\end{bmatrix}$.",
-        "Scaling the last row to $0,0,1,-\\tfrac{12}{13}$, clearing the third column, and scaling the first two rows gives $\\begin{bmatrix}1&0&0&-\\tfrac{1}{13}\\\\0&1&0&-\\tfrac{37}{26}\\\\0&0&1&-\\tfrac{12}{13}\\end{bmatrix}$. The free unknown $x_4$ sets the scale of the reaction."
+        "Scaling the last row to $0,0,1,-\\tfrac{12}{13}$, clearing the third column, and scaling the first two rows gives $\\begin{bmatrix}1&0&0&-\\tfrac{1}{13}\\\\0&1&0&-\\tfrac{37}{26}\\\\0&0&1&-\\tfrac{12}{13}\\end{bmatrix}$. The free variable $x_4$ sets the scale of the reaction."
        ],
        "picture": false,
        "space": 5.0,
@@ -1601,7 +1601,7 @@
        ]
       }
      ],
-     "closing": "Balancing the reaction left one unknown free, because a reaction can run at any scale. The emission factor then depended only on carbon. Your prediction falls 1.8% short of ICAO’s because dodecane contains slightly less carbon than the fuel behind that number.",
+     "closing": "Balancing the reaction left one free variable, because a reaction can run at any scale. The emission factor then depended only on carbon. Your prediction falls 1.8% short of ICAO’s because dodecane contains slightly less carbon than the fuel behind that number.",
      "figure": {
       "file": "w02-p2",
       "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
@@ -1663,7 +1663,7 @@
       },
       {
        "kind": "matrix",
-       "prompt": "Enter the reduced echelon form of your matrix $A$ from Step 1.",
+       "prompt": "Enter the reduced row echelon form of your matrix $A$ from Step 1.",
        "expected": [
         [
          "1",
@@ -1926,7 +1926,7 @@
       {
        "title": "An open flow is a parameter",
        "scene": "Many rivers would give these gauge readings, because a larger flow from the Sobat can be hidden by a larger loss in the Sudd. The one limit is that the Sobat cannot flow backward.",
-       "algebra": "Set the free unknown $S=t$, with $t\\ge0$. Each value of $t$ is one solution: one river that agrees with the gauges.",
+       "algebra": "Set the free variable $S=t$, with $t\\ge0$. Each value of $t$ is one solution: one river that agrees with the gauges.",
        "worked": [
         "$L=3.5+t$, so the smallest loss is 3.5. Whatever $t$ is, $L-S=3.5$. That difference is all the two gauges measure."
        ],
@@ -1971,7 +1971,7 @@
        "scene": "The trouble was two unmeasured flows in one reach. A gauge between them, below the Sudd and above the Sobat, would give each flow its own reach. Suppose it reads the 16.1 in the [[data]].",
        "algebra": "One row becomes two. Watch the column that had no pivot.",
        "worked": [
-        "The equations are $-L=-17.0$, $S=13.5$, and $-E=-7.6$. Every unknown now has a pivot, so the solution is unique. Better instruments refine the numbers in a matrix, but only a new measurement adds a row.",
+        "The equations are $-L=-17.0$, $S=13.5$, and $-E=-7.6$. Every variable is now basic, so the solution is unique. Better instruments refine the numbers in a matrix, but only a new measurement adds a row.",
         "$L$ and $S$ differ by 0.1 from Step 4 because the Sudd’s figures cover different years, when 33.0 rather than 33.1 came in."
        ],
        "picture": false,
@@ -2039,7 +2039,7 @@
       },
       {
        "kind": "matrix",
-       "prompt": "Enter the reduced echelon form of your matrix from Step 1.",
+       "prompt": "Enter the reduced row echelon form of your matrix from Step 1.",
        "expected": [
         [
          "1",
@@ -2055,7 +2055,7 @@
         ]
        ],
        "hints": [
-        "The matrix is already in echelon form. Turn each pivot into 1."
+        "The matrix is already in row echelon form. Make each leading entry 1."
        ],
        "cols": [
         "$L$",
@@ -3231,19 +3231,19 @@
   {
    "week": 4,
    "title": "Color, telescopes, and a sundial",
-   "subtitle": "The Picture of a Linear Map",
-   "overview": "A linear transformation respects addition and scaling, and that one rule makes it simple: once you know what it does to the basis vectors, you know what it does to everything. Those images are the columns of its matrix. This week the transformations mix light, turn a telescope’s coordinates, and cast a shadow. For each one, ask what it preserves and what it loses.",
+   "subtitle": "The Picture of a Matrix Transformation",
+   "overview": "A matrix transformation respects addition and scaling, and that one rule makes it simple: once you know what it does to the basis vectors, you know what it does to everything. Those images are the columns of its matrix. This week the matrix transformations mix light, turn a telescope’s coordinates, and cast a shadow. For each one, ask what it preserves and what it loses.",
    "skills": [
-    "Recognize a linear transformation, and build its matrix from the images of the basis vectors",
+    "Recognize a matrix transformation, and build its matrix from the images of the basis vectors",
     "Use rotations and projections in space, and read their rows and columns",
     "Compose transformations by multiplying matrices in the right order",
-    "Find a kernel, and decide whether a transformation is one-to-one or onto"
+    "Find a null space, and decide whether a matrix transformation is one-to-one or onto"
    ],
    "formulas": [
-    "$T$ is linear if $T(\\mathbf u+\\mathbf v)=T(\\mathbf u)+T(\\mathbf v)$ and $T(c\\mathbf u)=cT(\\mathbf u)$; its matrix is $[\\,T(\\mathbf e_1)\\ \\cdots\\ T(\\mathbf e_n)\\,]$",
+    "A matrix transformation $T$ satisfies $T(\\mathbf u+\\mathbf v)=T(\\mathbf u)+T(\\mathbf v)$ and $T(c\\mathbf u)=cT(\\mathbf u)$; its matrix is $[\\,T(\\mathbf e_1)\\ \\cdots\\ T(\\mathbf e_n)\\,]$",
     "Doing $A$ first and then $B$ has matrix $BA$, and the order matters",
     "A rotation matrix satisfies $R^TR=I$, so $R^{-1}=R^T$; a projection satisfies $P^2=P$",
-    "$\\ker T$ is the set of $\\mathbf x$ with $T(\\mathbf x)=\\mathbf 0$; $T$ is one-to-one exactly when $\\ker T=\\{\\mathbf 0\\}$, and onto $\\mathbb R^m$ exactly when its matrix has a pivot in every row"
+    "$\\operatorname{Nul}A$ is the set of $\\mathbf x$ with $A\\mathbf x=\\mathbf 0$; $T(\\mathbf x)=A\\mathbf x$ is one-to-one exactly when $\\operatorname{Nul}A=\\{\\mathbf 0\\}$, and onto $\\mathbb R^m$ exactly when $A$ has a pivot in every row"
    ],
    "theory": [
     [
@@ -3284,9 +3284,9 @@
      },
      "steps": [
       {
-       "title": "Light adds, so the map is linear",
+       "title": "Light adds, so the transformation is linear",
        "scene": "Shine two lights on one spot, and their $X$, $Y$, and $Z$ values add. Double a light, and they double.",
-       "algebra": "A map with these two properties is *linear*. Call it $T$. Pure red, green, and blue light are the basis vectors $\\mathbf e_1,\\mathbf e_2,\\mathbf e_3$, and $T$ sends them to the columns of $M$.",
+       "algebra": "With these two properties, $T$ is *linear*. Pure red, green, and blue light are the basis vectors $\\mathbf e_1,\\mathbf e_2,\\mathbf e_3$, and $T$ sends them to the columns of $M$.",
        "worked": [
         "$T(\\mathbf e_2)=(0.3576,0.7152,0.1192)$. By linearity, $T(r,g,b)=r\\,T(\\mathbf e_1)+g\\,T(\\mathbf e_2)+b\\,T(\\mathbf e_3)$, which is the product $M(r,g,b)$."
        ],
@@ -3315,7 +3315,7 @@
       {
        "title": "Luminance is a map to one number",
        "scene": "A gray-scale image keeps the brightness of each color and drops the rest.",
-       "algebra": "Keeping only $Y$ is again a linear map, $L$, now from $\\mathbb R^3$ to $\\mathbb R$. Its matrix has one row, the middle row of $M$.",
+       "algebra": "Keeping only $Y$ is again a matrix transformation, $L$, now from $\\mathbb R^3$ to $\\mathbb R$. Its matrix has one row, the middle row of $M$.",
        "worked": [
         "$Y=0.2126(0.8)+0.7152(0.4)+0.0722(0.1)\\approx0.46$. Green has the largest entry: it carries about 72% of the luminance, and blue only 7%, which is why pure blue text looks dark."
        ],
@@ -3328,9 +3328,9 @@
        ]
       },
       {
-       "title": "An invisible change lies in the kernel",
+       "title": "An invisible change lies in the null space",
        "scene": "A designer adds 0.1 of red and removes 0.05 of green, and wants the brightness to stay the same. Blue has to make up the difference.",
-       "algebra": "Because $L$ is linear, the brightness stays the same when $L$ of the change is 0. The vectors that $L$ sends to 0 form its *kernel*, $\\ker L$.",
+       "algebra": "Because $L$ is linear, the brightness stays the same when $L$ sends the change to $\\mathbf 0$. The vectors that $L$ sends to $\\mathbf 0$ form its *null space*, $\\operatorname{Nul}L$.",
        "worked": [
         "$0.0722b=0.03576-0.02126=0.01450$, so $b\\approx0.20$. It takes a lot of blue, because blue counts for so little in the luminance."
        ],
@@ -3342,11 +3342,11 @@
        ]
       },
       {
-       "title": "The kernel shows what is lost",
+       "title": "The null space shows what is lost",
        "scene": "Many other changes also leave the brightness alone, so two different colors can look the same in gray.",
-       "algebra": "The kernel is the solution set of one equation, $0.2126r+0.7152g+0.0722b=0$, in three unknowns. A map is *one-to-one* only if its kernel contains nothing but $\\mathbf 0$.",
+       "algebra": "The null space is the solution set of one equation, $0.2126r+0.7152g+0.0722b=0$, in three variables. A matrix transformation is *one-to-one* only if its null space contains nothing but $\\mathbf 0$.",
        "worked": [
-        "One pivot and two free unknowns give a plane through the origin. If $\\mathbf k$ lies in it, $L(\\mathbf x+\\mathbf k)=L(\\mathbf x)$, so $L$ is not one-to-one. It is onto $\\mathbb R$: every value $y$ is reached, for example by $(y/0.2126,0,0)$."
+        "One pivot and two free variables give a plane through the origin. If $\\mathbf k$ lies in it, $L(\\mathbf x+\\mathbf k)=L(\\mathbf x)$, so $L$ is not one-to-one. It is onto $\\mathbb R$: every value $y$ is reached, for example by $(y/0.2126,0,0)$."
        ],
        "picture": false,
        "space": 1.4,
@@ -3357,14 +3357,14 @@
        ]
       }
      ],
-     "closing": "The columns of $M$ say what each light contributes, and the kernel of $L$ says what gray cannot show. A linear map is known by both: where it sends the basis, and what it sends to zero.",
+     "closing": "The columns of $M$ say what each light contributes, and the null space of $L$ says what gray cannot show. A matrix transformation is known by both: where it sends the basis, and what it sends to zero.",
      "sources": [
       "w3c_conv"
      ],
      "figure": {
       "file": "w04-p1",
       "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum drawn as a fourth vector. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, b) lying in it.",
-      "caption": "Left: the columns of $M$ add up to white. Right: every change in the plane $\\ker L$ keeps the luminance."
+      "caption": "Left: the columns of $M$ add up to white. Right: every change in the plane $\\operatorname{Nul}L$ keeps the luminance."
      },
      "photo": {
       "file": "w04-p1.jpg",
@@ -3406,7 +3406,7 @@
        "prompt": "Why do three columns settle the color of every mixture?",
        "expected": "1",
        "hints": [
-        "Apply the two properties of a linear map to $T(r\\mathbf e_1+g\\mathbf e_2+b\\mathbf e_3)$."
+        "Apply the two linearity properties to $T(r\\mathbf e_1+g\\mathbf e_2+b\\mathbf e_3)$."
        ],
        "options": [
         "The screen can show only three colors",
@@ -3478,7 +3478,7 @@
       },
       {
        "kind": "fields",
-       "prompt": "Use the row of $L$ from Step 3 to find the $b$ that puts $(0.1,-0.05,b)$ in $\\ker L$.",
+       "prompt": "Use the row of $L$ from Step 3 to find the $b$ that puts $(0.1,-0.05,b)$ in $\\operatorname{Nul}L$.",
        "expected": null,
        "hints": [
         "Solve $0.2126(0.1)-0.7152(0.05)+0.0722b=0$."
@@ -3496,10 +3496,10 @@
       },
       {
        "kind": "choice",
-       "prompt": "What is the shape of $\\ker L$ in $\\mathbb R^3$?",
+       "prompt": "What is the shape of $\\operatorname{Nul}L$ in $\\mathbb R^3$?",
        "expected": "2",
        "hints": [
-        "How many unknowns are free?"
+        "How many variables are free?"
        ],
        "options": [
         "A point",
@@ -3515,11 +3515,11 @@
        "prompt": "Why can a printer that knows only the luminance not recover the color?",
        "expected": "1",
        "hints": [
-        "What is $L(\\mathbf x+\\mathbf k)$ when $\\mathbf k$ is in the kernel?"
+        "What is $L(\\mathbf x+\\mathbf k)$ when $\\mathbf k$ is in the null space?"
        ],
        "options": [
         "Some brightness values are never reached",
-        "Colors that differ by a vector in $\\ker L$ have the same luminance",
+        "Colors that differ by a vector in $\\operatorname{Nul}L$ have the same luminance",
         "$L$ is not linear",
         "Luminance is always less than 1"
        ],
@@ -3807,9 +3807,9 @@
        ]
       },
       {
-       "title": "A shadow is a linear map",
+       "title": "A shadow is a matrix transformation",
        "scene": "Light that passes a point $\\mathbf x$ continues along its ray, away from the sun, until it meets the ground.",
-       "algebra": "So the shadow is $P(\\mathbf x)=\\mathbf x-t\\,\\mathbf s$, with $t=x_3/s_3$ to make the height 0. This map is linear. Points on the ground stay put, so the first two columns of its matrix are $\\mathbf e_1$ and $\\mathbf e_2$.",
+       "algebra": "So the shadow is $P(\\mathbf x)=\\mathbf x-t\\,\\mathbf s$, with $t=x_3/s_3$ to make the height 0. This transformation is linear. Points on the ground stay put, so the first two columns of its matrix are $\\mathbf e_1$ and $\\mathbf e_2$.",
        "worked": [
         "$P(\\mathbf e_3)=\\mathbf e_3-\\mathbf s/0.6305\\approx(1.1215,\\ 0.5079,\\ 0)$, so $P\\approx\\begin{bmatrix}1&0&1.1215\\\\0&1&0.5079\\\\0&0&0\\end{bmatrix}$. Each meter of height throws the shadow about 1.12 m east, because the afternoon sun is in the west."
        ],
@@ -3837,7 +3837,7 @@
       {
        "title": "The shadow of the edge tells the hour",
        "scene": "A sundial’s hour is read from the direction in which the edge’s shadow lies.",
-       "algebra": "The edge has direction $\\mathbf g=(0,\\cos26.925^\\circ,\\sin26.925^\\circ)\\approx(0,0.8916,0.4528)$. A linear map sends lines to lines, so its shadow has direction $P(\\mathbf g)$.",
+       "algebra": "The edge has direction $\\mathbf g=(0,\\cos26.925^\\circ,\\sin26.925^\\circ)\\approx(0,0.8916,0.4528)$. A matrix transformation sends lines to lines, so its shadow has direction $P(\\mathbf g)$.",
        "worked": [
         "$P(\\mathbf g)\\approx(0.5078,\\ 1.1216,\\ 0)$, and $\\arctan(0.5078/1.1216)\\approx24.4^\\circ$. Three hours after noon the shadow has turned by $24.4^\\circ$, not $45^\\circ$: on level ground, hour lines are not evenly spaced."
        ],
@@ -3849,11 +3849,11 @@
        ]
       },
       {
-       "title": "What a shadow loses is the kernel",
+       "title": "What a shadow loses is the null space",
        "scene": "All the points on one ray of light share one shadow.",
-       "algebra": "Moving along a ray adds a multiple of $\\mathbf s$, and $P(\\mathbf s)=\\mathbf 0$. So $\\ker P$ is the line spanned by $\\mathbf s$, and every image lies in the ground plane.",
+       "algebra": "Moving along a ray adds a multiple of $\\mathbf s$, and $P(\\mathbf s)=\\mathbf 0$. So $\\operatorname{Nul}P$ is the line spanned by $\\mathbf s$, and every image lies in the ground plane.",
        "worked": [
-        "$P$ has two pivots: three dimensions are flattened to two. It is neither one-to-one nor onto $\\mathbb R^3$. A second shadow, at another hour, has a different kernel, so together the two can recover what each one loses."
+        "$P$ has two pivots: three dimensions are flattened to two. It is neither one-to-one nor onto $\\mathbb R^3$. A second shadow, at another hour, has a different null space, so together the two can recover what each one loses."
        ],
        "picture": false,
        "space": 1.6,
@@ -3864,7 +3864,7 @@
        ]
       }
      ],
-     "closing": "One column, $P(\\mathbf e_3)$, described every shadow at that hour. The kernel described what no shadow can show: how far along the ray a point really was.",
+     "closing": "One column, $P(\\mathbf e_3)$, described every shadow at that hour. The null space described what no shadow can show: how far along the ray a point really was.",
      "sources": [
       "icomos_jm",
       "wiki_jm"
@@ -4322,7 +4322,7 @@
        "Screen matrix $M$, from red, green, and blue to D65 color; its green column is $(0.35758,\\ 0.71517,\\ 0.11919)$"
       ],
       "assume": [
-       "Adaptation is one linear map, as in the web’s color standard. The eye itself is not exactly linear."
+       "Adaptation is one matrix transformation, as in the web’s color standard. The eye itself is not exactly linear."
       ]
      },
      "steps": [
@@ -5565,15 +5565,15 @@
    "overview": "A vector space is any collection of things that you can add and scale, and its elements need not be arrows. This week they are strings of bits, tide curves, and chemical reactions. Two questions repeat. Which vectors does a matrix send to zero? And how many independent vectors does it take to describe them all? The first answer is the null space, and the second is the dimension.",
    "skills": [
     "Find a basis and the dimension of a null space and of a column space",
-    "Use the rank theorem to count free choices",
+    "Use the rank-nullity theorem to count free choices",
     "Find the coordinates of a vector in a basis, including when the vectors are functions",
     "Read a null space as a code, a cycle, or a conservation law"
    ],
    "formulas": [
     "$\\operatorname{Nul}A$ is the set of $\\mathbf x$ with $A\\mathbf x=\\mathbf 0$; $\\operatorname{Col}A$ is the span of the columns of $A$",
-    "The rank theorem: $\\operatorname{rank}A+\\dim\\operatorname{Nul}A=n$, the number of columns",
+    "The rank-nullity theorem: $\\operatorname{rank}A+\\dim\\operatorname{Nul}A=n$, the number of columns",
     "If $\\mathcal B=(\\mathbf b_1,\\dots,\\mathbf b_k)$ is a basis, each vector is $c_1\\mathbf b_1+\\dots+c_k\\mathbf b_k$ for exactly one list of *coordinates* $(c_1,\\dots,c_k)$",
-    "Row reduction and the rank theorem also work with only the numbers 0 and 1, where $1+1=0$"
+    "Row reduction and the rank-nullity theorem also work with only the numbers 0 and 1, where $1+1=0$"
    ],
    "theory": [
     [
@@ -5630,7 +5630,7 @@
       {
        "title": "Count the messages",
        "scene": "To find how many messages the code can send, an engineer counts the bits that can be chosen freely.",
-       "algebra": "Columns 1, 2, and 4 of $H$ hold its pivots. The other positions are free, and the rank theorem counts them: $\\dim\\operatorname{Nul}H=7-\\operatorname{rank}H$.",
+       "algebra": "Columns 1, 2, and 4 of $H$ hold its pivots. The other positions are free, and the rank-nullity theorem counts them: $\\dim\\operatorname{Nul}H=7-\\operatorname{rank}H$.",
        "worked": [
         "The rank is 3, so $7-3=4$ bits are free. That gives $2^4=16$ codewords. The free positions 3, 5, 6, 7 carry the message, and each check bit is then set to make its own check pass."
        ],
@@ -6318,7 +6318,7 @@
       },
       {
        "kind": "fields",
-       "prompt": "Use Step 2 and the rank theorem to find the rank of $C$.",
+       "prompt": "Use Step 2 and the rank-nullity theorem to find the rank of $C$.",
        "expected": null,
        "hints": [
         "$\\operatorname{rank}C+\\dim\\operatorname{Nul}C=4$."
@@ -7127,14 +7127,14 @@
    "skills": [
     "Diagonalize a matrix, and use $A=PDP^{-1}$ to compute its powers",
     "Follow a system $\\mathbf x_{k+1}=A\\mathbf x_k$ by writing its start in eigenvectors",
-    "Find the steady state of a Markov matrix",
+    "Find the steady-state vector of a stochastic matrix",
     "Read long-run behavior and speed from the sizes of the eigenvalues"
    ],
    "formulas": [
     "If $\\mathbf v_1,\\dots,\\mathbf v_n$ are independent eigenvectors of $A$, then $A=PDP^{-1}$ with $P=[\\,\\mathbf v_1\\ \\cdots\\ \\mathbf v_n\\,]$ and $D$ diagonal, and $A^k=PD^kP^{-1}$",
     "If $\\mathbf x_0=c_1\\mathbf v_1+\\dots+c_n\\mathbf v_n$, then $A^k\\mathbf x_0=c_1\\lambda_1^k\\mathbf v_1+\\dots+c_n\\lambda_n^k\\mathbf v_n$",
     "A matrix with $n$ different eigenvalues is diagonalizable",
-    "A *Markov matrix* has no negative entries, and each column adds up to 1; it has the eigenvalue 1, and if all entries are positive, one steady state whose entries add up to 1"
+    "A *stochastic matrix* has no negative entries, and each column adds up to 1; it has the eigenvalue 1, and if all entries are positive, one steady-state vector whose entries add up to 1"
    ],
    "theory": [
     [
@@ -7180,7 +7180,7 @@
      },
      "steps": [
       {
-       "title": "Links make a Markov matrix",
+       "title": "Links make a stochastic matrix",
        "scene": "A page passes its visitors on through its links. Page A has two links, so half of its visitors go to B and half to C.",
        "algebra": "Column $j$ of the matrix $L$ says where the visitors of page $j$ go. Each column adds up to 1, because every visitor goes somewhere.",
        "worked": [
@@ -7208,9 +7208,9 @@
        ]
       },
       {
-       "title": "The steady state is an eigenvector",
+       "title": "The steady-state vector is an eigenvector",
        "scene": "In the long run, the share of visitors on each page stops changing, although the surfer never stops clicking.",
-       "algebra": "One full click is a Markov matrix $G$, so the steady shares satisfy $G\\mathbf x=\\mathbf x$: an eigenvector with eigenvalue 1. In rows, $x_A=0.0375+0.85x_C$ and $x_B=0.0375+0.85\\cdot\\tfrac12x_A$.",
+       "algebra": "One full click is a stochastic matrix $G$, so the steady-state vector satisfies $G\\mathbf x=\\mathbf x$: an eigenvector with eigenvalue 1. In rows, $x_A=0.0375+0.85x_C$ and $x_B=0.0375+0.85\\cdot\\tfrac12x_A$.",
        "worked": [
         "$\\mathbf x\\approx(0.373,\\,0.196,\\,0.394,\\,0.038)$. C has three incoming links and ranks first. A link is worth as much as the page it comes from, which is the idea behind PageRank."
        ],
@@ -7244,8 +7244,8 @@
      ],
      "figure": {
       "file": "w09-p1",
-      "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, falling along a straight line.",
-      "caption": "Left: the four pages, with area proportional to PageRank. Right: the distance to the steady state shrinks by about the same factor at each click."
+      "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady-state vector against the number of clicks on a logarithmic scale, falling along a straight line.",
+      "caption": "Left: the four pages, with area proportional to PageRank. Right: the distance to the steady-state vector shrinks by about the same factor at each click."
      },
      "photo": {
       "file": "w09-p1.jpg",
@@ -8587,7 +8587,7 @@
       },
       {
        "kind": "fields",
-       "prompt": "Use the rank theorem to find the rank of $A$ from Step 1.",
+       "prompt": "Use the rank-nullity theorem to find the rank of $A$ from Step 1.",
        "expected": null,
        "hints": [
         "$A$ has four columns, and its null space has dimension 1."

@@ -9,14 +9,14 @@ WEEK = {
  "skills": [
   r"Diagonalize a matrix, and use $A=PDP^{-1}$ to compute its powers",
   r"Follow a system $\mathbf x_{k+1}=A\mathbf x_k$ by writing its start in eigenvectors",
-  r"Find the steady state of a Markov matrix",
+  r"Find the steady-state vector of a stochastic matrix",
   r"Read long-run behavior and speed from the sizes of the eigenvalues",
  ],
  "formulas": [
   r"If $\mathbf v_1,\dots,\mathbf v_n$ are independent eigenvectors of $A$, then $A=PDP^{-1}$ with $P=[\,\mathbf v_1\ \cdots\ \mathbf v_n\,]$ and $D$ diagonal, and $A^k=PD^kP^{-1}$",
   r"If $\mathbf x_0=c_1\mathbf v_1+\dots+c_n\mathbf v_n$, then $A^k\mathbf x_0=c_1\lambda_1^k\mathbf v_1+\dots+c_n\lambda_n^k\mathbf v_n$",
   r"A matrix with $n$ different eigenvalues is diagonalizable",
-  r"A *Markov matrix* has no negative entries, and each column adds up to 1; it has the eigenvalue 1, and if all entries are positive, one steady state whose entries add up to 1",
+  r"A *stochastic matrix* has no negative entries, and each column adds up to 1; it has the eigenvalue 1, and if all entries are positive, one steady-state vector whose entries add up to 1",
  ],
  "theory": [
   ("4.3 Diagonalization, similarity, and powers of a matrix", ULA + "sec-eigen-diag.html"),
@@ -40,7 +40,7 @@ P(
   ],
  },
  steps=[
-  step("Links make a Markov matrix",
+  step("Links make a stochastic matrix",
    r"A page passes its visitors on through its links. Page A has two links, so half of its visitors go to B and half to C.",
    r"Column $j$ of the matrix $L$ says where the visitors of page $j$ go. Each column adds up to 1, because every visitor goes somewhere.",
    matrix(r"Use the four pages above to enter $L$.", [["0", "0", "1", "0"], ["1/2", "0", "0", "0"], ["1/2", "1", "0", "1"], ["0", "0", "0", "0"]], [r"Page D has one link, to C. No page links to D."], cols=["from A", "from B", "from C", "from D"], rows=["to A", "to B", "to C", "to D"]),
@@ -50,9 +50,9 @@ P(
    r"One click turns the shares $\mathbf x$ into $0.85\,L\mathbf x$ plus the same amount $0.15/4$ for every page. The shares are steady when this gives back $\mathbf x$.",
    fields(r"Use the row of D in Step 1 to find the PageRank of D.", [field("D", "0.15/4", "", "$x_D=$", decimals=4)], [r"The row of D in $L$ is zero, so only jumps are left."]),
    worked=r"$x_D=0.85(0)+0.15/4=0.0375$. A page needs links from others to rise above this minimum.", space=1.6),
-  step("The steady state is an eigenvector",
+  step("The steady-state vector is an eigenvector",
    r"In the long run, the share of visitors on each page stops changing, although the surfer never stops clicking.",
-   r"One full click is a Markov matrix $G$, so the steady shares satisfy $G\mathbf x=\mathbf x$: an eigenvector with eigenvalue 1. In rows, $x_A=0.0375+0.85x_C$ and $x_B=0.0375+0.85\cdot\tfrac12x_A$.",
+   r"One full click is a stochastic matrix $G$, so the steady-state vector satisfies $G\mathbf x=\mathbf x$: an eigenvector with eigenvalue 1. In rows, $x_A=0.0375+0.85x_C$ and $x_B=0.0375+0.85\cdot\tfrac12x_A$.",
    fields(r"Write the equation for $x_C$, and solve for the three shares, using $x_D$ from Step 2.", [field("A", "0.37252685132843423", "", "$x_A=$", decimals=3), field("B", "0.19582391181458455", "", "$x_B=$", decimals=3), field("C", "0.39414923685698133", "", "$x_C=$", decimals=3)],
     [r"$x_C=0.0375+0.85\big(\tfrac12x_A+x_B+x_D\big)$.", r"The four shares must add up to 1."]),
    choice(r"A and B each have one incoming link. Why does A rank so much higher than B?",
@@ -67,8 +67,8 @@ P(
  ],
  closing=r"The ranking is an eigenvector with eigenvalue 1. The next eigenvalue in size sets how fast repeated clicking finds it.",
  sources=["brin_page"],
- figure={"file": "w09-p1", "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, falling along a straight line.",
-         "caption": r"Left: the four pages, with area proportional to PageRank. Right: the distance to the steady state shrinks by about the same factor at each click."},
+ figure={"file": "w09-p1", "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady-state vector against the number of clicks on a logarithmic scale, falling along a straight line.",
+         "caption": r"Left: the four pages, with area proportional to PageRank. Right: the distance to the steady-state vector shrinks by about the same factor at each click."},
  photo={"file": "w09-p1.jpg", "alt": "Exterior of the Gates Computer Science Building on the Stanford University campus", "credit": "Frank Schulenburg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Gates_Computer_Science_Building_(2025)-L1007406.jpg"},
 ),
 P(

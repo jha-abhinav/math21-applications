@@ -239,11 +239,11 @@ def _():
     arrow3(a2, (0, 0, 0), 0.3 * nhat, INK, label="weights of $L$", off=(-0.02, 0.0, 0.05), fs=11.5)
     v = np.array([0.1, -0.05, 0.2008])
     arrow3(a2, (0, 0, 0), v, ACC, lw=2.6, label="$(0.1,-0.05,b)$", off=(-0.17, 0, 0.05), fs=11.5)
-    a2.text(*(-0.17 * e1 + 0.22 * e2), r"$\ker L$", color=TEAL, fontsize=12.5, ha="center")
+    a2.text(*(-0.17 * e1 + 0.22 * e2), r"$\operatorname{Nul}L$", color=TEAL, fontsize=12.5, ha="center")
     a2.set_xlim(-0.3, 0.3); a2.set_ylim(-0.3, 0.3); a2.set_zlim(-0.3, 0.3); a2.view_init(elev=18, azim=-50)
     a2.set_xticks([]); a2.set_yticks([]); a2.set_zticks([])
     a2.set_xlabel("$r$", labelpad=-8); a2.set_ylabel("$g$", labelpad=-8); a2.set_zlabel("$b$", labelpad=-8)
-    a2.set_title("Kernel of $L$ is a plane", color=INK, fontsize=12.5)
+    a2.set_title("Null space of $L$ is a plane", color=INK, fontsize=12.5)
     save(f, "w04-p1")
 
 @fig("w04-p2")
@@ -600,7 +600,7 @@ def _():
     ins.semilogy(dist, "o-", color=INK, ms=3.5, lw=1.2, label="start on D")
     ins.semilogy(np.arange(16), dist[2] * 0.601 ** (np.arange(16) - 2), color=ACC, ls="--", lw=1.2,
                  label=r"factor $|\lambda|$ per click")
-    ins.set_xlabel("clicks $k$"); ins.set_ylabel("distance to steady state")
+    ins.set_xlabel("clicks $k$"); ins.set_ylabel("distance to steady-state vector")
     ins.legend(frameon=False, loc="upper right", handlelength=1.5)
     ins.set_title("Convergence", color=INK, fontsize=12.5)
     save(f, "w09-p1")
