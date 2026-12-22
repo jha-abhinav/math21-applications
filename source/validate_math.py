@@ -153,28 +153,51 @@ Mx = Matrix([[Q(506752, 1228815), Q(87881, 245763), Q(12673, 70218)],
              [Q(7918, 409605), Q(87881, 737289), Q(1001167, 1053270)]])
 white = Mx*Matrix([1, 1, 1])
 assert abs(N(white[0]) - 0.3127/0.3290) < 1e-6 and abs(N(white[2]) - (1-0.3127-0.3290)/0.3290) < 1e-6
-D["w04-p1-a"] = white[0]
-D["w04-p1-b"] = (Mx*Matrix([Q(8, 10), Q(4, 10), Q(1, 10)]))[1]
+known["w04-p1-a"] = white[0]
+known["w04-p1-b"] = (Mx*Matrix([Q(8, 10), Q(4, 10), Q(1, 10)]))[1]
 bb = symbols("bb")
-D["w04-p1-c"] = solve((Mx[1, :]*Matrix([Q(1, 10), Q(-5, 100), bb]))[0], bb)[0]
+known["w04-p1-c"] = solve((Mx[1, :]*Matrix([Q(1, 10), Q(-5, 100), bb]))[0], bb)[0]
 ph, la = -23.029*deg, -67.755*deg
 Rm = Matrix([[-sin(la), cos(la), 0], [-sin(ph)*cos(la), -sin(ph)*sin(la), cos(ph)], [cos(ph)*cos(la), cos(ph)*sin(la), sin(ph)]])
 assert max(abs(N(v)) for v in (Rm*Rm.T - eye(3))) < 1e-12
-D["w04-p2-a"] = (Rm.T*Matrix([0, 1, 0]))[2]
-D["w04-p2-b"] = 16*(Rm.T*Matrix([1, 0, 0]))[0]
+known["w04-p2-a"] = (Rm.T*Matrix([0, 1, 0]))[2]
+known["w04-p2-b"] = 16*(Rm.T*Matrix([1, 0, 0]))[0]
 R3 = Matrix([[-sin(la), cos(la), 0], [-cos(la), -sin(la), 0], [0, 0, 1]])
 R1 = Matrix([[1, 0, 0], [0, sin(ph), cos(ph)], [0, -cos(ph), sin(ph)]])
 assert max(abs(N(v)) for v in (R1*R3 - Rm)) < 1e-12
-D["w04-p2-c"] = (R1*R3)[1, 0]
+known["w04-p2-c"] = (R1*R3)[1, 0]
 phj, H = Q(26925, 1000)*deg, pi/4
 sun = Matrix([-sin(H), -sin(phj)*cos(H), cos(phj)*cos(H)])
 Pm = eye(3) - sun*Matrix([[0, 0, 1]])/sun[2]
 assert max(abs(N(v)) for v in (Pm*Pm - Pm)) < 1e-12 and max(abs(N(v)) for v in Pm*sun) < 1e-12
-D["w04-p3-a"] = Pm[0, 2]
-D["w04-p3-b"] = (Pm*Matrix([0, sqrt(Q(501, 10)**2 - Q(226, 10)**2), Q(191, 10)]))[0]
+known["w04-p3-a"] = Pm[0, 2]
+known["w04-p3-b"] = (Pm*Matrix([0, sqrt(Q(501, 10)**2 - Q(226, 10)**2), Q(191, 10)]))[0]
 gimg = Pm*Matrix([0, cos(phj), sin(phj)])
-D["w04-p3-c"] = atan(gimg[0]/gimg[1]) / deg
+known["w04-p3-c"] = atan(gimg[0]/gimg[1]) / deg
 assert abs(N(asin(Q(226, 10)/Q(501, 10))/deg) - 26.925) < 0.2  # gnomon edge matches latitude
+# -- steps, week 4
+M4 = Matrix([[Q(4124, 10**4), Q(3576, 10**4), Q(1805, 10**4)], [Q(2126, 10**4), Q(7152, 10**4), Q(722, 10**4)], [Q(193, 10**4), Q(1192, 10**4), Q(9505, 10**4)]])
+assert max(abs(N(v)) for v in M4 - Mx) < 5.1e-5  # the printed matrix is the standard's, rounded
+D["w04-p1-s1a"] = M4[:, 1].T
+D["w04-p1-s1b"] = 1
+D["w04-p1-s2"] = (M4*Matrix([1, 1, 1])).T; assert abs(N(D["w04-p1-s2"][0] - known["w04-p1-a"])) < 1e-4
+D["w04-p1-s3a"] = [(M4*Matrix([Q(8, 10), Q(4, 10), Q(1, 10)]))[1]]; assert abs(N(D["w04-p1-s3a"][0] - known["w04-p1-b"])) < 1e-4
+D["w04-p1-s3b"] = max(range(3), key=lambda j: M4[1, j])
+D["w04-p1-s4"] = [solve((M4[1, :]*Matrix([Q(1, 10), Q(-5, 100), bb]))[0], bb)[0]]; assert abs(N(D["w04-p1-s4"][0] - known["w04-p1-c"])) < 1e-3
+D["w04-p1-s5a"] = len(M4[1, :].nullspace()); D["w04-p1-s5b"] = 1
+D["w04-p2-s1"] = Rm
+D["w04-p2-s2a"] = [(Rm*Matrix([0, 0, 1]))[2]]; D["w04-p2-s2b"] = 1; assert N(D["w04-p2-s2a"][0]) < 0
+D["w04-p2-s3"] = Matrix.vstack((Rm.T*Matrix([16, 0, 0])).T, (Rm.T*Matrix([0, 16, 0])).T)
+D["w04-p2-s4a"] = [known["w04-p2-c"]]; D["w04-p2-s4b"] = 2; assert max(abs(N(v)) for v in (R1*R3 - R3*R1)) > 0.1
+sr = Matrix([Q(-7071, 10**4), Q(-3202, 10**4), Q(6305, 10**4)]); assert np_ok(list(sr), [N(v) for v in sun], 5e-5)
+Pr = eye(3) - sr*Matrix([[0, 0, 1]])/sr[2]; assert Pr*sr == zeros(3, 1) and Pr*Pr == Pr
+D["w04-p3-s1"] = [asin(Q(226, 10)/Q(501, 10))/deg]
+D["w04-p3-s2"] = (Pr*Matrix([0, 0, 1])).T; assert abs(N(D["w04-p3-s2"][0] - known["w04-p3-a"])) < 1e-3
+D["w04-p3-s3"] = (Pr*Matrix([0, Q(4471, 100), Q(191, 10)])).T; assert abs(N(D["w04-p3-s3"][0] - known["w04-p3-b"])) < 5e-3
+gr = Pr*Matrix([0, Q(8916, 10**4), Q(4528, 10**4)])
+D["w04-p3-s4"] = [atan(gr[0]/gr[1])/deg]; assert abs(N(D["w04-p3-s4"][0] - known["w04-p3-c"])) < 0.01
+D["w04-p3-s5a"] = [Pr.rank()]; D["w04-p3-s5b"] = 1
+# -- end steps
 
 # ---------------------------------------------------------------- Week 5
 Na_, Cl_, K_ = Q(22990, 1000), Q(3545, 100), Q(39098, 1000)

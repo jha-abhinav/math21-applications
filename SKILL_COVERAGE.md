@@ -24,10 +24,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Check whether a transformation is linear, and find its standard matrix from the images of the basis vectors | p1 steps 1 and 2; p3 step 2 |
-| Apply rotation and projection matrices in two and three dimensions, and interpret their columns | p2 steps 1 to 3; p3 steps 2 to 4 |
-| Compose transformations by multiplying their matrices, in the correct order | p2 step 4 |
-| Find the kernel (null space) and range of a transformation and decide whether it is one-to-one or onto | p1 steps 4 and 5; p3 step 5 |
+| Recognize a linear transformation, and build its matrix from the images of the basis vectors | p1 steps 1 and 2; p3 step 2 |
+| Use rotations and projections in space, and read their rows and columns | p2 steps 1 to 3; p3 steps 2 to 4 |
+| Compose transformations by multiplying matrices in the right order | p2 step 4 |
+| Find a kernel, and decide whether a transformation is one-to-one or onto | p1 steps 4 and 5; p3 step 5 |
 
 ## Week 5: Salts, prints, and scanners
 
