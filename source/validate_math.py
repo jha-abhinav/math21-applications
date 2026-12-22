@@ -13,6 +13,7 @@ from sympy import (symbols, sqrt, pi, exp, log, sin, cos, tan, asin, acos, atan,
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "content"))
 from importlib import import_module
+from common import numbered  # noqa: E402
 
 x, y, z, r, th, s, t = symbols("x y z r theta s t", real=True)
 deg = pi / 180
@@ -21,31 +22,72 @@ D = {}  # id -> derived value (number, list, or choice index)
 # ---------------------------------------------------------------- Week 2
 from sympy import Poly, atan2, Eq, linsolve, eye, ones, zeros, nsolve, im, re as re_, Abs, Float
 import itertools, math
-u_, d_, m_, c_ = symbols("u d m c")
-sol = solve([Q(46, 100)*u_ + Q(18, 100)*d_ + Q(10, 100)*c_ - 150, Q(46, 100)*d_ + Q(26, 100)*c_ - 50,
-             Q(60, 100)*m_ + Q(26, 100)*c_ - 50], [u_, d_, m_], dict=True)[0]
-D["w02-p1-a"] = sol[u_].subs(c_, 0)
-D["w02-p1-b"] = sol[d_].subs(c_, 100)
-roots = [solve(sol[k], c_)[0] for k in (u_, d_, m_) if solve(sol[k], c_) and solve(sol[k], c_)[0] > 0]
-D["w02-p1-c"] = min(roots)
-assert sol[u_].subs(c_, D["w02-p1-c"]) > 0
-A2 = Matrix([[12, 0, -1, 0], [26, 0, 0, -2], [0, 2, -2, -1]])
-ns = A2.nullspace()[0]; ns = ns / min(abs(v) for v in ns if v != 0)
+u_, d_, m_, c_, t_v = symbols("u d m c t")
+# P1: the matrix is built from the published grades, the blends from solving the system.
+grade = {"u": (46, 0, 0), "d": (18, 46, 0), "m": (0, 0, 60), "c": (10, 26, 26)}
+B1 = Matrix([[Q(grade[k][i], 100) for k in "udmc"] + [(150, 50, 50)[i]] for i in range(3)])
+D["w02-p1-s1"] = B1
+_, piv1 = B1.rref(); assert piv1 == (0, 1, 2)
+D["w02-p1-s2a"] = next(j for j in range(4) if j not in piv1)
+D["w02-p1-s2b"] = 3  # consistent (no pivot in the last column) with a free variable: infinitely many
+sol = solve(list(B1[:, :4]*Matrix([u_, d_, m_, c_]) - B1[:, 4]), [u_, d_, m_], dict=True)[0]
+D["w02-p1-s3"] = [sol[k].subs(c_, 0) for k in (m_, d_, u_)]
+D["w02-p1-s4"] = [sol[k] for k in (d_, m_, u_)]
+cmax = min(r_ for k in (u_, d_, m_) for r_ in solve(sol[k], c_) if r_ > 0)
+D["w02-p1-s5a"] = [cmax]
+left = [str(k) for k in (u_, d_, m_) if sol[k].subs(c_, cmax) > 0]; assert left == ["u"]
+D["w02-p1-s5b"] = 2
+B6 = Matrix([[Q(grade[k][i], 100) for k in "uc"] + [(150, 60, 40)[i]] for i in range(3)])
+B6[2, :] = B6[2, :] - B6[1, :]
+D["w02-p1-s6a"] = B6
+assert 2 in B6.rref()[1]  # pivot in the target column: inconsistent
+D["w02-p1-s6b"] = 2
+# P2: the matrix is built from the chemical formulas.
+atoms = [{"C": 12, "H": 26}, {"O": 2}, {"C": 1, "O": 2}, {"H": 2, "O": 1}]  # fuel, O2, CO2, H2O
+A2 = Matrix([[(1 if j < 2 else -1)*atoms[j].get(e, 0) for j in range(4)] for e in "CHO"])
+D["w02-p2-s1"] = A2
+D["w02-p2-s2"] = A2.rref()[0]
 from sympy import ilcm, fraction
-lcm_den = ilcm(*[fraction(v)[1] for v in ns]); ns = ns * lcm_den
-assert all(v.is_integer for v in ns) and len(A2.nullspace()) == 1
-D["w02-p2-a"] = ns[1]
+assert len(A2.nullspace()) == 1
+ns = A2.nullspace()[0]; ns = ns * ilcm(*[fraction(v)[1] for v in ns])
+from math import gcd
+assert all(v.is_integer and v > 0 for v in ns) and gcd(*[int(v) for v in ns]) == 1
+D["w02-p2-s3"] = list(ns)
 MC, MH, MO = Q(12011, 1000), Q(1008, 1000), Q(15999, 1000)
-Mfuel = 12*MC + 26*MH
-D["w02-p2-b"] = ns[2]*(MC + 2*MO) / (ns[0]*Mfuel)
-D["w02-p2-c"] = ns[1]*2*MO / (ns[0]*Mfuel)
-assert abs(N(D["w02-p2-b"]) - 3.157) / 3.157 < 0.02  # within 2% of ICAO's constant
+mass = lambda a_: a_.get("C", 0)*MC + a_.get("H", 0)*MH + a_.get("O", 0)*MO
+Mfuel = mass(atoms[0])
+per_kg = [ns[j]*mass(atoms[j]) / (ns[0]*Mfuel) for j in range(4)]
+D["w02-p2-s4a"] = [Mfuel, mass(atoms[2])]
+D["w02-p2-s4b"] = per_kg[2]
+assert abs(N(per_kg[2]) - 3.157) / 3.157 < 0.02  # within 2% of ICAO's constant
+D["w02-p2-s5"] = [per_kg[1], 1 + per_kg[1] - per_kg[2]]
+assert 1 + per_kg[1] - per_kg[2] == per_kg[3]  # conservation of mass, exactly
+D["w02-p2-s6a"] = [100*12*MC/Mfuel, 100*Q(3157, 1000)*MC/mass(atoms[2])]
+D["w02-p2-s6b"] = 12*MC/(12*MC + 24*MH) * mass(atoms[2])/MC  # carbon fraction times CO2 per kg of carbon
+# P3: conservation on each reach, from the gauged flows.
 Lv, Sv, Ev = symbols("L S E")
-nile = solve([33.1 - Lv + Sv - 29.6, 29.6 + 50.1 + 10.6 - Ev - 82.7], [Lv, Ev], dict=True)[0]
-D["w02-p3-a"] = nile[Ev]
-D["w02-p3-b"] = solve(nile[Lv].subs(Sv, Sv) - 16.9, Sv)[0]
-D["w02-p3-c"] = (50.1 + 10.6) / 29.6
-assert abs(N(D["w02-p3-c"]) - 2) < 0.1  # FAO: about twice
+G = {k: Q(v) for k, v in {"mongalla": "33.1", "malakal": "29.6", "blue": "50.1", "atbara": "10.6", "dongola": "82.7", "sudd": "16.9", "tail": "16.1"}.items()}
+def augmented(eqs, unknowns):
+    return Matrix([[e_.coeff(v) for v in unknowns] + [-e_.subs({v: 0 for v in unknowns})] for e_ in eqs])
+upper = G["mongalla"] + Sv - Lv - G["malakal"]; lower = G["malakal"] + G["blue"] + G["atbara"] - Ev - G["dongola"]
+B3 = augmented([upper, lower], (Lv, Sv, Ev))
+D["w02-p3-s1"] = B3
+R3_, piv3 = B3.rref(); assert piv3 == (0, 2)
+D["w02-p3-s2a"] = R3_
+alone = [[j for j in range(3) if R3_[i, j] != 0] for i in range(2)]; assert alone == [[0, 1], [2]]
+D["w02-p3-s2b"] = 2
+nile = solve([upper, lower], [Lv, Ev], dict=True)[0]
+Lt = nile[Lv].subs(Sv, t_v); assert diff(Lt, t_v) == 1
+D["w02-p3-s3a"] = [Lt, Lt.subs(t_v, 0)]
+D["w02-p3-s3b"] = 2; assert simplify(Lt - t_v).is_number
+D["w02-p3-s4"] = solve(nile[Lv] - G["sudd"], Sv)[0]
+entering = G["malakal"] + G["blue"] + G["atbara"]
+D["w02-p3-s5"] = [(G["blue"] + G["atbara"])/G["malakal"], 100*nile[Ev]/entering]
+assert abs(N(D["w02-p3-s5"][0]) - 2) < 0.1  # FAO: about twice
+B4 = augmented([G["mongalla"] - Lv - G["tail"], G["tail"] + Sv - G["malakal"], lower], (Lv, Sv, Ev))
+D["w02-p3-s6a"] = B4
+assert B4.rref()[1] == (0, 1, 2)
+D["w02-p3-s6b"] = list(B4.rref()[0][:2, 3])
 
 # ---------------------------------------------------------------- Week 3
 gV, sV, bV = Matrix([6, 529-6-18, 0, 18]), Matrix([0, 525-18, 0, 18]), Matrix([0, 0, 455-18, 18])
@@ -309,7 +351,16 @@ def prose_checks():
     assert abs((3.157 - co2)/3.157*100 - 1.8) < 0.05 and abs(3.157*12.011/44.009 - 0.862) < 0.0005
     assert abs(144.132/170.340 - 0.846) < 0.0005 and abs(37*31.998/340.680/0.231 - 15) < 0.1
     c24 = 528.108/168.324; assert abs(c24 - 3.14) < 0.005 and (3.157 - c24)/3.157 < 0.0065
-    # W02-P3 discussion: Q = 16.1 gives L = 17.0, S = 13.5
+    # W02-P1: DAP replaced per kg of complex and the nitrogen it carried; amounts quoted in the steps
+    assert abs(0.26/0.46 - 0.57) < 0.005 and abs(0.26/0.60 - 0.43) < 0.005 and abs(0.18*0.26/0.46 - 0.102) < 0.0005
+    assert abs(0.18*50/0.46 - 19.57) < 0.005 and abs(float(u_c.subs(cc, 50/0.26)) - 284.28) < 0.005
+    # W02-P2: mass balance to four decimals, CO2 per kg of carbon, carbon shares
+    o2, h2o = 37*31.998/340.680, 26*18.015/340.680
+    assert round(o2, 4) == 3.4752 and round(co2, 4) == 3.1003 and round(h2o, 4) == 1.3749 and round(1 + 3.4752 - 3.1003, 4) == 1.3749
+    assert abs(44.009/12.011 - 3.664) < 0.0005 and abs(144.132/168.324 - 0.856) < 0.0005
+    # W02-P3: following the water, and the share of the main Nile lost
+    assert abs(33.1 - 16.9 - 16.2) < 1e-9 and abs(16.2 + 13.4 - 29.6) < 1e-9 and abs(7.6/90.3 - 0.084) < 0.0005 and abs(33.0 - 16.1 - 16.9) < 1e-9
+    # W02-P3 step 6: Q = 16.1 gives L = 17.0, S = 13.5
     assert abs(33.1 - 16.1 - 17.0) < 1e-9 and abs(29.6 - 16.1 - 13.5) < 1e-9
     # W03-P3: normal vector and w.n = 0
     sv = np.array([math.sin(rad(130)), math.cos(rad(130)), 0]); uv = np.array([-math.cos(rad(70))*math.sin(rad(220)), -math.cos(rad(70))*math.cos(rad(220)), math.sin(rad(70))])
@@ -388,27 +439,42 @@ def prose_checks():
     assert abs(sum(dif[k]*math.cos(2*math.pi*k/12) for k in range(6)) + 37.443) < 5e-4 and abs(sum(dif[k]*math.sin(2*math.pi*k/12) for k in range(6)) + 7.174) < 5e-4
     # W10-P3: residuals in the order of the results
     assert list(bmas - Amas*rat) == [Q(-9, 4), Q(1, 4), Q(3, 2), 1, Q(5, 4), Q(3, 4)]
-    print("PASS: numbers quoted in solutions, hints, and discussions re-derived.")
+    print("PASS: numbers quoted in the prose re-derived.")
+
+def same(got, want):
+    return abs(N(got, 15) - as_number(want)) <= 1e-9 * max(1, abs(N(got, 15)))
+
+def matches(q, dv):
+    """Does an independently derived value agree with the stored answer, as the site would read it?"""
+    if q["kind"] == "choice":
+        return str(dv) == str(q["expected"])
+    if q["kind"] == "vector":
+        return all(same(a_, b_) for a_, b_ in zip(dv, q["expected"], strict=True))
+    if q["kind"] == "matrix":
+        want = q["expected"]
+        return dv.shape == (len(want), len(want[0])) and all(same(dv[i, j], want[i][j]) for i in range(dv.rows) for j in range(dv.cols))
+    if q["kind"] == "fields":
+        for a_, f_ in zip(dv, q["fields"], strict=True):
+            if "variable" in f_:
+                v = symbols(f_["variable"])
+                if not all(same(a_.subs(v, k), f_["expected"].replace(f_["variable"], f"({k})")) for k in f_["at"]):
+                    return False
+            elif not same(a_, f_["expected"]):
+                return False
+        return True
+    return same(dv, q["expected"])
 
 def main():
-    checked = 0
+    seen = set()
     for n in range(2, 11):
         wk = import_module(f"week_{n:02d}").WEEK
         for pi_, p in enumerate(wk["problems"], 1):
-            for label, q in zip("abc", p["questions"]):
-                qid = f"w{n:02d}-p{pi_}-{label}"
-                assert qid in D, ("no derivation", qid)
-                dv = D[qid]
-                if q["kind"] == "choice":
-                    assert str(dv) == str(q["expected"]), (qid, dv, q["expected"])
-                elif q["kind"] == "vector":
-                    for a_, b_ in zip(dv, q["expected"]):
-                        assert abs(N(a_, 15) - as_number(b_)) <= 1e-9 * max(1, abs(N(a_))), (qid, N(a_), b_)
-                else:
-                    ev = as_number(q["expected"])
-                    assert abs(N(dv, 15) - ev) <= 1e-9 * max(1, abs(ev)), (qid, N(dv, 12), ev)
-                checked += 1
-    assert checked == len(D) == 81, (checked, len(D))
+            for q in numbered(p, f"w{n:02d}-p{pi_}")["questions"]:
+                assert q["id"] in D, ("no derivation", q["id"])
+                assert matches(q, D[q["id"]]), (q["id"], D[q["id"]], q["expected"])
+                seen.add(q["id"])
+    assert seen == set(D), ("derivations without a question", set(D) - seen)
+    checked = len(seen)
     print(f"PASS: {checked} checked answers re-derived independently in SymPy and matched to the workbook.")
     prose_checks()
 

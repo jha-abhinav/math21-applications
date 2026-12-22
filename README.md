@@ -2,7 +2,7 @@
 
 Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax and MathLive keep their own licenses (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
 
-A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–10: 27 problems, 81 final-answer checks, two hints per part, complete solutions, discussion prompts, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
+A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–10: 27 problems, 98 answer checks, hints for every check, complete solutions, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
 
 | Week | Topic | Problems |
 |---|---|---|
@@ -28,6 +28,15 @@ Open [the website](dist/index.html) in a browser, or serve it so progress is sha
 python3 serve.py --open
 ```
 
+## Two problem formats during the transition
+
+Week 2 is written in **steps**; Weeks 3–10 still use the first format (a paper checklist, then parts a, b, c).
+
+A problem in steps is one line of reasoning. Each step is a paragraph that says what to work out on paper and why, followed at once by boxes that check exactly that work, then by the same step worked out. Nothing is asked for on paper that the page cannot check, so there is no separate checklist or notes box, and the printed model figure is offered for comparison only after the step that derives it. Write such a problem with `step(...)`, `matrix(...)`, `fields(...)`, and `choice(...)` from `source/content/common.py`; `source/content/week_02.py` is the worked example. `tests/validate_site.py` enforces the format.
+
+- `matrix(..., compare="rows")` accepts any nonzero multiple of a row, for steps that turn equations into a matrix. Leave `compare` out when the entries themselves matter, as after a row operation.
+- `field(..., variable="c", at=[0, 50, 100])` asks for a formula in `c` and compares it at those values.
+
 ## Student tools
 
 The answer checker, hints, solutions, and local progress work exactly as in the Math 23B site. Progress is stored under its own key (`math21-rows-columns-v1`), so sibling sites do not overwrite each other on the same `github.io` origin. A few answers are checked to a stated precision (one or three decimal places, the nearest whole number, or the nearest hundred); each such box says so. Multiple-choice parts are graded by the option chosen.
@@ -48,7 +57,7 @@ python3 source/make_figures.py      # one model figure per problem (Matplotlib)
 python3 tests/check_figures.py      # render every figure in memory; check label size and overlaps
 python3 source/make_map.py          # home-page map (needs pyshp and the Natural Earth file bundled with geopandas 0.14)
 python3 source/build.py             # workbook.json, dist/ pages, CSVs, DATA_SOURCES.md, SKILL_COVERAGE.md
-python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX
+python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX (add week numbers to build only those)
 python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_math_check.py
 ```
 

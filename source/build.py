@@ -421,7 +421,7 @@ def skill_md():
     return "".join(out)
 
 SKILL_MAP = {
- 2: ["p1 (a), p2 (a), p3 (a); the first checklist item of every problem", "p2 (a), p3 (a)(b); p1 and p3 checklists (pivots)", "p1 (b), p2 (a); p1 discussion (an inconsistent target)", "p1 (c), p2 (a), p3 (b)"],
+ 2: ["p1 steps 1 and 6, p2 step 1, p3 steps 1 and 6", "p1 steps 2 and 3, p2 step 2, p3 step 2", "p1 steps 4 and 6 (no solution), p2 step 3, p3 step 3", "p1 step 5, p2 step 3, p3 steps 3 and 4"],
  3: ["p1 (a), p2 (a)(b), p3 (a)(b)", "p1 (b)(c); p2 discussion", "p2 (c); p2 checklist (a dependence relation)", "p3 (a)(b)(c)"],
  4: ["p1 (a)(b); p1 and p3 checklists", "p2 (a)(b), p3 (a)(b)(c)", "p2 (c); p2 discussion", "p1 (c); p1 and p3 discussions"],
  5: ["p1 (a)(c), p2 (a)(b); p2 checklist (order of the product)", "p1 (b), p2 (c)", "p3 (a); p1 checklist", "p3 (b)(c); p1 discussion"],

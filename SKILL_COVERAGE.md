@@ -1,15 +1,15 @@
 # Skill coverage
 
-Each week’s skills (from the UCSC catalog description and recent public Math 21 course pages and syllabi) and where every skill is practiced in a checked part (a, b, c) or a whiteboard checklist item.
+Each week’s skills (from the UCSC catalog description and recent public Math 21 course pages and syllabi) and where every skill is practiced: in a numbered step, or (weeks not yet written in steps) in a checked part (a, b, c) or a whiteboard checklist item.
 
 ## Week 2: Rice, jet fuel, and the Nile
 
 | Skill | Practiced in |
 |---|---|
-| Write a real-world problem as a linear system and as an augmented matrix, naming the unknowns and their units | p1 (a), p2 (a), p3 (a); the first checklist item of every problem |
-| Row reduce to echelon and reduced echelon form, and identify pivot and free variables | p2 (a), p3 (a)(b); p1 and p3 checklists (pivots) |
-| Describe the solution set of a consistent system in parametric form, and decide when a system has no solution | p1 (b), p2 (a); p1 discussion (an inconsistent target) |
-| Use extra information or physical constraints (such as nonnegativity) to choose among infinitely many solutions | p1 (c), p2 (a), p3 (b) |
+| Write a real-world problem as a linear system and as an augmented matrix, naming the unknowns and their units | p1 steps 1 and 6, p2 step 1, p3 steps 1 and 6 |
+| Row reduce to echelon and reduced echelon form, and identify pivot and free variables | p1 steps 2 and 3, p2 step 2, p3 step 2 |
+| Describe the solution set of a consistent system in parametric form, and decide when a system has no solution | p1 steps 4 and 6 (no solution), p2 step 3, p3 step 3 |
+| Use extra information or physical constraints (such as nonnegativity) to choose among infinitely many solutions | p1 step 5, p2 step 3, p3 steps 3 and 4 |
 
 ## Week 3: Medals, hydrogen, and an earthquake
 
