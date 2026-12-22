@@ -6,7 +6,7 @@ button, input { font:inherit }
 a { color:var(--teal); text-decoration-thickness:1px; text-underline-offset:4px }
 a:hover { color:var(--accent) }
 button, a, input, summary { touch-action:manipulation }
-button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #a3431f; outline-offset:4px }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible { outline:3px solid #a3431f; outline-offset:4px }
 button { cursor:pointer }
 .hint-button[aria-disabled=true] { cursor:default; color:var(--muted); text-decoration:none }
 .site-header { max-width:1440px; margin:auto; padding:25px 5vw; display:flex; justify-content:space-between; gap:24px; align-items:center; border-bottom:1px solid var(--line) }
@@ -104,7 +104,7 @@ input::placeholder { color:#6b766f; opacity:1 }
 .week-sources { margin-top:55px }
 .week-sources h2, .sources-main h1 { font:2.25rem/1.15 var(--serif); font-weight:400; letter-spacing:-.7px }
 .week-sources>p { font-size:0.8125rem; color:var(--muted) }
-.source-card { border:1px solid var(--line); border-radius:5px; background:var(--white); padding:24px; margin:18px 0; scroll-margin-top:25px }
+.source-card { border:1px solid var(--line); border-radius:5px; background:var(--white); padding:24px; margin:18px 0; scroll-margin-top:25px; overflow-wrap:anywhere }
 .source-card .eyebrow { display:block; font-family:var(--sans); line-height:1.5; margin-bottom:6px }
 .source-card h3, .sources-main .source-card[id^=source-] h2 { font:1.5rem var(--serif); font-weight:400; margin:10px 0 }
 .source-card h2 { font:1.5625rem var(--serif) }
@@ -220,9 +220,8 @@ tbody th { background:none }
 .problem-photo figcaption { font-size:0.8125rem; color:var(--muted); margin-top:6px }
 .model-panel { margin:24px 0; padding:18px 20px 20px; border:1.5px solid #d7b59b; border-left:6px solid #b8673f; border-radius:6px; background:#fdf7f0 }
 .model-title { margin:0 0 14px; font-family:var(--sans); font-size:0.8125rem; letter-spacing:1.6px; text-transform:uppercase; color:#8a4b31 }
-.model-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.model-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap:14px }
 mjx-container mjx-assistive-mml { width:1px!important; height:1px!important }  /* unseen text must not make a formula scroll */
-.model-step mjx-container { max-width:100%; vertical-align:middle }
 .model-step { min-width:0; background:var(--white); border:1px solid #ead8c6; border-radius:5px; padding:12px 14px }
 .model-step h4 { display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:0.875rem; color:var(--ink) }
 .model-step ul { margin:0; padding-left:18px; font-size:0.875rem; line-height:1.55 }
@@ -232,7 +231,6 @@ mjx-container mjx-assistive-mml { width:1px!important; height:1px!important }  /
 .model-figure img { display:block; width:auto; max-width:100%; height:auto; max-height:500px; margin:0 auto; background:var(--white); border-radius:5px }
 .model-figure figcaption { font-size:0.8125rem; text-align:center; color:var(--muted); margin-top:6px }
 @media(max-width:900px) {
-  .model-grid { grid-template-columns:minmax(0,1fr) }
   .problem-photo img { height:220px }
   .model-panel { padding:14px }
 }
@@ -268,7 +266,7 @@ html.weeks-collapsed .learning-layout { grid-template-columns:minmax(0,1fr); max
 .answer-help summary { font-weight:650; color:var(--ink) }
 .answer-help p { color:var(--text) }
 @media(max-width:760px) {
-  .ref-grid { grid-template-columns:1fr }
+  .ref-grid { grid-template-columns:minmax(0,1fr) }
 }
 .needs-work .part-label { background:#fdecea; border-color:#c0392b; color:#7f1d1d }
 .correct .part-label { color:#14532d }
@@ -278,7 +276,7 @@ html.weeks-collapsed .learning-layout { grid-template-columns:minmax(0,1fr); max
   .feedback.pulse { animation:none }
 }
 .place-line { margin:-6px 0 14px; color:var(--muted) }
-.hint-panel mjx-container, .problem-card mjx-container { display:inline-block; max-width:100% }
+mjx-container { display:inline-block; max-width:100%; min-width:0; vertical-align:middle }
 .scrolls { overflow-x:auto; overflow-y:hidden }  /* set by mathjax-config.js on formulas and tables wider than their place */
 .week-idea { max-width:820px; margin:4px 0 24px; font-size:0.9375rem; line-height:1.85; color:var(--text) }
 .week-idea p { margin:6px 0 0 }

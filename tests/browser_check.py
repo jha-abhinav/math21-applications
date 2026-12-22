@@ -11,7 +11,7 @@ one wrong answer everywhere and one right answer, and then requires that
 * at 320 px (which is 400% zoom on a 1280 px screen) and with the wider text spacing of WCAG 1.4.12, nothing scrolls
   sideways and no text is cut off.
 """
-import http.server, json, re, shutil, socketserver, subprocess, sys, tempfile, threading
+import http.server, json, re, shutil, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 

@@ -22,6 +22,7 @@ HERO = {
     "map": "World map with a dot for each place the problems visit, from the Polynesian Triangle to Jaipur, and from the Atacama Desert to Paris",
 }
 ENTRY_TIPS = ["In a matrix, write 0 for a missing term. A row that stands for an equation may be multiplied by any nonzero number."]
+MAP_BOTTOM = 13  # how much of the southern edge the home-page map leaves out
 CONVERSIONS = ("1 Å = 10⁻¹⁰ m, so 1 Å³ = 10⁻²⁴ cm³ · 1 mmol = 10⁻³ mol · Avogadro constant 6.02214076 × 10²³ mol⁻¹ · 1 km³ = 10¹² L · 1 ha = 10,000 m²")
 
 COURSE_NOTE = ("The weekly topics follow the UCSC catalog description of Math 21, Linear Algebra (systems of linear equations, matrices, determinants, abstract vector spaces, "

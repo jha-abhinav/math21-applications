@@ -64,13 +64,13 @@ def _split_top(m, seps):
         if c == "{": depth += 1
         if c == "}": depth -= 1
         hit = next((sep for sep in seps if depth == 0 and m.startswith(sep, i) and cur and cur[-1] not in "({[^_" and not cur.endswith("\\")), None)
-        if hit and not (sep_is_letter := hit[0] == "\\" and i + len(hit) < len(m) and m[i + len(hit)].isalpha()):
+        if hit and not (hit[0] == "\\" and m[i + len(hit):i + len(hit) + 1].isalpha()):
             pieces.append(cur); cur = ""
         cur += c; i += 1
     pieces.append(cur)
     return [p for p in pieces if p]
 
-def math_chunks(m, limit=48):
+def math_chunks(m, limit=40):
     """Long inline formulas are split at relations (then at + and -) so that phones can wrap them."""
     if _visible(m) <= limit or "\\begin" in m:
         return [m]

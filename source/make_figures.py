@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Ellipse, Circle, Polygon, FancyArrowPatch, FancyBboxPatch, Rectangle, Wedge, Arc
+from matplotlib.patches import Ellipse, Circle, Polygon, FancyArrowPatch, FancyBboxPatch, Rectangle, Arc
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 
 OUT = Path(__file__).resolve().parents[1] / "dist" / "assets" / "figures"
