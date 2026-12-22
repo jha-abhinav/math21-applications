@@ -1,7 +1,5 @@
 """Small helpers so each week module reads like the worksheet it produces."""
 
-ULA = "https://understandinglinearalgebra.org/"
-
 
 def question(kind, prompt, expected, hints, **extra):
     return {"kind": kind, "prompt": prompt, "expected": expected, "hints": list(hints)} | extra
@@ -35,10 +33,10 @@ def choice(prompt, options, expected, hints):
 
 def step(title, scene, algebra, *questions, worked, picture=False, space=3.0):
     """One step of a problem. Say each thing once:
-    scene gives the idea in the language of the field, and algebra says what it looks like in the linear algebra (leave
-    it "" where the matrix plays no part). The page labels the two with the problem's views. The question gives the task and says where its data is, either
-    [[data]] (a link to the published values at the top of the problem) or "Step n"; worked gives the decisive steps.
-    Values from the top of the problem are not repeated in a step. picture=True offers the model figure for comparison here;
+    scene gives the idea in the language of the field, and algebra says what it is in the mathematics of the course (leave
+    it "" where that adds nothing). The page labels the two with the problem's views. The question gives the task and
+    says where its data is: [[data]] (a link to the published values at the top of the problem) or "Step n". worked gives
+    the decisive steps. Values from the top of the problem are not repeated in a step. picture=True offers the model figure for comparison here;
     space is the working room in cm left on the printed worksheet."""
     return {"title": title, "scene": scene, "algebra": algebra, "questions": list(questions),
             "worked": [worked] if isinstance(worked, str) else list(worked), "picture": picture, "space": space}

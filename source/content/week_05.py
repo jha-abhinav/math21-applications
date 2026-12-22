@@ -1,4 +1,5 @@
-from common import P, ULA, matrix, field, fields, choice, step
+from common import P, matrix, field, fields, choice, step
+from course import ULA
 
 WEEK = {
  "week": 5,

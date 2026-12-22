@@ -16,6 +16,7 @@ DATA = json.loads((ROOT / "workbook.json").read_text())
 SOURCES = DATA["sources"]
 sys.path.insert(0, str(HERE))
 from build import data_name  # noqa: E402
+from course import NUMBER, TITLE, REPO  # noqa: E402
 
 SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
            "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
@@ -45,7 +46,7 @@ PRE = r"""\documentclass[10.5pt]{article}
 \setlist{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize\sffamily The World in Rows and Columns · Math 21 · Week WEEKNO}\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\fancyfoot[L]{\footnotesize\sffamily TITLE · Math NUMBER · Week WEEKNO}\fancyfoot[R]{\footnotesize\sffamily\thepage}
 \newtcolorbox{panel}[1]{colback=light,colframe=teal,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,title={\sffamily\small #1},coltitle=white,fonttitle=\bfseries,breakable}
 \newtcolorbox{solbox}{colback=white,colframe=accent,boxrule=0.6pt,arc=2pt,left=5pt,right=5pt,breakable,title={\sffamily\small Solution},coltitle=white,colbacktitle=accent}
 \begin{document}
@@ -103,14 +104,14 @@ def steps_tex(p, solutions):
 
 def week_tex(w, solutions):
     n = w["week"]
-    t = PRE.replace("WEEKNO", str(n))
-    t += (r"{\sffamily\small\color{teal} UCSC MATH 21 · APPLICATION WORKSHEET · WEEK " + f"{n:02d}" + (" · SOLUTIONS" if solutions else "") + r"}\par" + "\n"
+    t = PRE.replace("TITLE · Math NUMBER · Week WEEKNO", f"{TITLE} · Math {NUMBER} · Week {n}")
+    t += (r"{\sffamily\small\color{teal} UCSC MATH " + f"{NUMBER} · APPLICATION WORKSHEET · WEEK {n:02d}" + (" · SOLUTIONS" if solutions else "") + r"}\par" + "\n"
           + r"{\LARGE\color{ink} " + tex(w["title"]) + r"}\par{\large\itshape " + tex(w["subtitle"]) + r"}\par\medskip" + "\n")
     t += r"\begin{panel}{The idea this week}" + tex(w["overview"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Skills this week}" + items(w["skills"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Key facts}" + items(w["formulas"]) + r"\end{panel}" + "\n"
     t += (r"\small Work each step on paper, then check it online at\\ "
-          r"\url{https://jha-abhinav.github.io/math21-applications/week-" + f"{n:02d}" + r".html}.\normalsize" + "\n")
+          r"\url{https://jha-abhinav.github.io/" + f"{REPO}/week-{n:02d}" + r".html}.\normalsize" + "\n")
     for i, p in enumerate(w["problems"], 1):
         t += r"\newpage" + "\n" + r"{\sffamily\small\color{teal} PROBLEM " + f"{i:02d}" + " · " + tex(p["region"]).upper() + " · " + tex(p["place"]) + r"}\par"
         t += r"{\Large\color{ink} " + tex(p["title"]) + r"}\par" + "\n" + tex(p["context"]) + "\n\n"

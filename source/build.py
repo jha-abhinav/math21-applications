@@ -13,9 +13,9 @@ DIST = ROOT / "dist"
 sys.path.insert(0, str(HERE / "content"))
 from sources import SOURCES, ACCESSED  # noqa: E402
 from common import numbered  # noqa: E402
+from course import NUMBER, TITLE, STORE  # noqa: E402
 
-TITLE = "The World in Rows and Columns"
-COURSE = "Math 21 / Application Worksheets"
+COURSE = f"Math {NUMBER} / Application Worksheets"
 DESIGNER = '<a href="https://abhinav_jha.codeberg.page/">Abhinav Jha</a>'
 DESC = f"{TITLE}: UCSC Math 21 (linear algebra) application worksheets with real data from around the world, answer checks, hints, and worked solutions."
 WEEKS = [import_module(f"week_{n:02d}").WEEK for n in range(2, 11)]
@@ -108,7 +108,7 @@ def version():
 
 def head(title):
     v = VER
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    return (f'<!doctype html><html lang="en" data-store="{STORE}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="{attr(DESC)}">'
             f'<title>{esc(title)}</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
             f'<link rel="stylesheet" href="assets/style.css?v={v}"><script src="assets/layout.js?v={v}"></script>'

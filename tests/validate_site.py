@@ -2,8 +2,10 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse, urljoin, unquote
-import json, re
+import json, re, sys
 ROOT = Path(__file__).resolve().parents[1]; DIST = ROOT / 'dist'
+sys.path.insert(0, str(ROOT / 'source' / 'content'))
+from course import REPO, STORE, SUBJECT  # noqa: E402
 assert not list(DIST.glob('browser-qa*.html')), 'Remove temporary QA pages'
 data = json.loads((ROOT / 'workbook.json').read_text())  # full content; the site ships a slim copy
 raw = (DIST / 'assets/workbook.js').read_text(); slim = json.loads(re.sub(r';\s*$', '', re.sub(r'^window\.WORKBOOK=', '', raw)))
@@ -52,7 +54,7 @@ for p in problems:
         assert not unshown(p, s), (s['id'], 'needs numbers that are neither published values nor results of an earlier step', unshown(p, s))
         asked = text(s) + ' '.join(q['prompt'] for q in p['questions'] if q['id'] in s['checks'])
         assert s is p['steps'][0] or '[[data]]' in asked or re.search(r'Steps? \d', asked) or not unshown(p, s, alone=True), (s['id'], 'does not say where its data is')
-    assert any(s['algebra'] for s in p['steps']), (p['id'], 'no step shows the linear algebra')
+    assert any(s['algebra'] for s in p['steps']), (p['id'], f'no step shows the {SUBJECT}')
     assert any(re.search(r'\bwhy\b', q['prompt'], re.I) for q in p['questions']), (p['id'], 'ask at least one why')
     assert p['closing'] and words(p['closing']) <= 60, p['id']
     for q in p['questions']:  # a row with one nonzero entry matches every other such row, so it cannot be compared up to a multiple
@@ -98,8 +100,8 @@ for filename, page in pages.items():
         resolved = (DIST / unquote(parsed.path or filename)).resolve()
         assert resolved.is_relative_to(DIST.resolve()), (filename, 'link escapes site', link)
         assert resolved.is_file(), (filename, 'missing file', link)
-        hosted = urljoin('https://example.github.io/math21-applications/' + filename, link)
-        assert urlparse(hosted).path.startswith('/math21-applications/'), (filename, 'project subpath', link)
+        hosted = urljoin(f'https://example.github.io/{REPO}/' + filename, link)
+        assert urlparse(hosted).path.startswith(f'/{REPO}/'), (filename, 'project subpath', link)
         if parsed.fragment and resolved.suffix == '.html':
             assert unquote(parsed.fragment) in pages[resolved.name].ids, (filename, 'missing anchor', link)
         links += 1
@@ -123,5 +125,5 @@ for name, size in manifest['files'].items(): assert (MJ / name).is_file() and (M
 config = (DIST / 'assets/mathjax-config.js').read_text()
 for component in re.findall(r"'((?:input|output)/[\w-]+)'", config): assert (MJ / (component + '.js')).is_file(), ('MathJax component', component)
 assert not re.search(r'https?:|//[a-z]', config), 'MathJax must stay self-hosted'
-assert 'math21-rows-columns-v1' in (DIST / 'assets/app.js').read_text(), 'storage key must differ from the Math 23B site (same github.io origin)'
+assert all(f'data-store="{STORE}"' in (DIST / name).read_text() for name in pages), 'every page names where its answers are kept'
 print(f"PASS: 12 pages, 27 problems, 27 photos, {len(questions)} answer checks, 18 PDF downloads, {len(data['sources'])} CSV datasets, {links} local links/assets, and GitHub project-subpath compatibility.")

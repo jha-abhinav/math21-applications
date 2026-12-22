@@ -3,7 +3,7 @@
 const data=window.WORKBOOK;if(!data)return;
 const questions=new Map(),weeks=new Map();
 for(const w of data.weeks){weeks.set(w.week,w);for(const p of w.problems)for(const q of p.questions)questions.set(q.id,q);}
-const key='math21-rows-columns-v1',sections=['answers','hints'];let state={answers:{},hints:{}};
+const key=document.documentElement.dataset.store,sections=['answers','hints'];let state={answers:{},hints:{}};
 const copy=value=>JSON.parse(JSON.stringify(value)),isMap=value=>value&&typeof value==='object'&&!Array.isArray(value);
 try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(isMap(saved))for(const k of sections)if(isMap(saved[k]))state[k]=saved[k];}catch(e){}
 let baseline=copy(state);
