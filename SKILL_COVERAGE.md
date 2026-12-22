@@ -78,7 +78,7 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Compute dot products, lengths, and orthogonal projections onto a line and onto a subspace with an orthogonal basis | p2 (a)(b)(c) |
-| Set up and solve the normal equations $A^TA\hat{\mathbf x}=A^T\mathbf b$ for a least-squares fit, and interpret the residuals | p1 (a)(b), p3 (b)(c) |
-| Fit lines and other linear models to real data, including after a change of variables such as logarithms | p1 (a)(b)(c) |
-| Recognize when $A^TA$ is not invertible, describe the non-uniqueness, and fix it with a constraint | p3 (a)(b) |
+| Project a vector onto a line, and onto a subspace with an orthogonal basis | p2 steps 1 and 2 |
+| Set up and solve the normal equations for a model with unknown coefficients | p1 steps 2 to 4; p3 steps 3 and 4 |
+| Interpret residuals, and say what a model misses | p1 step 5; p2 step 4; p3 step 5 |
+| Recognize when a least-squares solution is not unique, and choose one | p3 steps 2 and 5 |

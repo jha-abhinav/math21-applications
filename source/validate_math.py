@@ -476,26 +476,49 @@ apl = [Q(579, 10), Q(1082, 10), Q(1496, 10), Q(228), Q(7785, 10), Q(1432)]
 Tpl = [Q(88), Q(2247, 10), Q(3652, 10), Q(687), Q(4331), Q(10747)]
 Ak = Matrix([[log(a_)/log(10), 1] for a_ in apl]); yk = Matrix([log(T_)/log(10) for T_ in Tpl])
 coef = (Ak.T*Ak).solve(Ak.T*yk)
-D["w10-p1-a"] = coef[0]
-D["w10-p1-b"] = coef[1]
-D["w10-p1-c"] = 10**(coef[0]*log(Q(2867))/log(10) + coef[1])
-assert abs(N(coef[0]) - 1.5) < 0.01 and abs(N(D["w10-p1-c"])/30589 - 1) < 0.01
+known["w10-p1-a"] = coef[0]
+known["w10-p1-b"] = coef[1]
+known["w10-p1-c"] = 10**(coef[0]*log(Q(2867))/log(10) + coef[1])
+assert abs(N(coef[0]) - 1.5) < 0.01 and abs(N(known["w10-p1-c"])/30589 - 1) < 0.01
 yh = [Q(165, 10), Q(171, 10), Q(195, 10), Q(23), Q(263, 10), Q(283, 10), Q(289, 10), Q(287, 10), Q(279, 10), Q(257, 10), Q(222, 10), Q(182, 10)]
 cvec = Matrix([cos(2*pi*k_/12) for k_ in range(12)]); svec = Matrix([sin(2*pi*k_/12) for k_ in range(12)]); yv = Matrix(yh)
 assert simplify(cvec.dot(svec)) == 0 and simplify(cvec.dot(cvec)) == 6
 a1 = yv.dot(cvec)/cvec.dot(cvec); b1 = yv.dot(svec)/svec.dot(svec)
-D["w10-p2-a"] = a1
-D["w10-p2-b"] = sqrt(a1**2 + b1**2)
+known["w10-p2-a"] = a1
+known["w10-p2-b"] = sqrt(a1**2 + b1**2)
 th0 = atan2(b1, a1)
-D["w10-p2-c"] = (th0 if N(th0) >= 0 else th0 + 2*pi)*12/(2*pi)
+known["w10-p2-c"] = (th0 if N(th0) >= 0 else th0 + 2*pi)*12/(2*pi)
 Amas = Matrix([[1, 0, 0, -1], [0, -1, 1, 0], [0, 1, 0, -1], [1, 0, -1, 0], [1, -1, 0, 0], [0, 0, 1, -1]])
 bmas = Matrix([1 - 2, 0 - 0, 2 - 0, 2 - 0, 2 - 0, 2 - 1])
-D["w10-p3-a"] = (Amas.T*Amas).rank()
+known["w10-p3-a"] = (Amas.T*Amas).rank()
 aug = (Amas.T*Amas).col_join(ones(1, 4)); rhs = (Amas.T*bmas).col_join(Matrix([0]))
 rat = (aug.T*aug).solve(aug.T*rhs)
 assert Amas.T*Amas*rat == Amas.T*bmas and sum(rat) == 0
-D["w10-p3-b"] = rat[0]
-D["w10-p3-c"] = bmas[0] - (Amas*rat)[0]
+known["w10-p3-b"] = rat[0]
+known["w10-p3-c"] = bmas[0] - (Amas*rat)[0]
+# -- steps, week 10
+xm = [log(Q(228))/log(10), log(Q(687))/log(10)]; D["w10-p1-s1"] = xm; assert np_ok([2.358, 2.837], [N(v) for v in xm], 5e-4)
+D["w10-p1-s2"] = 2
+ATA = Ak.T*Ak; ATy = Ak.T*yk; ne = Matrix([[Q("35.85465"), Q("14.37697"), Q("43.71071")], [Q("14.37697"), 6, Q("17.36345")]])
+assert max(abs(N(v)) for v in ne - Matrix.hstack(ATA, ATy)) < 5e-6
+D["w10-p1-s3"] = ne
+mc10 = ne[:, :2].solve(ne[:, 2]); assert abs(N(mc10[0] - coef[0])) < 5e-5 and abs(N(mc10[1] - coef[1])) < 1e-4
+D["w10-p1-s4"] = list(mc10)
+D["w10-p1-s5"] = [10**(mc10[0]*log(Q(2867))/log(10) + mc10[1])]; assert abs(N(D["w10-p1-s5"][0])/30589 - 1) < 0.005
+onev = ones(12, 1); a0 = yv.dot(onev)/12
+assert simplify(cvec.dot(onev)) == 0 and simplify(svec.dot(onev)) == 0 and simplify(svec.dot(svec)) == 6
+D["w10-p2-s1"] = [a0]; D["w10-p2-s2a"] = [a1, b1]; D["w10-p2-s2b"] = 1
+D["w10-p2-s3"] = [known["w10-p2-b"], known["w10-p2-c"]]
+fit10 = a0*onev + a1*cvec + b1*svec; res10 = [N(v) for v in yv - fit10]; assert max(range(12), key=lambda k_: abs(res10[k_])) == 9
+D["w10-p2-s4a"] = [fit10[9], yv[9] - fit10[9]]; D["w10-p2-s4b"] = 2
+A10 = Matrix([[1, 0, 0, -1], [0, -1, 1, 0], [0, 1, 0, -1], [1, 0, -1, 0], [-1, 1, 0, 0], [0, 0, -1, 1]]); b10 = Matrix([1-2, 0-0, 2-0, 2-0, 0-2, 1-2])
+D["w10-p3-s1"] = Matrix.hstack(A10, b10); assert Matrix.hstack(A10, b10).rank() == 4
+D["w10-p3-s2a"] = [A10.rank()]; D["w10-p3-s2b"] = 1
+D["w10-p3-s3"] = (A10.T*b10).T; assert A10.T*A10 == 4*eye(4) - ones(4, 4)
+D["w10-p3-s4"] = list(rat); assert A10.T*A10*rat == A10.T*b10
+pred = rat[0] - rat[3]; D["w10-p3-s5a"] = [pred, -1 - pred]; D["w10-p3-s5b"] = 2
+assert max(abs(v) for v in list(b10 - A10*rat)[1:]) < Q(9, 4)
+# -- end steps
 
 def as_number(expr):
     e = str(expr).replace("^", "**")
@@ -582,7 +605,7 @@ def prose_checks():
     yh_ = np.array([float(v) for v in yh]); kk_ = np.arange(12)
     fit = yh_.mean() + float(N(a1))*np.cos(2*np.pi*kk_/12) + float(N(b1))*np.sin(2*np.pi*kk_/12); rs = yh_ - fit
     assert abs(yh_.sum() - 282.3) < 1e-9 and abs(np.linalg.norm(rs) - 2.24) < 0.005 and int(np.argmax(rs)) == 9 and int(np.argmin(rs)) == 6
-    assert abs(yh_.mean() - float(N(D["w10-p2-b"])) - 17.17) < 0.01 and abs(yh_.mean() + float(N(D["w10-p2-b"])) - 29.88) < 0.01
+    assert abs(yh_.mean() - float(N(known["w10-p2-b"])) - 17.17) < 0.01 and abs(yh_.mean() + float(N(known["w10-p2-b"])) - 29.88) < 0.01
     # W10-P2: adding the half-year harmonic cuts the residual length to 0.53
     B2 = np.column_stack([np.ones(12), np.cos(2*np.pi*kk_/12), np.sin(2*np.pi*kk_/12), np.cos(4*np.pi*kk_/12), np.sin(4*np.pi*kk_/12)])
     assert abs(np.linalg.norm(yh_ - B2 @ np.linalg.lstsq(B2, yh_, rcond=None)[0]) - 0.53) < 0.005
