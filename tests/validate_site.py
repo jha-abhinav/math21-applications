@@ -15,12 +15,26 @@ for w in data['weeks']:
     assert {k for p in w['problems'] for k in p['sources']} == set(w['sources']), ('week source list', w['week'])
 problems = [p for w in data['weeks'] for p in w['problems']]
 questions = [q for p in problems for q in p['questions']]
-assert len(problems) == 27 and len(questions) == 81 and len({q['id'] for q in questions}) == 81
-assert all(len(q['hints']) == 2 for q in questions)
+assert len(problems) == 27 and len({q['id'] for q in questions}) == len(questions)
+assert all(1 <= len(q['hints']) <= 2 if 'steps' in p else len(q['hints']) == 2 for p in problems for q in p['questions'])
 for p in problems:
-    assert all(p['modelSpec'].get(k) for k in ('data', 'assume', 'model')), (p['id'], 'model panel')
-    assert 3 <= len(p['work']) <= 6, (p['id'], 'checklist length')
-    assert p['solution'] and p['reflection'] and p['discussionSolution'] and p['model'], p['id']
+    if 'steps' in p:  # one line of reasoning: every paragraph of paper work is followed by its own check
+        assert p['modelSpec'].get('data') and p['modelSpec'].get('assume'), (p['id'], 'starting values')
+        assert 'model' not in p['modelSpec'], (p['id'], 'the model is what the first step asks for; do not print it above')
+        assert 'work' not in p and 'reflection' not in p, (p['id'], 'paper work belongs in a checked step')
+        assert [c for s in p['steps'] for c in s['checks']] == [q['id'] for q in p['questions']], (p['id'], 'checks out of order')
+        assert sum(s['picture'] for s in p['steps']) == 1, (p['id'], 'the figure belongs to exactly one step')
+        for s in p['steps']:
+            assert s['checks'] and s['worked'] and s['title'], (s['id'], 'needs a check and a worked version')
+            n_words = len(re.sub(r'\$[^$]*\$', 'x', s['text']).split()); assert 40 <= n_words <= 150, (s['id'], 'paragraph words', n_words)
+        assert p['closing'] and p['model'], p['id']
+        for q in p['questions']:  # a row with one nonzero entry matches every other such row, so it cannot be compared up to a multiple
+            if q['kind'] == 'matrix' and q['compare'] == 'rows':
+                assert all(row[-1] in ('0',) or any(x != '0' for x in row[:-1]) for row in q['expected']), (q['id'], 'compare entries instead')
+    else:
+        assert all(p['modelSpec'].get(k) for k in ('data', 'assume', 'model')), (p['id'], 'model panel')
+        assert 3 <= len(p['work']) <= 6, (p['id'], 'checklist length')
+        assert p['solution'] and p['reflection'] and p['discussionSolution'] and p['model'], p['id']
     assert (DIST / 'assets/figures' / (p['figure']['file'] + '.svg')).is_file() and p['figure']['alt'], (p['id'], 'figure')
     ph = p.get('photo') or {}
     assert all(ph.get(k) for k in ('file', 'alt', 'credit', 'license', 'page')) and 'licenseUrl' in ph, (p['id'], 'photo metadata')
@@ -70,7 +84,8 @@ for filename, page in pages.items():
 for week in data['weeks']:
     n = week['week']; page = pages[f'week-{n:02d}.html']
     assert page.forms == [q['id'] for p in week['problems'] for q in p['questions']]
-    assert len(page.solutions) == 3 and page.discussions == 3
+    want = [i for p in week['problems'] for i in ([s['id'] for s in p['steps']] if 'steps' in p else [p['id']])]
+    assert page.solutions == want and page.discussions == sum('steps' not in p for p in week['problems']), (n, 'solutions')
     html = (DIST / f'week-{n:02d}.html').read_text(encoding='utf-8')
     assert 'class="week-idea"' in html and 'Key facts' in html, (n, 'week overview')
     assert html.count('class="problem-photo"') == 3, (n, 'problem photos')
@@ -90,4 +105,4 @@ assert not re.search(r'https?:|//[a-z]', config), 'MathJax must stay self-hosted
 ML = DIST / 'assets/vendor/mathlive'
 assert (ML / 'mathlive.min.js').is_file() and (ML / 'LICENSE.txt').is_file() and len(list((ML / 'fonts').glob('*.woff2'))) >= 19, 'MathLive bundle'
 assert 'math21-rows-columns-v1' in (DIST / 'assets/app.js').read_text(), 'storage key must differ from the Math 23B site (same github.io origin)'
-print(f"PASS: 12 pages, 27 problems, 27 photos, 81 forms, 27 discussions, 18 PDF downloads, {len(data['sources'])} CSV datasets, {links} local links/assets, and GitHub project-subpath compatibility.")
+print(f"PASS: 12 pages, 27 problems, 27 photos, {len(questions)} answer checks, 18 PDF downloads, {len(data['sources'])} CSV datasets, {links} local links/assets, and GitHub project-subpath compatibility.")
