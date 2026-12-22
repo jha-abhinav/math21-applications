@@ -1,8 +1,8 @@
 # The World in Rows and Columns — Math 21 application worksheets website
 
-Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax and MathLive keep their own licenses (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
+Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax keeps its own license (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
 
-A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–10: 27 problems, 100 answer checks, hints for every check, complete solutions, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
+A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–10: 27 problems in steps, 174 answer checks, hints for every check, every step worked out, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
 
 | Week | Topic | Problems |
 |---|---|---|
@@ -28,18 +28,31 @@ Open [the website](dist/index.html) in a browser, or serve it so progress is sha
 python3 serve.py --open
 ```
 
-## Two problem formats during the transition
+## How a problem is written
 
-Week 2 is written in **steps**; Weeks 3–10 still use the first format (a paper checklist, then parts a, b, c).
+A problem is one line of reasoning in four to six steps. Each step gives one idea, first as the field sees it and then in linear algebra. Boxes that check that same work follow at once, and then the step worked out. Nothing is asked for on paper that the page cannot check. Published values are stated once, at the top of the problem, and each question says where its data is: the published values or an earlier step. The model figure is offered for comparison only after the step that derives it. [`source/WRITING_GUIDE.md`](source/WRITING_GUIDE.md) gives the rules for the prose, and `tests/validate_site.py` enforces the ones a script can check.
 
-A problem in steps is one line of reasoning. Each step gives one idea, first as the field sees it and then as linear algebra, followed at once by boxes that check the work and by the same step worked out. [`source/WRITING_GUIDE.md`](source/WRITING_GUIDE.md) gives the rules for the prose. Nothing is asked for on paper that the page cannot check, so there is no separate checklist or notes box. Published values are stated once, at the top of the problem, and each question says where its data is: the published values or an earlier step. The model figure is offered for comparison only after the step that derives it. Write such a problem with `step(...)`, `matrix(...)`, `fields(...)`, and `choice(...)` from `source/content/common.py`; `source/content/week_02.py` is the worked example. `tests/validate_site.py` enforces the format.
+Write a problem with `step(...)` and three kinds of question from `source/content/common.py`; any week module is an example.
 
-- `matrix(..., compare="rows")` accepts any nonzero multiple of a row, for steps that turn equations into a matrix. Leave `compare` out when the entries themselves matter, as after a row operation.
-- `field(..., variable="c", at=[0, 50, 100])` asks for a formula in `c` and compares it at those values.
+- `matrix(...)` is a grid of boxes. `compare="rows"` accepts any nonzero multiple of a row, for steps that turn equations into a matrix; leave it out when the entries themselves matter, as after a row operation.
+- `fields(...)` is one or more boxes with units. `field(..., at=points(x=[1, 2], y=[0, 3]))` asks for a formula in those letters and compares it at those values.
+- `choice(...)` is for a “why” or a comparison.
+
+What belongs to this course alone (names, home page, readings, notes) is in `source/content/course.py`. The generators, scripts, styles, and tests are the same files in the Math 21 and Math 22 repositories: change them in one, then copy them to the other.
 
 ## Student tools
 
-The answer checker, hints, solutions, and local progress work exactly as in the Math 23B site. Progress is stored under its own key (`math21-rows-columns-v1`), so sibling sites do not overwrite each other on the same `github.io` origin. A few answers are checked to a stated precision (one or three decimal places, the nearest whole number, or the nearest hundred); each such box says so. Multiple-choice parts are graded by the option chosen.
+Progress is stored under its own key (`math21-rows-columns-v1`), so sibling sites do not overwrite each other on the same `github.io` origin. A few answers are checked to a stated precision (one or three decimal places, the nearest whole number, or the nearest hundred); each such box says so. Multiple-choice parts are graded by the option chosen.
+
+## Accessibility
+
+The site is built to WCAG 2.1, Level AA, the standard in the rule on web accessibility under Title II of the ADA. The [Accessibility](dist/accessibility.html) page tells students what that means for them.
+
+- `tests/browser_check.py` opens every page in Chrome, reveals every hint and worked step, answers every question, and runs axe-core (WCAG 2.1 A and AA, and its best practices). It also requires MathML in every formula, a distinct spoken name for every answer box, and no sideways scrolling at 320 px or with the text spacing of WCAG 1.4.12.
+- `spoken()` in `source/build.py` turns the short formulas in headings, options, and labels into words. Add a word to its table if a new label uses a new symbol; the browser check fails on names that still contain TeX.
+- In a figure, keep the colors at the top of `source/make_figures.py`, which have at least 4.5:1 contrast on white, and give lines that differ in color different dashes or a label. Every figure and photograph needs `alt` text that says what it shows.
+- The PDFs have a title and a language but no tags, because XeLaTeX cannot write them. The web pages hold the same work and are the version to give a student who uses a screen reader.
+- A script cannot judge everything. Before a term starts, have someone use a page with a screen reader (NVDA or VoiceOver).
 
 ## Source and rebuild
 
@@ -58,7 +71,7 @@ python3 tests/check_figures.py      # render every figure in memory; check label
 python3 source/make_map.py          # home-page map (needs pyshp and the Natural Earth file bundled with geopandas 0.14)
 python3 source/build.py             # workbook.json, dist/ pages, CSVs, DATA_SOURCES.md, SKILL_COVERAGE.md
 python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX (add week numbers to build only those)
-python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_math_check.py
+python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_check.py
 ```
 
 Requirements for rebuilding: Python 3 with SymPy, NumPy, Matplotlib, and pyshp; XeLaTeX with fontspec, tcolorbox, enumitem, booktabs, xurl; DejaVu fonts; Node.js; Chrome or Chromium for the browser check. The finished site needs none of these.
@@ -73,4 +86,4 @@ Each problem card carries one photograph of its place or subject above the probl
 
 ## Not included (compared with the Math 23B site)
 
-YouTube video cards, picture hints, and whiteboard-kit images were not made for this version. The code paths for videos are still in `app.js`, and the playbook explains how to add them.
+YouTube video cards, picture hints, and whiteboard-kit images were not made for this version. The playbook explains how to make them.
