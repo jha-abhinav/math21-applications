@@ -27,7 +27,7 @@ def unshown(p, s, alone=False):
     earlier = [t for e in p['steps'][:p['steps'].index(s)] for t in [text(e), *e['worked']]]
     before = [] if alone else [*p['modelSpec']['data'], *p['modelSpec']['assume'], *earlier]
     shown = numbers(' '.join([*before, text(s), *(q['prompt'] for q in checks)]))
-    shown |= {x / 100 for x in shown} | {100.0, 1000.0, 180.0}  # percentages, unit conversions, degrees
+    shown |= {x / 100 for x in shown} | {24.0, 100.0, 1000.0, 180.0}  # hours, percentages, unit conversions, degrees
     if any('_{' in t for t in [text(s), *earlier]): shown |= {1.0, 2.0}  # atoms per molecule, read from a formula such as CO2
     formulas = [e for q in checks if q['kind'] in ('number', 'fields') for e in ([q['expected']] if q['kind'] == 'number' else [f['expected'] for f in q['fields']])]
     formulas += [e for q in checks if q['kind'] == 'matrix' for row in q['expected'] for e in row]

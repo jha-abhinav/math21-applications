@@ -314,11 +314,11 @@ D["w06-p3-s5"] = 2
 Hm = [[1, 0, 1, 0, 1, 0, 1], [0, 1, 1, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1, 1]]
 code = [w for w in itertools.product([0, 1], repeat=7) if all(sum(a*b for a, b in zip(row, w)) % 2 == 0 for row in Hm)]
 assert (0, 1, 1, 1, 1, 0, 0) in code
-D["w07-p1-c"] = len(code)
-D["w07-p1-a"] = 7 - int(math.log2(len(code)))
+known["w07-p1-c"] = len(code)
+known["w07-p1-a"] = 7 - int(math.log2(len(code)))
 recv = (0, 1, 1, 1, 1, 1, 0)
 syn = [sum(a*b for a, b in zip(row, recv)) % 2 for row in Hm]
-D["w07-p1-b"] = syn[0] + 2*syn[1] + 4*syn[2]
+known["w07-p1-b"] = syn[0] + 2*syn[1] + 4*syn[2]
 speeds = [28.984104, 30.0, 28.43973, 15.041069, 13.943035, 14.958931]
 import random
 random.seed(7)
@@ -327,19 +327,41 @@ import numpy as np
 Fm = np.array([[f(math.radians(w*t_)) for w in speeds for f in (math.cos, math.sin)] for t_ in ts])
 sv = np.linalg.svd(Fm, compute_uv=False)
 assert sv[-1] / sv[0] > 1e-3  # well separated from rank deficiency
-D["w07-p2-a"] = int(np.linalg.matrix_rank(Fm))
-D["w07-p2-b"] = Q(491, 1000)*cos(Q(3094, 10)*deg)
+known["w07-p2-a"] = int(np.linalg.matrix_rank(Fm))
+known["w07-p2-b"] = Q(491, 1000)*cos(Q(3094, 10)*deg)
 def tide(t_): return Q(491, 1000)*cos((Q(28984104, 10**6)*t_ - Q(3094, 10))*deg) + Q(366, 1000)*cos((Q(15041069, 10**6)*t_ - Q(993, 10))*deg)
-D["w07-p2-c"] = tide(12)
+known["w07-p2-c"] = tide(12)
 Ncl = Matrix([[0, 1, 1, -1], [-2, 0, 0, 1], [1, -1, 0, 0], [0, 1, -1, 0]])
 nv = Ncl.nullspace(); assert len(nv) == 1; nv = nv[0] / nv[0][0]
-D["w07-p3-a"] = nv[3]
+known["w07-p3-a"] = nv[3]
 Nfull = Ncl.col_join(Matrix([[0, 0, 0, -1], [0, 0, 1, 1]]))
 net = Nfull*nv
 assert list(net[:4]) == [0, 0, 0, 0] and net[4] == -2 and net[5] == 3
-D["w07-p3-b"] = net[5] / (-net[4])
-D["w07-p3-c"] = Ncl.rank()
+known["w07-p3-b"] = net[5] / (-net[4])
+known["w07-p3-c"] = Ncl.rank()
 assert Matrix([[1, 1, 2, 1, 0, 0]])*Nfull == zeros(1, 4) and Matrix([[0, 1, 2, 2, 3, 2]])*Nfull == zeros(1, 4)
+# -- steps, week 7
+D["w07-p1-s1"] = Matrix(Hm)
+D["w07-p1-s2"] = [known["w07-p1-a"], 7 - known["w07-p1-a"], known["w07-p1-c"]]
+cols7 = list(zip(*Hm)); assert len(set(cols7)) == 7 and (0, 0, 0) not in cols7
+D["w07-p1-s3"] = 1; assert (0, 1, 1, 1, 1, 0, 0) in code
+D["w07-p1-s4a"] = Matrix([syn]); D["w07-p1-s4b"] = [cols7.index(tuple(syn)) + 1]; assert known["w07-p1-b"] == D["w07-p1-s4b"][0]
+plus = lambda a, b: tuple((i + j) % 2 for i, j in zip(a, b))
+D["w07-p1-s5"] = [cols7.index(plus(cols7[0], cols7[1])) + 1]
+assert all(plus(a, b) in set(cols7) - {a, b} for a, b in itertools.combinations(cols7, 2))
+gM, gK = Q(3094, 10)*deg, Q(993, 10)*deg
+D["w07-p2-s1"] = Matrix([[Q(491, 1000)*cos(gM), Q(491, 1000)*sin(gM), Q(366, 1000)*cos(gK), Q(366, 1000)*sin(gK)]])
+D["w07-p2-s2a"] = 1; D["w07-p2-s2b"] = [known["w07-p2-a"]]
+m12 = Q(491, 1000)*cos((Q(28984104, 10**6)*12 - Q(3094, 10))*deg)
+D["w07-p2-s3"] = [m12, known["w07-p2-c"] - m12, known["w07-p2-c"]]
+assert np_ok([38.4, 81.2], [28.984104*12 - 309.4, 15.041069*12 - 99.3], 0.05)
+D["w07-p2-s4a"] = [360/(30 - Q(28984104, 10**6))/24]; D["w07-p2-s4b"] = 2
+D["w07-p3-s1"] = Ncl
+D["w07-p3-s2"] = nv.T
+D["w07-p3-s3a"] = [net[4], net[5]]; D["w07-p3-s3b"] = 2
+D["w07-p3-s4a"] = [Ncl.rank()]; D["w07-p3-s4b"] = 1
+assert Matrix([[1, 1, 2, 1]])*Ncl == zeros(1, 4) and Ncl[:3, :].rank() == 3
+# -- end steps
 
 # ---------------------------------------------------------------- Week 8
 kk, mo, mc_ = symbols("k m_O m_C", positive=True)

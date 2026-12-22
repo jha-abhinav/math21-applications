@@ -51,10 +51,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Decide whether a set is a subspace, and find bases for the null space and column space of a matrix | p1 (c), p3 (a); p1 and p3 checklists |
-| Use the rank theorem, $\operatorname{rank}A+\dim\operatorname{Nul}A=n$, to count free parameters | p1 (a)(c), p3 (c) |
-| Find coordinates of a vector relative to a basis, including in spaces of functions | p2 (a)(b)(c) |
-| Interpret null spaces and column spaces in applications: codewords, cycles, and conservation laws | p1 (b), p3 (b); p3 checklist (conservation) |
+| Find a basis and the dimension of a null space and of a column space | p1 steps 1 and 2; p3 step 2 |
+| Use the rank theorem to count free choices | p1 step 2; p2 step 2; p3 step 4 |
+| Find the coordinates of a vector in a basis, including when the vectors are functions | p2 steps 1 to 3 |
+| Read a null space as a code, a cycle, or a conservation law | p1 steps 3 to 5; p3 steps 2 to 4 |
 
 ## Week 8: Molecules, turtles, and Viking crystals
 
