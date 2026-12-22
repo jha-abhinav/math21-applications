@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draw one model figure per problem from the model equations (Matplotlib, SVG)."""
-import sys
+import os, sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -694,8 +695,17 @@ def _():
     ax.set_xlim(-2.5, 2.5); ax.set_ylim(-2.15, 2.05); ax.set_aspect("equal"); ax.axis("off")
     save(f, "w10-p3")
 
+def _draw(name):
+    FIGS[name]()
+    return name
+
 if __name__ == "__main__":
     names = sys.argv[1:] or sorted(FIGS)
-    for n in names:
-        FIGS[n]()
+    workers = min(len(names), os.cpu_count() or 1, 8)
+    if workers > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(_draw, names))
+    else:
+        for n in names:
+            _draw(n)
     print(f"Drew {len(names)} figures into {OUT}")
