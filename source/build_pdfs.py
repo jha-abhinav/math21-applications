@@ -15,7 +15,7 @@ PNG = HERE / "figures_png"
 DATA = json.loads((ROOT / "workbook.json").read_text())
 SOURCES = DATA["sources"]
 sys.path.insert(0, str(HERE))
-from build import numeric, fmt  # noqa: E402
+from build import numeric, fmt, data_name  # noqa: E402
 
 SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
            "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
@@ -26,7 +26,7 @@ def tex(s):
         if part.startswith("$") and part.endswith("$") and len(part) > 1:
             out.append(part)
         else:
-            out.append("".join(SPECIAL.get(c, c) for c in part).replace("[[data]]", r"published values"))
+            out.append("".join(SPECIAL.get(c, c) for c in part))
             out[-1] = re.sub(r"\*([^*]+)\*", r"\\emph{\1}", out[-1])
     return "".join(out)
 
@@ -81,7 +81,7 @@ def blank(q):
         return matrix_blank(q)
     if q["kind"] == "fields":
         sep = r"\par\medskip " if any("variable" in f for f in q["fields"]) else r"\hspace{2em} "  # formulas get a line each
-        return r"\par\smallskip " + sep.join(r"\mbox{" + tex(f["lead"]) + "~" + (r"\underline{\hspace{6cm}}" if "variable" in f else BLANK) + "~" + tex(f["units"]) + "}" for f in q["fields"]) + r"\par" + "\n"
+        return r"\par\smallskip{\raggedright " + sep.join(r"\mbox{" + tex(f["lead"]) + "~" + (r"\underline{\hspace{6cm}}" if "variable" in f else BLANK) + "~" + tex(f["units"]) + "}" for f in q["fields"]) + r"\par}" + "\n"
     return r"\par\smallskip Answer: " + BLANK + "~" + tex(q["units"]) + r"\par" + "\n"
 
 def picture(p):
@@ -96,7 +96,7 @@ def step_tex(p, s):
 def steps_tex(p, solutions):
     """The same order as the website: paragraph, room to work, boxes for the result; then the step worked out (solutions only)."""
     ms, checks = p["modelSpec"], {q["id"]: q for q in p["questions"]}
-    t = (r"\begin{panel}{What we start from}\textbf{Published values}" + items(ms["data"]) + r"\textbf{Assumptions}" + items(ms["assume"])
+    t = (r"\begin{panel}{What we start from}\textbf{" + tex(data_name(p).capitalize()) + "}" + items(ms["data"]) + r"\textbf{Assumptions}" + items(ms["assume"])
          + r"{\footnotesize Sources: " + tex("; ".join(SOURCES[k]["title"] for k in p["sources"])) + r"}\end{panel}" + "\n")
     for i, s in enumerate(p["steps"], 1):
         t += r"\par\bigskip\needspace{7cm}{\sffamily\small\color{teal} STEP " + str(i) + r"}\quad{\large\color{ink} " + tex(s["title"]) + r"}\par\smallskip " + step_tex(p, s) + "\n"
@@ -107,7 +107,8 @@ def steps_tex(p, solutions):
             t += r"\par\smallskip\needspace{2.5cm}\textbf{" + (f"({q['label']}) " if q["label"] else "") + tex(q["prompt"]) + "}" + blank(q)
         if solutions:
             t += r"\begin{solbox}" + r"\par ".join(tex(x) for x in s["worked"]) + r"\end{solbox}" + "\n" + (picture(p) if s["picture"] else "")
-    return t + r"\par\bigskip{\large\color{ink} What you have found}\par\smallskip " + tex(p["closing"]) + "\n"
+    t += r"\par\bigskip{\large\color{ink} What you have found}\par\smallskip " + tex(p["closing"]) + "\n"
+    return t.replace("[[data]]", data_name(p))
 
 def week_tex(w, solutions):
     n = w["week"]
@@ -173,10 +174,11 @@ def compile_one(args):
                 (HERE / "pdf_build_error.log").write_text(r.stdout[-6000:])
                 return name, "LaTeX error (see source/pdf_build_error.log)"
         log = (Path(tmp) / f"{name}.log").read_text(errors="ignore")
-        bad = [m for m in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\)", log) if float(m) > 1.0]
+        lines = src.read_text().split("\n")
+        bad = [lines[int(n) - 1][:90] for w_, n in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\)[^\n]*?lines? (\d+)", log) if float(w_) > 1.0]
         missing = re.findall(r"Missing character: There is no (.) ", log)
         shutil.copy(Path(tmp) / f"{name}.pdf", OUT / f"{name}.pdf")
-        problems = (f"{len(bad)} overfull boxes " if bad else "") + (f"missing glyphs {sorted(set(missing))}" if missing else "")
+        problems = (f"overfull: {bad} " if bad else "") + (f"missing glyphs {sorted(set(missing))}" if missing else "")
         return name, problems
 
 def main():

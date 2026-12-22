@@ -18,13 +18,15 @@ def text(step):
 def words(text):
     return len(re.sub(r'\$[^$]*\$', 'x', text).split())
 def numbers(text):
-    return {float(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', text.replace('{,}', ''))}
-def unshown(p, s):
-    """Numbers a stored answer is computed from that the student has not met: not published at the top of the problem, not in this step, not in an earlier one."""
+    return {float(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', re.sub(r'(?<=\d)(\{,\}|,)(?=\d{3})', '', text))}
+def unshown(p, s, alone=False):
+    """Numbers a stored answer is computed from that the student has not met: not published at the top of the problem, not in
+    this step, not in an earlier one. With alone=True, only the step itself counts."""
     checks = [q for q in p['questions'] if q['id'] in s['checks']]
     earlier = [t for e in p['steps'][:p['steps'].index(s)] for t in [text(e), *e['worked']]]
-    shown = numbers(' '.join([*p['modelSpec']['data'], *p['modelSpec']['assume'], *earlier, text(s), *(q['prompt'] for q in checks)]))
-    shown |= {x / 100 for x in shown} | {100.0}  # a percentage may be used as a decimal
+    before = [] if alone else [*p['modelSpec']['data'], *p['modelSpec']['assume'], *earlier]
+    shown = numbers(' '.join([*before, text(s), *(q['prompt'] for q in checks)]))
+    shown |= {x / 100 for x in shown} | {100.0, 1000.0, 180.0}  # percentages, unit conversions, degrees
     if any('_{' in t for t in [text(s), *earlier]): shown |= {1.0, 2.0}  # atoms per molecule, read from a formula such as CO2
     formulas = [e for q in checks if q['kind'] in ('number', 'fields') for e in ([q['expected']] if q['kind'] == 'number' else [f['expected'] for f in q['fields']])]
     formulas += [e for q in checks if q['kind'] == 'matrix' for row in q['expected'] for e in row]
@@ -48,7 +50,7 @@ for p in problems:
             assert sum(map(words, s['worked'])) <= 90, (s['id'], 'worked step words')
             assert not unshown(p, s), (s['id'], 'needs numbers that are neither published values nor results of an earlier step', unshown(p, s))
             asked = text(s) + ' '.join(q['prompt'] for q in p['questions'] if q['id'] in s['checks'])
-            assert s is p['steps'][0] or '[[data]]' in asked or re.search(r'Step \d', asked), (s['id'], 'does not say where its data is')
+            assert s is p['steps'][0] or '[[data]]' in asked or re.search(r'Steps? \d', asked) or not unshown(p, s, alone=True), (s['id'], 'does not say where its data is')
         assert any(s['algebra'] for s in p['steps']), (p['id'], 'no step shows the linear algebra')
         assert any(re.search(r'\bwhy\b', q['prompt'], re.I) for q in p['questions']), (p['id'], 'ask at least one why')
         assert p['closing'] and words(p['closing']) <= 60 and p['model'], p['id']

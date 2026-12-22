@@ -15,28 +15,28 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Compute linear combinations of vectors, and interpret $A\mathbf x$ as a linear combination of the columns of $A$ | p1 (a), p2 (a)(b), p3 (a)(b) |
-| Decide whether a vector is in the span of a set of vectors by solving $A\mathbf x=\mathbf b$ | p1 (b)(c); p2 discussion |
-| Decide whether a set of vectors is linearly independent, and find a dependence relation when it is not | p2 (c); p2 checklist (a dependence relation) |
-| Describe a plane in $\mathbb R^3$ as the span of two vectors, and express a vector in it as a combination of them | p3 (a)(b)(c) |
+| Compute linear combinations of vectors, and interpret $A\mathbf x$ as a linear combination of the columns of $A$ | p1 steps 1 and 2; p2 steps 1 and 2; p3 step 3 |
+| Decide whether a vector is in the span of a set of vectors by solving $A\mathbf x=\mathbf b$ | p1 steps 3 and 4; p2 step 6; p3 step 4 |
+| Decide whether a set of vectors is linearly independent, and find a dependence relation when it is not | p1 step 5; p2 steps 4 and 5 |
+| Describe a plane in $\mathbb R^3$ as the span of two vectors, and express a vector in it as a combination of them | p3 steps 1 to 5 |
 
 ## Week 4: Color, telescopes, and a sundial
 
 | Skill | Practiced in |
 |---|---|
-| Check whether a transformation is linear, and find its standard matrix from the images of the basis vectors | p1 (a)(b); p1 and p3 checklists |
-| Apply rotation and projection matrices in two and three dimensions, and interpret their columns | p2 (a)(b), p3 (a)(b)(c) |
-| Compose transformations by multiplying their matrices, in the correct order | p2 (c); p2 discussion |
-| Find the kernel (null space) and range of a transformation and decide whether it is one-to-one or onto | p1 (c); p1 and p3 discussions |
+| Check whether a transformation is linear, and find its standard matrix from the images of the basis vectors | p1 steps 1 and 2; p3 step 2 |
+| Apply rotation and projection matrices in two and three dimensions, and interpret their columns | p2 steps 1 to 3; p3 steps 2 to 4 |
+| Compose transformations by multiplying their matrices, in the correct order | p2 step 4 |
+| Find the kernel (null space) and range of a transformation and decide whether it is one-to-one or onto | p1 steps 4 and 5; p3 step 5 |
 
 ## Week 5: Salts, prints, and scanners
 
 | Skill | Practiced in |
 |---|---|
-| Multiply matrices and interpret the product as a composition, checking dimensions and order | p1 (a)(c), p2 (a)(b); p2 checklist (order of the product) |
-| Find the inverse of a square matrix (for example by row reducing $[\,A\mid I\,]$) and use it to solve $A\mathbf x=\mathbf b$ | p1 (b), p2 (c) |
-| Use the invertible matrix theorem to decide invertibility from pivots, rank, or the null space | p3 (a); p1 checklist |
-| Interpret a non-invertible matrix in an application: which inputs it cannot distinguish | p3 (b)(c); p1 discussion |
+| Multiply matrices and interpret the product as a composition, checking dimensions and order | p1 steps 1 and 2; p2 steps 1 and 2 |
+| Find the inverse of a square matrix (for example by row reducing $[\,A\mid I\,]$) and use it to solve $A\mathbf x=\mathbf b$ | p1 step 3; p2 steps 3 and 4 |
+| Use the invertible matrix theorem to decide invertibility from pivots, rank, or the null space | p3 steps 2 and 3 |
+| Interpret a non-invertible matrix in an application: which inputs it cannot distinguish | p1 step 4; p3 steps 3 to 5 |
 
 ## Week 6: Crystals, oximeters, and an ocean triangle
 
