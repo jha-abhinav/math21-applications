@@ -165,7 +165,7 @@ P(
    "",
    fields(r"Use $\Omega$ from Step 3 and Earth’s radius in the [[data]] to find the area and its share of the globe.", [field("area", "2*atan(0.779237443396803/(1+1.27662640674122))*(6371/1000)^2", "million km²", "Area:", decimals=1), field("share", "100*2*atan(0.779237443396803/(1+1.27662640674122))/(4*pi)", "%", "Share of the globe:", decimals=1)],
     [r"With $R=6.371$ thousand km, $R^2$ comes out in millions of km².", r"The share is $\Omega/(4\pi)$."]),
-   worked=r"$0.6596(6.371)^2\approx26.8$ million km², larger than North America. The share is $0.6596/12.566\approx5.2\%$: one twentieth of Earth’s surface, nearly all of it ocean.", picture=True, space=2.4),
+   worked=r"$0.6596(6371)^2\approx26.8$ million km², larger than North America. The share is $0.6596/12.566\approx5.2\%$: one twentieth of Earth’s surface, nearly all of it ocean.", picture=True, space=2.4),
   step("When the triangle collapses",
    r"Suppose the third city lay on the great circle through the other two. The triangle would shrink to an arc.",
    r"All three arrows then lie in one plane through the center of Earth.",

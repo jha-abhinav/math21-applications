@@ -9,6 +9,7 @@ STEPS = [
     ["python3", "tests/check_figures.py"],
     ["python3", "source/make_map.py"],
     ["python3", "source/build.py"],
+    ["python3", "tests/check_arithmetic.py"],
     ["python3", "source/build_pdfs.py"],
     ["python3", "tests/validate_site.py"],
     ["node", "tests/checker.test.cjs"],

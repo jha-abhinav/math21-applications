@@ -103,7 +103,7 @@ P(
      ["cos(-23.029*pi/180)*cos(-67.755*pi/180)", "cos(-23.029*pi/180)*sin(-67.755*pi/180)", "sin(-23.029*pi/180)"]],
     [r"Both angles are negative, so both sines are negative: $\sin\varphi\approx-0.3912$ and $\sin\lambda\approx-0.9256$."],
     cols=["$x$", "$y$", "$z$"], rows=["east", "north", "up"], note="Keep four decimals for the later steps."),
-   worked=r"$R\approx\begin{bmatrix}0.9256&0.3786&0\\0.1481&-0.3621&0.9203\\0.3485&-0.8518&-0.3912\end{bmatrix}$. East has no $z$ entry at any site, because it is perpendicular to Earth’s axis.", picture=True, space=4.0),
+   worked=r"$R\approx\begin{bmatrix}0.9256&0.3786&0\\0.1481&-0.3621&0.9203\\0.3484&-0.8518&-0.3912\end{bmatrix}$. East has no $z$ entry at any site, because it is perpendicular to Earth’s axis.", picture=True, space=4.0),
   step("Rows measure components",
    r"An astronomer first asks whether a direction is above the horizon, that is, whether it points up at all.",
    r"Each entry of $R\mathbf x$ is the dot product of a row of $R$ with $\mathbf x$. So $R\mathbf x$ lists how far $\mathbf x$ points east, north, and up.",
