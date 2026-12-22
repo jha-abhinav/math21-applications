@@ -26,7 +26,8 @@ def tex(s):
         if part.startswith("$") and part.endswith("$") and len(part) > 1:
             out.append(part)
         else:
-            out.append("".join(SPECIAL.get(c, c) for c in part).replace("[[data]]", r"\emph{published values}"))
+            out.append("".join(SPECIAL.get(c, c) for c in part).replace("[[data]]", r"published values"))
+            out[-1] = re.sub(r"\*([^*]+)\*", r"\\emph{\1}", out[-1])
     return "".join(out)
 
 def items(xs, env="itemize"):
@@ -87,13 +88,18 @@ def picture(p):
     return (r"\begin{center}\includegraphics[width=0.86\linewidth,height=6.3cm,keepaspectratio]{" + p["figure"]["file"] + ".png" + r"}\\[-2pt]"
             + r"{\footnotesize\itshape " + tex(p["figure"]["caption"]) + r"}\end{center}" + "\n")
 
+def step_tex(p, s):
+    if not s["algebra"]:
+        return tex(s["scene"])
+    return r"\par ".join(r"\textbf{\color{teal}" + tex(v) + ".} " + tex(t) for v, t in zip(p["views"], (s["scene"], s["algebra"])))
+
 def steps_tex(p, solutions):
     """The same order as the website: paragraph, room to work, boxes for the result; then the step worked out (solutions only)."""
     ms, checks = p["modelSpec"], {q["id"]: q for q in p["questions"]}
     t = (r"\begin{panel}{What we start from}\textbf{Published values}" + items(ms["data"]) + r"\textbf{Assumptions}" + items(ms["assume"])
          + r"{\footnotesize Sources: " + tex("; ".join(SOURCES[k]["title"] for k in p["sources"])) + r"}\end{panel}" + "\n")
     for i, s in enumerate(p["steps"], 1):
-        t += r"\par\bigskip\needspace{7cm}{\sffamily\small\color{teal} STEP " + str(i) + r"}\quad{\large\color{ink} " + tex(s["title"]) + r"}\par\smallskip " + tex(s["text"]) + "\n"
+        t += r"\par\bigskip\needspace{7cm}{\sffamily\small\color{teal} STEP " + str(i) + r"}\quad{\large\color{ink} " + tex(s["title"]) + r"}\par\smallskip " + step_tex(p, s) + "\n"
         if not solutions:
             t += r"\par\vspace{" + str(s["space"]) + "cm}\n"
         for c in s["checks"]:

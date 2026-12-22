@@ -2,7 +2,7 @@
 
 Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Available under the [MIT License](LICENSE); bundled MathJax and MathLive keep their own licenses (listed in `LICENSE`). A companion to [Around the World in 80 Integrals](https://jha-abhinav.github.io/math23b-applications/) (Math 23B), built with the same design and code by following its [`PLAYBOOK_FOR_A_NEW_COURSE.md`](PLAYBOOK_FOR_A_NEW_COURSE.md).
 
-A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–10: 27 problems, 98 answer checks, hints for every check, complete solutions, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
+A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–10: 27 problems, 100 answer checks, hints for every check, complete solutions, one model figure and one place photograph per problem, and worksheet and solution PDFs for every week. All pages, the bundled MathJax and MathLive, figures, photographs, CSV data, and PDFs are local files; there are no external fonts, scripts, API calls, accounts, or analytics.
 
 | Week | Topic | Problems |
 |---|---|---|
@@ -32,7 +32,7 @@ python3 serve.py --open
 
 Week 2 is written in **steps**; Weeks 3–10 still use the first format (a paper checklist, then parts a, b, c).
 
-A problem in steps is one line of reasoning. Each step is a paragraph that says what to work out on paper and why, followed at once by boxes that check exactly that work, then by the same step worked out. Nothing is asked for on paper that the page cannot check, so there is no separate checklist or notes box. Published values are stated once, at the top of the problem, and each question says where its data is: the published values or an earlier step. The model figure is offered for comparison only after the step that derives it. Write such a problem with `step(...)`, `matrix(...)`, `fields(...)`, and `choice(...)` from `source/content/common.py`; `source/content/week_02.py` is the worked example. `tests/validate_site.py` enforces the format.
+A problem in steps is one line of reasoning. Each step gives one idea, first as the field sees it and then as linear algebra, followed at once by boxes that check the work and by the same step worked out. [`source/WRITING_GUIDE.md`](source/WRITING_GUIDE.md) gives the rules for the prose. Nothing is asked for on paper that the page cannot check, so there is no separate checklist or notes box. Published values are stated once, at the top of the problem, and each question says where its data is: the published values or an earlier step. The model figure is offered for comparison only after the step that derives it. Write such a problem with `step(...)`, `matrix(...)`, `fields(...)`, and `choice(...)` from `source/content/common.py`; `source/content/week_02.py` is the worked example. `tests/validate_site.py` enforces the format.
 
 - `matrix(..., compare="rows")` accepts any nonzero multiple of a row, for steps that turn equations into a matrix. Leave `compare` out when the entries themselves matter, as after a row operation.
 - `field(..., variable="c", at=[0, 50, 100])` asks for a formula in `c` and compares it at those values.

@@ -46,9 +46,10 @@ D["w02-p1-s6b"] = 2
 atoms = [{"C": 12, "H": 26}, {"O": 2}, {"C": 1, "O": 2}, {"H": 2, "O": 1}]  # fuel, O2, CO2, H2O
 A2 = Matrix([[(1 if j < 2 else -1)*atoms[j].get(e, 0) for j in range(4)] for e in "CHO"])
 D["w02-p2-s1"] = A2
-D["w02-p2-s2"] = A2.rref()[0]
+D["w02-p2-s2a"] = A2.rref()[0]
 from sympy import ilcm, fraction
 assert len(A2.nullspace()) == 1
+D["w02-p2-s2b"] = 1; assert A2*(2*A2.nullspace()[0]) == zeros(3, 1)  # any multiple of a solution is a solution
 ns = A2.nullspace()[0]; ns = ns * ilcm(*[fraction(v)[1] for v in ns])
 from math import gcd
 assert all(v.is_integer and v > 0 for v in ns) and gcd(*[int(v) for v in ns]) == 1
@@ -88,6 +89,8 @@ B4 = augmented([G["mongalla"] - Lv - G["tail"], G["tail"] + Sv - G["malakal"], l
 D["w02-p3-s6a"] = B4
 assert B4.rref()[1] == (0, 1, 2)
 D["w02-p3-s6b"] = list(B4.rref()[0][:2, 3])
+gx = symbols("gx"); finer = solve(G["mongalla"] + Sv - Lv - gx, Lv)[0]
+D["w02-p3-s6c"] = 1; assert diff(finer - Sv, Sv) == 0  # for any reading gx at Malakal, only L - S is determined
 
 # ---------------------------------------------------------------- Week 3
 gV, sV, bV = Matrix([6, 529-6-18, 0, 18]), Matrix([0, 525-18, 0, 18]), Matrix([0, 0, 455-18, 18])

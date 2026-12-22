@@ -13,6 +13,8 @@ used = {k for w in data['weeks'] for p in w['problems'] for k in p['sources']}
 assert set(data['sources']) == used, ('unused or missing sources', set(data['sources']) ^ used)
 for w in data['weeks']:
     assert {k for p in w['problems'] for k in p['sources']} == set(w['sources']), ('week source list', w['week'])
+def text(step):
+    return step['scene'] + ' ' + step['algebra']
 def words(text):
     return len(re.sub(r'\$[^$]*\$', 'x', text).split())
 def numbers(text):
@@ -20,10 +22,10 @@ def numbers(text):
 def unshown(p, s):
     """Numbers a stored answer is computed from that the student has not met: not published at the top of the problem, not in this step, not in an earlier one."""
     checks = [q for q in p['questions'] if q['id'] in s['checks']]
-    earlier = [t for e in p['steps'][:p['steps'].index(s)] for t in [e['text'], *e['worked']]]
-    shown = numbers(' '.join([*p['modelSpec']['data'], *p['modelSpec']['assume'], *earlier, s['text'], *(q['prompt'] for q in checks)]))
+    earlier = [t for e in p['steps'][:p['steps'].index(s)] for t in [text(e), *e['worked']]]
+    shown = numbers(' '.join([*p['modelSpec']['data'], *p['modelSpec']['assume'], *earlier, text(s), *(q['prompt'] for q in checks)]))
     shown |= {x / 100 for x in shown} | {100.0}  # a percentage may be used as a decimal
-    if any('_{' in t for t in [s['text'], *earlier]): shown |= {1.0, 2.0}  # atoms per molecule, read from a formula such as CO2
+    if any('_{' in t for t in [text(s), *earlier]): shown |= {1.0, 2.0}  # atoms per molecule, read from a formula such as CO2
     formulas = [e for q in checks if q['kind'] in ('number', 'fields') for e in ([q['expected']] if q['kind'] == 'number' else [f['expected'] for f in q['fields']])]
     formulas += [e for q in checks if q['kind'] == 'matrix' for row in q['expected'] for e in row]
     return {x for e in formulas if re.search(r'\d\S*[-+*/]', e) and not re.fullmatch(r'-?\d+/\d+', e) for x in numbers(e) - shown}
@@ -38,14 +40,17 @@ for p in problems:
         assert 'work' not in p and 'reflection' not in p, (p['id'], 'paper work belongs in a checked step')
         assert [c for s in p['steps'] for c in s['checks']] == [q['id'] for q in p['questions']], (p['id'], 'checks out of order')
         assert sum(s['picture'] for s in p['steps']) == 1, (p['id'], 'the figure belongs to exactly one step')
+        assert len(p['views']) == 2, (p['id'], 'names for the two sides of the problem')
         for s in p['steps']:
             assert s['checks'] and s['worked'] and s['title'], (s['id'], 'needs a check and a worked version')
-            assert 10 <= words(s['text']) <= 60, (s['id'], 'paragraph words', words(s['text']))
+            assert 5 <= words(s['scene']) <= 45 and words(s['algebra']) <= 50, (s['id'], 'paragraph words', words(s['scene']), words(s['algebra']))
             assert max(words(q['prompt']) for q in p['questions'] if q['id'] in s['checks']) <= 45, (s['id'], 'question too long')
             assert sum(map(words, s['worked'])) <= 90, (s['id'], 'worked step words')
             assert not unshown(p, s), (s['id'], 'needs numbers that are neither published values nor results of an earlier step', unshown(p, s))
-            asked = s['text'] + ' '.join(q['prompt'] for q in p['questions'] if q['id'] in s['checks'])
+            asked = text(s) + ' '.join(q['prompt'] for q in p['questions'] if q['id'] in s['checks'])
             assert s is p['steps'][0] or '[[data]]' in asked or re.search(r'Step \d', asked), (s['id'], 'does not say where its data is')
+        assert any(s['algebra'] for s in p['steps']), (p['id'], 'no step shows the linear algebra')
+        assert any(re.search(r'\bwhy\b', q['prompt'], re.I) for q in p['questions']), (p['id'], 'ask at least one why')
         assert p['closing'] and words(p['closing']) <= 60 and p['model'], p['id']
         for q in p['questions']:  # a row with one nonzero entry matches every other such row, so it cannot be compared up to a multiple
             if q['kind'] == 'matrix' and q['compare'] == 'rows':

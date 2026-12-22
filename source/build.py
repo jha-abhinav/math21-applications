@@ -84,7 +84,7 @@ def rich(s):
         if part.startswith("$") and part.endswith("$") and len(part) > 1:
             out.append("<wbr>".join('<span class="math-inline">\\(' + esc(c) + "\\)</span>" for c in math_chunks(part[1:-1])))
         else:
-            out.append(esc(part))
+            out.append(re.sub(r"\*([^*]+)\*", r"<em>\1</em>", esc(part)))  # *term*: a term of the field, where it is explained
     return "".join(out)
 
 def attr(s):
@@ -233,11 +233,17 @@ def with_link(html_text, pid):
     """[[data]] in a step becomes a link to the published values, which are stated once at the top of the problem."""
     return html_text.replace("[[data]]", f'<a href="#{pid}-data">published values</a>')
 
+def step_text(p, s):
+    """The idea in the field, then in the algebra. The labels appear only where there are two sides to tell apart."""
+    if not s["algebra"]:
+        return f'<p class="step-text">{rich(s["scene"])}</p>'
+    return "".join(f'<p class="step-text"><strong class="view">{esc(v)}.</strong> {rich(t)}</p>' for v, t in zip(p["views"], (s["scene"], s["algebra"])))
+
 def step_html(p, s, i):
     """Paragraph, then its own check, then the same step worked out."""
     checks = {q["id"]: q for q in p["questions"]}
     h = (f'<section class="step" id="{s["id"]}" aria-labelledby="{s["id"]}-title"><h3 class="step-title" id="{s["id"]}-title"><span class="step-number">Step {i}</span>{esc(s["title"])}</h3>'
-         f'<p class="step-text">{rich(s["text"])}</p>' + "".join(question_html(checks[c]) for c in s["checks"]))
+         + step_text(p, s) + "".join(question_html(checks[c]) for c in s["checks"]))
     h += (f'<details class="step-worked" data-solution="{s["id"]}"><summary>See this step worked out</summary><div>'
           + "".join(f"<p>{rich(w)}</p>" for w in s["worked"]) + "</div></details>")
     if s["picture"]:

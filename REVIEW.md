@@ -43,5 +43,6 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Status of the fir
    - The model panel no longer prints the equations or the matrix, which the first step asks students to write. The model figure is offered only after the step that derives it.
    - The checklists and discussion questions became checked steps: the inconsistent fertilizer target, the conservation-of-mass test, the C₁₂H₂₄ comparison, and the extra Nile gauge.
    - Each thing is said once: the paragraph gives the idea, the question gives the task and its data source, and the published values appear only at the top of the problem. `validate_site.py` limits the length of every part.
-   - Week 2 has 26 checks (9 before). `validate_math.py` derives each one from the published grades, chemical formulas, and gauge readings.
+   - Each step pairs the field’s idea with its counterpart in the matrix, following `source/WRITING_GUIDE.md`; two questions now ask why.
+   - Week 2 has 28 checks (9 before). `validate_math.py` derives each one from the published grades, chemical formulas, and gauge readings.
    - The Blue Nile and Atbara arrows no longer cross the station names, and the wrong-answer message no longer refers to bounds and orientation.

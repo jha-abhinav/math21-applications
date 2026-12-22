@@ -30,13 +30,14 @@ def choice(prompt, options, expected, hints):
     return Q(prompt, str(expected), "", hints, "choice", options=list(options))
 
 
-def step(title, text, *questions, worked, picture=False, space=3.0):
+def step(title, scene, algebra, *questions, worked, picture=False, space=3.0):
     """One step of a problem. Say each thing once:
-    text gives the idea, in two or three sentences; the question gives the task and says where its data is, either
+    scene gives the idea in the language of the field, and algebra says what it looks like in the linear algebra (leave
+    it "" where the matrix plays no part). The page labels the two with the problem's views. The question gives the task and says where its data is, either
     [[data]] (a link to the published values at the top of the problem) or "Step n"; worked gives the decisive steps.
     Values from the top of the problem are not repeated in a step. picture=True offers the model figure for comparison here;
     space is the working room in cm left on the printed worksheet."""
-    return {"title": title, "text": text, "questions": list(questions),
+    return {"title": title, "scene": scene, "algebra": algebra, "questions": list(questions),
             "worked": [worked] if isinstance(worked, str) else list(worked), "picture": picture, "space": space}
 
 

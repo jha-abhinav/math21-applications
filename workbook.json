@@ -1081,7 +1081,11 @@
      "place": "Cauvery delta, Tamil Nadu, India",
      "lat": 10.79,
      "lon": 79.14,
-     "context": "Tamil Nadu Agricultural University gives rice farmers in the Cauvery delta one blanket recommendation for nitrogen (N), phosphate (P₂O₅), and potash (K₂O). Fertilizer is sold by grade: the three numbers on a bag are its percentages of these nutrients, in that order. Which blends of four products meet the recommendation exactly?",
+     "views": [
+      "In the field",
+      "In the matrix"
+     ],
+     "context": "An agronomist works from a nutrient requirement to a blend: so much nitrogen (N), phosphate (P₂O₅), and potash (K₂O) per hectare, supplied by the products a shop sells. Each bag states its *grade*, the percentages of these three nutrients, in that order. For rice in the Cauvery delta, which blends of four products supply exactly what Tamil Nadu Agricultural University recommends?",
      "model": "The recommendation and the four grades are published; treating the grades as exact percentages and ignoring losses in the field are modeling choices.",
      "sources": [
       "tnau_rice",
@@ -1091,7 +1095,7 @@
      "modelSpec": {
       "data": [
        "Needed per hectare: 150 kg of N, 50 kg of P₂O₅, 50 kg of K₂O",
-       "Grades: urea 46-0-0; diammonium phosphate (DAP) 18-46-0; muriate of potash 0-0-60; complex fertilizer 10:26:26"
+       "Grades: urea 46-0-0; diammonium phosphate (DAP) 18-46-0; muriate of potash 0-0-60; NPK complex 10:26:26"
       ],
       "assume": [
        "The grades are exact, and nothing is lost in the field.",
@@ -1100,8 +1104,9 @@
      },
      "steps": [
       {
-       "title": "Turn the bags into equations",
-       "text": "A kilogram of urea is 46% nitrogen, so $u$ kilograms carry $0.46u$ kilograms of N. Adding up what every product carries gives one equation for each nutrient: a row of the matrix. Each product gets a column.",
+       "title": "Each nutrient is a row",
+       "scene": "A grade turns kilograms of product into kilograms of nutrient. Urea is 46% nitrogen, so $u$ kilograms of it supply $0.46u$ kilograms of N.",
+       "algebra": "The supplies of each nutrient must add up to the requirement, which gives one row. Each product gives one column, which is its grade written as decimals.",
        "worked": [
         "N: $0.46u+0.18d+0.10c=150$. P₂O₅: $0.46d+0.26c=50$. K₂O: $0.60m+0.26c=50$.",
         "The matrix is $\\left[\\begin{array}{cccc|c}0.46&0.18&0&0.10&150\\\\0&0.46&0&0.26&50\\\\0&0&0.60&0.26&50\\end{array}\\right]$. Multiplying a whole row by a nonzero number, such as 100, gives the same equation."
@@ -1114,8 +1119,9 @@
        ]
       },
       {
-       "title": "Find the free unknown",
-       "text": "The matrix is already in echelon form, and the first nonzero entry of each row is its pivot. An unknown whose column has no pivot is free: you may choose its value, and the pivot unknowns follow.",
+       "title": "A choice of products is a free unknown",
+       "scene": "With four products for three nutrients, the agronomist has a choice to make.",
+       "algebra": "The matrix shows where the choice lies. It is already in *echelon form*, so the first nonzero entry of each row is a *pivot*. An unknown whose column has no pivot is *free*: you choose its value, and the others follow.",
        "worked": [
         "The pivots are in the $u$, $d$, and $m$ columns, so $c$ is free. No row says $0=b$ with $b\\neq0$, so solutions exist, one for each value of $c$: infinitely many."
        ],
@@ -1128,8 +1134,9 @@
        ]
       },
       {
-       "title": "Solve for one blend",
-       "text": "Choose $c=0$. Now work from the bottom row up. The last two rows contain one unknown each. The N row has to wait for $d$, because DAP carries nitrogen as well as phosphate.",
+       "title": "The agronomist’s order of work is back substitution",
+       "scene": "Without the complex, all the phosphate must come from DAP, so DAP is settled early. It brings nitrogen too. The agronomist credits that nitrogen and lets urea supply the rest.",
+       "algebra": "Set $c=0$ and solve the rows from the bottom up. Each row then contains one unknown that you have not yet found. This is *back substitution*.",
        "worked": [
         "$m=50/0.60\\approx83.33$ and $d=50/0.46\\approx108.70$. That DAP carries $0.18\\cdot108.70\\approx19.57$ kg of N, so $u=(150-19.57)/0.46\\approx283.55$."
        ],
@@ -1141,8 +1148,9 @@
        ]
       },
       {
-       "title": "Describe every blend",
-       "text": "Keep $c$ as a letter, and the same back substitution gives each amount as a formula in $c$. This is the parametric form of the solution set: a line in $\\mathbb R^4$, with one blend for each $c$.",
+       "title": "The blends form a line",
+       "scene": "The complex brings phosphate and potash of its own, so each kilogram of it replaces some DAP and some muriate of potash.",
+       "algebra": "To see every such trade at once, keep $c$ as a letter and repeat the back substitution. The result is the *parametric form* of the solutions. With one free unknown, they form a line, here in $\\mathbb R^4$.",
        "worked": [
         "$d=\\dfrac{50-0.26c}{0.46}$, $m=\\dfrac{50-0.26c}{0.60}$, and $u=\\dfrac{1}{0.46}\\Big(150-0.18\\cdot\\dfrac{50-0.26c}{0.46}-0.10c\\Big)\\approx283.55+0.0038\\,c$.",
         "The urea hardly changes. A kilogram of the complex brings 0.10 kg of N, but it replaces $0.26/0.46\\approx0.57$ kg of DAP, which carried about the same amount."
@@ -1155,8 +1163,9 @@
        ]
       },
       {
-       "title": "Rule out negative amounts",
-       "text": "A real blend needs $c$, $d$, $m$, and $u$ all at least 0. Each condition is an inequality in $c$. Together they keep only part of the line.",
+       "title": "Only part of the line can be spread",
+       "scene": "A field cannot receive a negative amount of fertilizer.",
+       "algebra": "So $c$, $d$, $m$, and $u$ must all be at least 0. These four inequalities cut the line down to a segment.",
        "worked": [
         "Both $d\\ge0$ and $m\\ge0$ require $50-0.26c\\ge0$, so $c\\le50/0.26\\approx192.31$, and $u$ is positive throughout. The usable blends form the segment $0\\le c\\le192.31$. At its far end $d=m=0$, which leaves urea and the complex."
        ],
@@ -1169,11 +1178,12 @@
        ]
       },
       {
-       "title": "Change the target",
-       "text": "Suppose a soil test changes the recommendation to 150 kg of N, 60 kg of P₂O₅, and 40 kg of K₂O, and the shop has only urea and the complex. Three equations now have two unknowns.",
+       "title": "A new target tests the system",
+       "scene": "A soil test replaces the recommendation with 150 kg of N, 60 kg of P₂O₅, and 40 kg of K₂O. The shop has only urea and the complex.",
+       "algebra": "Two unknowns now face three equations. Row reduction shows whether the third equation agrees with the other two.",
        "worked": [
         "The matrix becomes $\\left[\\begin{array}{cc|c}0.46&0.10&150\\\\0&0.26&60\\\\0&0&-20\\end{array}\\right]$. Its last row says $0=-20$, so there is no solution.",
-        "The complex carries phosphate and potash in equal amounts, and urea carries neither. These two products can meet only targets that ask for equal amounts of both."
+        "The complex supplies phosphate and potash in equal amounts, and urea supplies neither, but the new target asks for 60 of one and 40 of the other."
        ],
        "picture": false,
        "space": 4.0,
@@ -1184,7 +1194,7 @@
        ]
       }
      ],
-     "closing": "The echelon form showed which case you were in: a column without a pivot meant a whole line of blends, and a row $0=-20$ meant none.",
+     "closing": "The agronomist’s questions turned out to be questions about pivots. A choice between products was a column without a pivot, and an impossible target was a row $0=-20$.",
      "figure": {
       "file": "w02-p1",
       "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at the same value of c, where the shaded range of admissible blends ends.",
@@ -1202,7 +1212,7 @@
      "id": "w02-p1",
      "questions": [
       {
-       "prompt": "Let $u$, $d$, $m$, $c$ be the kilograms per hectare of urea, DAP, muriate of potash, and the complex. Use the [[data]] to write the three equations, and enter the augmented matrix.",
+       "prompt": "Let $u$, $d$, $m$, $c$ be the kilograms per hectare of urea, DAP, muriate of potash, and the complex. Use the [[data]] to write one equation for each nutrient, and enter the augmented matrix.",
        "expected": [
         [
          "0.46",
@@ -1395,7 +1405,7 @@
        "label": "a"
       },
       {
-       "prompt": "Which products are left in the blend at that value of $c$?",
+       "prompt": "What does the blend at that end of the segment contain?",
        "expected": "2",
        "units": "",
        "kind": "choice",
@@ -1404,7 +1414,7 @@
         "Which formulas from Step 4 give 0 there?"
        ],
        "options": [
-        "All four",
+        "All four products",
         "The complex only",
         "Urea and the complex",
         "DAP, muriate of potash, and the complex"
@@ -1454,19 +1464,20 @@
        "label": "a"
       },
       {
-       "prompt": "What does the last row say?",
+       "prompt": "What does the last row say about the new target, and why?",
        "expected": "2",
        "units": "",
        "kind": "choice",
        "tolerance": 1e-05,
        "hints": [
-        "Write the row as an equation. Which $u$ and $c$ make it true?"
+        "Write the row as an equation. Can any $u$ and $c$ make it true?",
+        "Compare the new targets for phosphate and potash with the grade of the complex."
        ],
        "options": [
-        "There is exactly one blend",
-        "There are infinitely many blends",
-        "No blend meets the target",
-        "The amount of the complex is negative"
+        "One blend meets it, because every unknown has a pivot",
+        "Many blends meet it, because the row contains no unknowns",
+        "No blend meets it, because the complex supplies phosphate and potash in equal amounts",
+        "No blend meets it, because urea supplies too little nitrogen"
        ],
        "id": "w02-p1-s6b",
        "label": "b"
@@ -1479,7 +1490,11 @@
      "place": "ICAO Carbon Emissions Calculator",
      "lat": null,
      "lon": null,
-     "context": "The International Civil Aviation Organization (ICAO) estimates a flight’s carbon dioxide by multiplying the mass of fuel burned by one constant. Where does such a number come from? Burning turns a fuel’s carbon into CO₂ and its hydrogen into water, and balancing that reaction is a linear system.",
+     "views": [
+      "In the reaction",
+      "In the matrix"
+     ],
+     "context": "An *emission factor* gives the mass of CO₂ released for each kilogram of fuel burned. The International Civil Aviation Organization (ICAO) uses a single one in its emissions calculator for flights. A chemist can predict such a number from the reaction itself, starting from a balanced equation. How close does the prediction come?",
      "model": "ICAO’s constant and the atomic weights are published; treating jet fuel as pure dodecane, C₁₂H₂₆, burned completely is the model.",
      "sources": [
       "icao_v3",
@@ -1487,7 +1502,7 @@
      ],
      "modelSpec": {
       "data": [
-       "ICAO’s constant: 3.157 kg of CO₂ per kg of fuel",
+       "ICAO’s emission factor: 3.157 kg of CO₂ per kg of fuel",
        "Atomic weights (g/mol): H 1.008, C 12.011, O 15.999"
       ],
       "assume": [
@@ -1497,8 +1512,9 @@
      },
      "steps": [
       {
-       "title": "Count the atoms",
-       "text": "Balancing means finding numbers of molecules in $x_1\\,\\mathrm{C_{12}H_{26}}+x_2\\,\\mathrm{O_2}\\to x_3\\,\\mathrm{CO_2}+x_4\\,\\mathrm{H_2O}$ so that every element has as many atoms before as after. For carbon, $12x_1=x_3$, that is, $12x_1-x_3=0$.",
+       "title": "Each element is a row",
+       "scene": "Burning rearranges atoms but neither makes nor destroys them. In $x_1\\,\\mathrm{C_{12}H_{26}}+x_2\\,\\mathrm{O_2}\\to x_3\\,\\mathrm{CO_2}+x_4\\,\\mathrm{H_2O}$, the carbon that enters with the fuel all leaves in CO₂, so $12x_1=x_3$.",
+       "algebra": "Each element gives one row, and each substance one column. With every term on the left side, the carbon row reads $12x_1-x_3=0$.",
        "worked": [
         "Hydrogen: $26x_1-2x_4=0$. Oxygen: $2x_2-2x_3-x_4=0$. So $A=\\begin{bmatrix}12&0&-1&0\\\\26&0&0&-2\\\\0&2&-2&-1\\end{bmatrix}$."
        ],
@@ -1510,22 +1526,25 @@
        ]
       },
       {
-       "title": "Row reduce",
-       "text": "Three rows give at most three pivots, so at least one of the four unknowns is free. That makes sense: doubling a balanced equation leaves it balanced.",
+       "title": "Three elements cannot settle four amounts",
+       "scene": "The reaction has four unknown amounts but only three elements to count.",
+       "algebra": "So at most three columns have pivots, and at least one unknown is free. The *reduced echelon form* shows how the others depend on it, because each pivot is 1 and stands alone in its column.",
        "worked": [
         "Swapping the H and O rows and subtracting $\\tfrac{13}{6}$ times the C row from the H row gives $\\begin{bmatrix}12&0&-1&0\\\\0&2&-2&-1\\\\0&0&\\tfrac{13}{6}&-2\\end{bmatrix}$.",
-        "Scaling the last row to $0,0,1,-\\tfrac{12}{13}$, clearing the third column, and scaling the first two rows gives $\\begin{bmatrix}1&0&0&-\\tfrac{1}{13}\\\\0&1&0&-\\tfrac{37}{26}\\\\0&0&1&-\\tfrac{12}{13}\\end{bmatrix}$."
+        "Scaling the last row to $0,0,1,-\\tfrac{12}{13}$, clearing the third column, and scaling the first two rows gives $\\begin{bmatrix}1&0&0&-\\tfrac{1}{13}\\\\0&1&0&-\\tfrac{37}{26}\\\\0&0&1&-\\tfrac{12}{13}\\end{bmatrix}$. The free unknown $x_4$ sets the scale of the reaction."
        ],
        "picture": false,
-       "space": 5.5,
+       "space": 5.0,
        "id": "w02-p2-s2",
        "checks": [
-        "w02-p2-s2"
+        "w02-p2-s2a",
+        "w02-p2-s2b"
        ]
       },
       {
-       "title": "Pick out the balanced equation",
-       "text": "With $x_4$ free, every solution is a multiple of one vector: a line through the origin in $\\mathbb R^4$. Molecules come in whole numbers, which picks out particular points on the line.",
+       "title": "Whole numbers pick a point on the line",
+       "scene": "Molecules come in whole numbers, and a chemist writes the smallest ones that balance.",
+       "algebra": "With $x_4$ free, every solution is a multiple of one vector, so the solutions form a line through the origin in $\\mathbb R^4$. The balanced equation is the first point on it with positive whole-number entries.",
        "worked": [
         "The rows give $\\mathbf x=x_4\\,\\big(\\tfrac{1}{13},\\tfrac{37}{26},\\tfrac{12}{13},1\\big)$. Taking $x_4=26$ clears the denominators: $2\\,\\mathrm{C_{12}H_{26}}+37\\,\\mathrm{O_2}\\to24\\,\\mathrm{CO_2}+26\\,\\mathrm{H_2O}$."
        ],
@@ -1537,8 +1556,9 @@
        ]
       },
       {
-       "title": "Go from molecules to kilograms",
-       "text": "ICAO’s constant compares masses, not molecules. The molar mass of a molecule, the sum of its atomic weights, converts one to the other.",
+       "title": "Molar mass turns molecules into kilograms",
+       "scene": "The balanced equation counts molecules, but an emission factor compares masses. The *molar mass* of a substance, the sum of its atomic weights, converts one into the other.",
+       "algebra": "",
        "worked": [
         "$12(12.011)+26(1.008)=170.340$ and $12.011+2(15.999)=44.009$ g/mol. So 1 kg of fuel makes $\\dfrac{24(44.009)}{2(170.340)}\\approx3.10$ kg of CO₂. That is more than 1 kg because each carbon atom takes two oxygen atoms from the air."
        ],
@@ -1551,8 +1571,9 @@
        ]
       },
       {
-       "title": "Test the result",
-       "text": "If atoms balance, mass balances too: fuel plus oxygen in equals CO₂ plus water out.",
+       "title": "Mass must balance too",
+       "scene": "If the atoms balance, so does the mass: fuel and oxygen go in, CO₂ and water come out. This gives a second route to the water, one that does not use its coefficient.",
+       "algebra": "",
        "worked": [
         "O₂: $\\dfrac{37(31.998)}{2(170.340)}\\approx3.4752$ kg. Water: $1+3.4752-3.1003=1.3749$ kg. The coefficient 26 gives the same amount directly: $\\dfrac{26(18.015)}{2(170.340)}\\approx1.3749$ kg."
        ],
@@ -1564,10 +1585,11 @@
        ]
       },
       {
-       "title": "Explain the gap with ICAO",
-       "text": "All the CO₂ comes from the fuel’s carbon, and each kilogram of carbon makes about 3.664 kg of it. So the only property of the fuel that matters is its share of carbon.",
+       "title": "An emission factor measures carbon",
+       "scene": "All the CO₂ comes from the fuel’s carbon, and each kilogram of carbon makes about 3.664 kg of it. So an emission factor depends on one property of the fuel: its *carbon content*, the share of its mass that is carbon.",
+       "algebra": "",
        "worked": [
-        "Dodecane is $144.132/170.340\\approx84.6\\%$ carbon. ICAO’s constant implies $3.157/3.664\\approx86.2\\%$, a slightly richer fuel.",
+        "Dodecane is $144.132/170.340\\approx84.6\\%$ carbon. ICAO’s emission factor implies $3.157/3.664\\approx86.2\\%$, a slightly richer fuel.",
         "$\\mathrm{C_{12}H_{24}}$ is $144.132/168.324\\approx85.6\\%$ carbon and makes about 3.14 kg of CO₂, which is closer to 3.157."
        ],
        "picture": false,
@@ -1579,7 +1601,7 @@
        ]
       }
      ],
-     "closing": "The free unknown is what makes balancing possible, and whole numbers pick the equation chemists write. The 1.8% gap that remains comes from the model, not the algebra: the fuel behind ICAO’s constant has a little more carbon than pure dodecane.",
+     "closing": "Balancing the reaction left one unknown free, because a reaction can run at any scale. The emission factor then depended only on carbon. Your prediction falls 1.8% short of ICAO’s because dodecane contains slightly less carbon than the fuel behind that number.",
      "figure": {
       "file": "w02-p2",
       "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
@@ -1681,11 +1703,29 @@
        "bar": null,
        "compare": "entries",
        "note": "Fractions, or decimals to three places.",
-       "id": "w02-p2-s2",
-       "label": ""
+       "id": "w02-p2-s2a",
+       "label": "a"
       },
       {
-       "prompt": "Use your matrix from Step 2 to find the smallest solution in positive whole numbers.",
+       "prompt": "Why should a chemist expect one amount to stay free?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "If you burn twice as much fuel, what happens to the other three amounts?"
+       ],
+       "options": [
+        "One element has not been counted",
+        "Every multiple of a balanced equation is also balanced",
+        "Oxygen appears in two products",
+        "Atomic weights are not whole numbers"
+       ],
+       "id": "w02-p2-s2b",
+       "label": "b"
+      },
+      {
+       "prompt": "Use your matrix from Step 2 to find the balanced equation.",
        "expected": null,
        "units": "",
        "kind": "fields",
@@ -1797,7 +1837,7 @@
        "label": ""
       },
       {
-       "prompt": "Find the percentage of carbon by mass in dodecane, and the percentage that ICAO’s constant in the [[data]] implies.",
+       "prompt": "Find the percentage of carbon by mass in dodecane, and the percentage that ICAO’s emission factor in the [[data]] implies.",
        "expected": null,
        "units": "",
        "kind": "fields",
@@ -1815,7 +1855,7 @@
          "decimals": 1
         },
         {
-         "name": "the share ICAO’s constant implies",
+         "name": "the share ICAO’s value implies",
          "lead": "ICAO:",
          "expected": "100*3.157*12.011/(12.011+2*15.999)",
          "units": "%",
@@ -1853,7 +1893,11 @@
      "place": "Nile basin, South Sudan and Sudan",
      "lat": 15.6,
      "lon": 32.5,
-     "context": "The White Nile loses more than half of its water in the Sudd, a vast swamp in South Sudan. The Sobat, the Blue Nile, and the Atbara then join it, in that order, before it reaches Dongola in the Sahara. Gauges measure the river at some points but not at others. What can they tell us about the flows they miss?",
+     "views": [
+      "On the river",
+      "In the matrix"
+     ],
+     "context": "A hydrologist reads a river through its *water budget*, which sets inflow against outflow. In this record of the Nile, two entries are missing. The Sobat is *ungauged*: no gauge in the record measures it. Evaporation from the Sudd, a vast swamp in South Sudan, is not measured directly either. What can the gauges still tell us about these two flows?",
      "model": "The mean annual flows are published by the FAO; treating them as exact and lumping all losses into two unknowns are modeling choices.",
      "sources": [
       "fao_nile"
@@ -1865,14 +1909,15 @@
        "The Sudd, estimated separately for 1905–1980: 33.0 in, 16.1 out, 16.9 lost"
       ],
       "assume": [
-       "Flows are steady: the water entering a stretch of river equals the water leaving it.",
-       "Three flows are unknown: $L$, lost in the Sudd; $S$, brought by the Sobat; and $E$, lost between Malakal and Dongola."
+       "The water stored along the river does not change from year to year.",
+       "Three flows are unmeasured: $S$, brought by the Sobat; $L$, lost in the Sudd; and $E$, lost between Malakal and Dongola."
       ]
      },
      "steps": [
       {
-       "title": "Balance the water",
-       "text": "Sketch the river and split it at Malakal. Above Malakal, the Sobat adds $S$ and the Sudd removes $L$, so $33.1+S-L=29.6$.",
+       "title": "Each reach is a row",
+       "scene": "A *reach* is the river between two gauges. Its storage does not change, so the water entering it equals the water leaving it.",
+       "algebra": "Each reach therefore gives one row, and each unmeasured flow one column. From Mongalla to Malakal, the Sobat adds $S$ and the Sudd removes $L$, so $33.1+S-L=29.6$.",
        "worked": [
         "The equations are $-L+S=-3.5$ and $-E=-7.6$, so the matrix is $\\left[\\begin{array}{ccc|c}-1&1&0&-3.5\\\\0&0&-1&-7.6\\end{array}\\right]$."
        ],
@@ -1884,8 +1929,9 @@
        ]
       },
       {
-       "title": "See what the gauges determine",
-       "text": "A row with a single unknown fixes that flow. A column without a pivot leaves a flow open, however accurate the gauges are.",
+       "title": "A residual is a row with one unknown",
+       "scene": "A hydrologist finds an unmeasured flow as the *residual*: what is left once the measured flows are accounted for. Each reach has one residual, so it can settle one flow and no more.",
+       "algebra": "A settled flow has a row to itself. A column without a pivot means that some of the flows stay open.",
        "worked": [
         "Multiplying both rows by $-1$ gives $\\left[\\begin{array}{ccc|c}1&-1&0&3.5\\\\0&0&1&7.6\\end{array}\\right]$. The second row fixes $E=7.6$. The first ties $L$ to $S$, and $S$ is free."
        ],
@@ -1898,10 +1944,11 @@
        ]
       },
       {
-       "title": "Describe what stays open",
-       "text": "Since $S$ is free, set $S=t$; then $L$ follows from $t$. The Sobat cannot flow backward, so $t\\ge0$.",
+       "title": "An open flow is a parameter",
+       "scene": "Many rivers would give these gauge readings, because a larger flow from the Sobat can be hidden by a larger loss in the Sudd. The one limit is that the Sobat cannot flow backward.",
+       "algebra": "Set the free unknown $S=t$, with $t\\ge0$. Each value of $t$ is one solution: one river that agrees with the gauges.",
        "worked": [
-        "$L=3.5+t$, so the smallest loss is 3.5. If the Sobat brought 1 km³ more and the Sudd lost 1 km³ more, both gauges would read the same. They measure only $L-S$."
+        "$L=3.5+t$, so the smallest loss is 3.5. Whatever $t$ is, $L-S=3.5$. That difference is all the two gauges measure."
        ],
        "picture": false,
        "space": 2.2,
@@ -1912,10 +1959,11 @@
        ]
       },
       {
-       "title": "Add the missing fact",
-       "text": "A free unknown means that a fact is missing. Any measurement that fixes $L$ or $S$ supplies it.",
+       "title": "Outside evidence picks one point",
+       "scene": "Two flows that share a residual can be separated only by evidence from outside the budget. Here it is a separate study of the swamp.",
+       "algebra": "A value for $L$ fixes $t$, and so picks one point on the line.",
        "worked": [
-        "$S=16.9-3.5=13.4$ km³ per year. The Sobat replaces most of what the Sudd takes."
+        "$S=16.9-3.5=13.4$ km³ per year. The Sobat brings back most of what the Sudd takes."
        ],
        "picture": false,
        "space": 1.8,
@@ -1925,8 +1973,9 @@
        ]
       },
       {
-       "title": "Put the flows in proportion",
-       "text": "The FAO writes that the Ethiopian rivers contribute about twice as much water as the White Nile system. The gauges let you check this.",
+       "title": "Check the river, not only the matrix",
+       "scene": "A system can be solved correctly and still describe the river badly, so compare it with something already known. The FAO writes that the Ethiopian rivers contribute about twice as much water as the White Nile system.",
+       "algebra": "",
        "worked": [
         "The ratio is $60.7/29.6\\approx2.05$, which agrees with the FAO. The loss is $7.6/90.3\\approx8.4\\%$, small compared with the Sudd’s."
        ],
@@ -1938,10 +1987,11 @@
        ]
       },
       {
-       "title": "Place a better gauge",
-       "text": "Suppose a new gauge stands where the river leaves the Sudd, above the Sobat, and reads the 16.1 in the [[data]]. The stretch above Malakal splits in two, which gives a third equation.",
+       "title": "A new gauge is a new row",
+       "scene": "The trouble was two unmeasured flows in one reach. A gauge between them, below the Sudd and above the Sobat, would give each flow its own reach. Suppose it reads the 16.1 in the [[data]].",
+       "algebra": "One row becomes two. Watch the column that had no pivot.",
        "worked": [
-        "The equations are $-L=-17.0$, $S=13.5$, and $-E=-7.6$. Every unknown has a pivot, so the solution is unique.",
+        "The equations are $-L=-17.0$, $S=13.5$, and $-E=-7.6$. Every unknown now has a pivot, so the solution is unique. Better instruments refine the numbers in a matrix, but only a new measurement adds a row.",
         "$L$ and $S$ differ by 0.1 from Step 4 because the Sudd’s figures cover different years, when 33.0 rather than 33.1 came in."
        ],
        "picture": false,
@@ -1949,11 +1999,12 @@
        "id": "w02-p3-s6",
        "checks": [
         "w02-p3-s6a",
-        "w02-p3-s6b"
+        "w02-p3-s6b",
+        "w02-p3-s6c"
        ]
       }
      ],
-     "closing": "The gauges fixed one loss but only tied the other two flows together. One well-placed gauge settled the question; more accurate gauges in the old places could not have. The averages depend on the years chosen, but which unknown is free does not.",
+     "closing": "Two unmeasured flows in one reach became a column without a pivot, and the gauge that separated them became a new row. The matrix told you not only what the record says, but also which measurement it lacks.",
      "figure": {
       "file": "w02-p3",
       "alt": "A schematic network of the Nile from Mongalla (33.1) through the Sudd (loss L) to Malakal (29.6), with the Sobat (S) joining above Malakal, the Blue Nile (50.1) joining at Khartoum, the Atbara (10.6) joining further north, a loss E along the main Nile, and Dongola (82.7) at the end.",
@@ -1971,7 +2022,7 @@
      "id": "w02-p3",
      "questions": [
       {
-       "prompt": "Use the [[data]] to write the balance from Malakal to Dongola, where the Blue Nile and the Atbara join. Enter the augmented matrix of both equations.",
+       "prompt": "Use the [[data]] to write the budget from Malakal to Dongola, where the Blue Nile and the Atbara join. Enter the augmented matrix of both budgets.",
        "expected": [
         [
          "-1",
@@ -2235,6 +2286,24 @@
        ],
        "id": "w02-p3-s6b",
        "label": "b"
+      },
+      {
+       "prompt": "Why could a more accurate gauge at Malakal not have done this?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Look back at what the two upper gauges measured in Step 3."
+       ],
+       "options": [
+        "Its remaining error would still be too large",
+        "It would still measure only the difference $L-S$",
+        "The Sobat joins too far upstream",
+        "It would change the value of $E$"
+       ],
+       "id": "w02-p3-s6c",
+       "label": "c"
       }
      ]
     }
