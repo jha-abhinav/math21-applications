@@ -17,6 +17,10 @@ from common import numbered  # noqa: E402
 
 x, y, z, r, th, s, t = symbols("x y z r theta s t", real=True)
 deg = pi / 180
+def np_ok(quoted, exact, tol):
+    """Are the rounded numbers quoted in the prose within tol of the exact ones?"""
+    return all(abs(float(a) - float(b)) <= tol for a, b in zip(quoted, exact, strict=True))
+known = {}  # results that the derivations below build on
 D = {}  # id -> derived value (number, list, or choice index)
 
 # ---------------------------------------------------------------- Week 2
