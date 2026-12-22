@@ -1,15 +1,15 @@
 # Writing a problem in steps
 
-The aim is that students understand the mathematics and can say why it answers the question. `source/content/week_02.py` is the worked example. `tests/validate_site.py` checks the rules marked with a star.
+The aim is that students understand the mathematics and can say why it answers the question. `tests/validate_site.py` checks the rules marked with a star.
 
 ## The two sides of a step
 
 Each step tells one idea twice over, from the concrete side to the abstract one:
 
-- **In the field** (`scene`): how an agronomist, chemist, or hydrologist would think about it, in their words.
-- **In the matrix** (`algebra`): what that idea is in linear algebra. It must add something: name the row, the pivot, the free unknown. Leave it empty where the matrix plays no part.
+- **In the field** (`scene`): how a hydrologist, pharmacist, or ship’s captain would think about it, in their words.
+- **In the mathematics** (`algebra`): what that idea is in the mathematics of the course. It must add something: name the row, the pivot, the partial derivative, the constraint. Leave it empty where the mathematics plays no part.
 
-Each problem names its two sides in `views`, such as "On the river" and "In the matrix". The title states the link between them ("A new gauge is a new row"), but never gives away an answer the step asks for.
+Each problem names its two sides in `views`, such as "On the river" and "In the matrix", or "At sea" and "In the calculus". The title states the link between them ("A new gauge is a new row"), but never gives away an answer the step asks for.
 
 ## Sentences
 
@@ -23,7 +23,8 @@ Each problem names its two sides in `views`, such as "On the river" and "In the 
 
 6. State each published value once, at the top of the problem. A question says where its data is: `[[data]]` or "Step n".*
 7. Ask at least one "why" in each problem, with wrong options that a student could believe.
-8. A worked step shows the decisive lines and ends with what they mean.
+8. A worked step shows the decisive lines and ends with what they mean. `tests/check_arithmetic.py` recomputes every chain of numbers in it.
+9. Where the answer is a formula, give the letters it may use, and set sample points with `points(...)`, so that any correct form is accepted.
 
 ## Where the rules come from
 

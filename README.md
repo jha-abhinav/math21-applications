@@ -71,6 +71,7 @@ python3 tests/check_figures.py      # render every figure in memory; check label
 python3 source/make_map.py          # home-page map (needs pyshp and the Natural Earth file bundled with geopandas 0.14)
 python3 source/build.py             # workbook.json, dist/ pages, CSVs, DATA_SOURCES.md, SKILL_COVERAGE.md
 python3 source/build_pdfs.py        # 18 PDFs with XeLaTeX (add week numbers to build only those)
+python3 tests/check_arithmetic.py    # recompute every chain of numbers printed in the problems
 python3 tests/validate_site.py && node tests/checker.test.cjs && python3 tests/browser_check.py
 ```
 

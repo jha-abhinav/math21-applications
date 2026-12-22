@@ -3555,7 +3555,7 @@
        "scene": "At the site, east runs along the circle of latitude, north runs along the meridian, and up points away from Earth’s center.",
        "algebra": "In Earth’s frame these are $\\hat{\\mathbf e}=(-\\sin\\lambda,\\cos\\lambda,0)$, $\\hat{\\mathbf n}=(-\\sin\\varphi\\cos\\lambda,-\\sin\\varphi\\sin\\lambda,\\cos\\varphi)$, and $\\hat{\\mathbf u}=(\\cos\\varphi\\cos\\lambda,\\cos\\varphi\\sin\\lambda,\\sin\\varphi)$. Let them be the rows of a matrix $R$.",
        "worked": [
-        "$R\\approx\\begin{bmatrix}0.9256&0.3786&0\\\\0.1481&-0.3621&0.9203\\\\0.3485&-0.8518&-0.3912\\end{bmatrix}$. East has no $z$ entry at any site, because it is perpendicular to Earth’s axis."
+        "$R\\approx\\begin{bmatrix}0.9256&0.3786&0\\\\0.1481&-0.3621&0.9203\\\\0.3484&-0.8518&-0.3912\\end{bmatrix}$. East has no $z$ entry at any site, because it is perpendicular to Earth’s axis."
        ],
        "picture": true,
        "space": 4.0,
@@ -5381,7 +5381,7 @@
        "scene": "On a sphere of radius $R$, a solid angle $\\Omega$ covers the area $\\Omega R^2$, just as an angle $\\theta$ cuts an arc $\\theta R$ from a circle.",
        "algebra": "",
        "worked": [
-        "$0.6596(6.371)^2\\approx26.8$ million km², larger than North America. The share is $0.6596/12.566\\approx5.2\\%$: one twentieth of Earth’s surface, nearly all of it ocean."
+        "$0.6596(6371)^2\\approx26.8$ million km², larger than North America. The share is $0.6596/12.566\\approx5.2\\%$: one twentieth of Earth’s surface, nearly all of it ocean."
        ],
        "picture": true,
        "space": 2.4,
