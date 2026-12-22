@@ -54,4 +54,5 @@ Designed by [Abhinav Jha](https://abhinav_jha.codeberg.page/). Built from the Ma
    - The first format, the unused visual math editor (MathLive), and the unused code for videos and picture hints were removed.
 7. **Accessibility.** The site was rebuilt to WCAG 2.1 AA. What was wrong before: formulas had no text for screen readers, answer boxes had no names that said which entry they were, several colors and most figure labels had too little contrast, some figures used color alone, and pages scrolled sideways at 320 px. `tests/browser_check.py` now tests all of this on every page.
    - The PDFs are now built with LuaLaTeX and tagged, with every formula in words. `tests/check_pdfs.py` reads all 18 by their tags, in the order of the website.
-   - Still open: a test by someone who uses a screen reader, on the pages and on the PDFs, and a run of a full PDF/UA validator (veraPDF or PAC).
+   - veraPDF 1.30.4 accepts all 18 PDFs as PDF/UA-1. Its first run found two font problems, now fixed: an optional font table that LuaTeX fills wrongly, and large brackets, roots, and integral signs without Unicode characters.
+   - Still open: a test by someone who uses a screen reader, on the pages and on the PDFs.
