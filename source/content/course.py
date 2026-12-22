@@ -18,7 +18,7 @@ HERO = {
     "eyebrow": "Math 21 · Linear algebra · Real data",
     "title": "Put the world<br>in rows and columns.",
     "text": "Nine weeks of real questions, from a rice field in Tamil Nadu to the Antarctic ozone hole and from Paris 2024 medals to the Polynesian Triangle. "
-            "Use published data to practice row reduction, linear maps, determinants, eigenvalues, and least squares.",
+            "Use published data to practice row reduction, matrix transformations, determinants, eigenvalues, and least squares.",
     "map": "World map with a dot for each place the problems visit, from the Polynesian Triangle to Jaipur, and from the Atacama Desert to Paris",
 }
 ENTRY_TIPS = ["In a matrix, write 0 for a missing term. A row that stands for an equation may be multiplied by any nonzero number."]

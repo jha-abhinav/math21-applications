@@ -151,7 +151,7 @@ P(
   step("Only differences count",
    r"Add 10 to every rating, and every prediction stays the same.",
    r"So $A$ sends $(1,1,1,1)$ to $\mathbf 0$. Every pair of teams has played, so only equal ratings predict a draw in every game. The null space contains nothing else.",
-   fields(r"Use the rank theorem to find the rank of $A$ from Step 1.", [field("the rank", "3", "", r"$\operatorname{rank}A=$")], [r"$A$ has four columns, and its null space has dimension 1."]),
+   fields(r"Use the rank-nullity theorem to find the rank of $A$ from Step 1.", [field("the rank", "3", "", r"$\operatorname{rank}A=$")], [r"$A$ has four columns, and its null space has dimension 1."]),
    choice(r"Why do the games alone not determine the ratings?",
     ["Six games are too few", r"Adding the same number to every rating gives an equally good fit", "One game was a draw", "Saudi Arabia beat Argentina"], 1, [r"What does the vector $(1,1,1,1)$ in the null space mean?"]),
    worked=r"The rank is $4-1=3$. More games would not help, since they too measure only differences. An extra condition has to choose the zero of the scale. The usual one is that the ratings add up to 0.", space=1.6),

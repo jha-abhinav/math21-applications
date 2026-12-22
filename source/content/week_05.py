@@ -87,7 +87,7 @@ P(
    r"Screen matrix $M$, from red, green, and blue to D65 color; its green column is $(0.35758,\ 0.71517,\ 0.11919)$",
   ],
   "assume": [
-   "Adaptation is one linear map, as in the web’s color standard. The eye itself is not exactly linear.",
+   "Adaptation is one matrix transformation, as in the web’s color standard. The eye itself is not exactly linear.",
   ],
  },
  steps=[

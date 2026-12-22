@@ -8,7 +8,7 @@ A self-contained practice website for UCSC Math 21, *Linear Algebra*, Weeks 2–
 |---|---|---|
 | 2 | Linear systems, row reduction, free variables | Fertilizer blend for rice (Tamil Nadu) · Balancing jet fuel combustion (ICAO) · Nile flows from the Sudd to Dongola |
 | 3 | Linear combinations, span, independence | Paris 2024 medals · Hydrogen from natural gas · Loma Prieta slip in the fault plane |
-| 4 | Linear transformations and their matrices | sRGB to XYZ and luminance · ALMA's local frame (Chile) · Jaipur's Samrat Yantra shadow |
+| 4 | Matrix transformations and their matrices | sRGB to XYZ and luminance · ALMA's local frame (Chile) · Jaipur's Samrat Yantra shadow |
 | 5 | Matrix algebra and inverses | Oral rehydration salts · Bradford color adaptation · Why CT needs more than rows and columns (London) |
 | 6 | Determinants, volume, Cramer's rule | Naica gypsum unit cell (Mexico) · Pulse oximetry · The Polynesian Triangle |
 | 7 | Subspaces, bases, rank, coordinates | Hamming's code (Bell Labs) · Monterey tides · The Antarctic ozone cycle |

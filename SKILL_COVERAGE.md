@@ -7,8 +7,8 @@ Each week’s skills (from the UCSC catalog description and recent public course
 | Skill | Practiced in |
 |---|---|
 | Turn a real problem into a linear system and its augmented matrix | p1 steps 1 and 6, p2 step 1, p3 steps 1 and 6 |
-| Row reduce, and identify the pivots and the free unknowns | p1 steps 2 and 3, p2 step 2, p3 step 2 |
-| Write the solution set in parametric form, or show that there is no solution | p1 steps 4 and 6 (no solution), p2 step 3, p3 step 3 |
+| Row reduce, and identify the pivots and the free variables | p1 steps 2 and 3, p2 step 2, p3 step 2 |
+| Give a parametric description of the solution set, or show that there is no solution | p1 steps 4 and 6 (no solution), p2 step 3, p3 step 3 |
 | Use a condition from the real situation to choose among many solutions | p1 step 5, p2 step 3, p3 steps 3 and 4 |
 
 ## Week 3: Medals, hydrogen, and an earthquake
@@ -24,10 +24,10 @@ Each week’s skills (from the UCSC catalog description and recent public course
 
 | Skill | Practiced in |
 |---|---|
-| Recognize a linear transformation, and build its matrix from the images of the basis vectors | p1 steps 1 and 2; p3 step 2 |
+| Recognize a matrix transformation, and build its matrix from the images of the basis vectors | p1 steps 1 and 2; p3 step 2 |
 | Use rotations and projections in space, and read their rows and columns | p2 steps 1 to 3; p3 steps 2 to 4 |
 | Compose transformations by multiplying matrices in the right order | p2 step 4 |
-| Find a kernel, and decide whether a transformation is one-to-one or onto | p1 steps 4 and 5; p3 step 5 |
+| Find a null space, and decide whether a matrix transformation is one-to-one or onto | p1 steps 4 and 5; p3 step 5 |
 
 ## Week 5: Salts, prints, and scanners
 
@@ -52,7 +52,7 @@ Each week’s skills (from the UCSC catalog description and recent public course
 | Skill | Practiced in |
 |---|---|
 | Find a basis and the dimension of a null space and of a column space | p1 steps 1 and 2; p3 step 2 |
-| Use the rank theorem to count free choices | p1 step 2; p2 step 2; p3 step 4 |
+| Use the rank-nullity theorem to count free choices | p1 step 2; p2 step 2; p3 step 4 |
 | Find the coordinates of a vector in a basis, including when the vectors are functions | p2 steps 1 to 3 |
 | Read a null space as a code, a cycle, or a conservation law | p1 steps 3 to 5; p3 steps 2 to 4 |
 
@@ -71,7 +71,7 @@ Each week’s skills (from the UCSC catalog description and recent public course
 |---|---|
 | Diagonalize a matrix, and use $A=PDP^{-1}$ to compute its powers | p1 step 3; p2 steps 2 and 3 |
 | Follow a system $\mathbf x_{k+1}=A\mathbf x_k$ by writing its start in eigenvectors | p2 step 3; p3 steps 2 and 3 |
-| Find the steady state of a Markov matrix | p1 steps 1 to 3 |
+| Find the steady-state vector of a stochastic matrix | p1 steps 1 to 3 |
 | Read long-run behavior and speed from the sizes of the eigenvalues | p1 step 4; p2 step 4; p3 steps 4 and 5 |
 
 ## Week 10: Planets, seasons, and a World Cup group
