@@ -123,7 +123,7 @@ P(
  closing=r"Three projections turned twelve numbers into an average of 23.5 °C, a swing of 6.4 °C, and a peak in midsummer. Splitting data into perpendicular waves is the idea of Fourier analysis.",
  sources=["hko_normals"],
  figure={"file": "w10-p2", "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted constant-plus-cosine curve, the mean drawn as a dashed line, and the residuals drawn as short vertical segments.",
-         "caption": r"The twelve months and the best single wave. Red segments are the residuals."},
+         "caption": r"The twelve months and the best single wave. The short vertical segments are the residuals."},
  photo={"file": "w10-p2.jpg", "alt": "Front view of the Hong Kong Observatory headquarters in Tsim Sha Tsui during an open day", "credit": "Stewart~惡龍", "license": "CC BY-SA 2.5", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/", "page": "https://commons.wikimedia.org/wiki/File:Front_View_-_TST_Observatory,_HK_-_2007-03-25.jpg"},
 ),
 P(

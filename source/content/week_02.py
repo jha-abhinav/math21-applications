@@ -180,7 +180,7 @@ P(
  ],
  closing=r"Balancing the reaction left one unknown free, because a reaction can run at any scale. The emission factor then depended only on carbon. Your prediction falls 1.8% short of ICAO’s because dodecane contains slightly less carbon than the fuel behind that number.",
  figure={"file": "w02-p2", "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
-         "caption": r"One row per element, one column per substance. Orange entries count atoms used, blue entries atoms made."},
+         "caption": r"One row per element, one column per substance. Positive entries count atoms used, negative entries atoms made."},
  photo={"file": "w02-p2.jpg", "alt": "An EVA Air Boeing 777 being refueled on the apron at Taiwan Taoyuan International Airport", "credit": "Bahnfrend", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:EVA_Air_Boeing_777_B-16720_Taiwan_Taoyuan_2026_(01).jpg"},
 ),
 P(

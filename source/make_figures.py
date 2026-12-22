@@ -13,7 +13,7 @@ OUT = Path(__file__).resolve().parents[1] / "dist" / "assets" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 PNG = Path(__file__).resolve().parent / "figures_png"  # raster copies for the PDFs (not served)
 PNG.mkdir(exist_ok=True)
-INK, TEAL, ACC, MUTED, LIGHT, GOLD = "#173d38", "#1d7165", "#c55d40", "#60726a", "#e4eee6", "#b8892b"
+INK, TEAL, ACC, MUTED, LIGHT, GOLD = "#173d38", "#1d7165", "#b34a2c", "#566860", "#e4eee6", "#876110"
 MIN_FONT = 11.0  # smallest type allowed in any figure; anything smaller is raised in save()
 plt.rcParams.update({
     "font.size": 12.0, "axes.labelsize": 12.5, "axes.titlesize": 13.0,
@@ -47,7 +47,7 @@ def save(f, name):
     f.savefig(PNG / f"{name}.png", bbox_inches="tight", pad_inches=0.1, dpi=220)
     plt.close(f)
 
-BLUE = "#4a78a8"
+BLUE = "#426c98"
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 def arrow3(ax, p, q, color=INK, lw=2, label=None, off=(0, 0, 0), fs=11):
@@ -71,8 +71,8 @@ def _():
     u = 150000 / 529 + 2 * c / 529; d = (50 - 0.26 * c) / 0.46; m = (50 - 0.26 * c) / 0.60
     ok = c <= cmax
     ax.axvspan(0, cmax, color=LIGHT, zorder=0)
-    for y, col, lab in ((u, INK, "urea $u$"), (d, TEAL, "DAP $d$"), (m, ACC, "muriate of potash $m$")):
-        ax.plot(c[ok], y[ok], color=col, lw=2.2, label=lab)
+    for y, col, dash, lab in ((u, INK, "-", "urea $u$"), (d, TEAL, "--", "DAP $d$"), (m, ACC, "-.", "muriate of potash $m$")):
+        ax.plot(c[ok], y[ok], color=col, lw=2.2, ls=dash, label=lab)
         ax.plot(c[~ok], y[~ok], color=col, lw=1.2, ls=":")
     ax.axhline(0, color=MUTED, lw=0.8)
     ax.plot([cmax], [0], "o", color=INK, ms=5)
@@ -94,15 +94,15 @@ def _():
     for i in range(3):
         for j in range(4):
             v = M[i][j]
-            ax.add_patch(Rectangle((j, 2 - i), 0.94, 0.9, fc="#ffffff" if v == 0 else (ACC if v > 0 else BLUE), alpha=1 if v == 0 else 0.75, ec="#c9d3cc"))
+            ax.add_patch(Rectangle((j, 2 - i), 0.94, 0.9, fc="#ffffff" if v == 0 else (ACC if v > 0 else BLUE), ec="#c9d3cc"))
             ax.text(j + 0.47, 2 - i + 0.45, f"{v}".replace("-", "−"), ha="center", va="center", color=INK if v == 0 else "white", fontsize=13)
     ax.set_xticks(np.arange(4) + 0.47); ax.set_xticklabels(cols); ax.xaxis.tick_top()
     ax.set_yticks(2 - np.arange(3) + 0.45); ax.set_yticklabels([f"{r} atoms" for r in rows], fontsize=12)
     ax.tick_params(length=0)
     for sp in ax.spines.values(): sp.set_visible(False)
     ax.set_xlim(-0.05, 3.99); ax.set_ylim(-0.05, 3.0)
-    ax.legend(handles=[Patch(fc=ACC, alpha=0.75, label="atoms used (fuel, O$_2$)"),
-                       Patch(fc=BLUE, alpha=0.75, label="atoms made (products)")],
+    ax.legend(handles=[Patch(fc=ACC, label="atoms used (fuel, O$_2$)"),
+                       Patch(fc=BLUE, label="atoms made (products)")],
               frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, columnspacing=1.5)
     save(f, "w02-p2")
 
@@ -140,14 +140,14 @@ def _():
 @fig("w03-p1")
 def _():
     f, ax = plt.subplots(figsize=(7.2, 4.3), constrained_layout=True)
-    comps = [("gold", GOLD, [6, 0, 0]), ("silver", "#9aa6ab", [505, 507, 0]), ("bronze alloy", "#b0693a", [0, 0, 437]),
+    comps = [("gold", GOLD, [6, 0, 0]), ("silver", "#9aa6ab", [505, 507, 0]), ("bronze alloy", "#a05a2c", [0, 0, 437]),
              ("Eiffel Tower iron", "#4b4f52", [18, 18, 18])]
     x = np.arange(3); bottom = np.zeros(3)
     for lab, col, vals in comps:
         ax.bar(x, vals, 0.55, bottom=bottom, color=col, label=lab, edgecolor="white", lw=0.8)
         for i, v in enumerate(vals):
             if v > 18:
-                ax.text(x[i], bottom[i] + v / 2, f"{v} g", ha="center", va="center", color="white", fontsize=11.5)
+                ax.text(x[i], bottom[i] + v / 2, f"{v} g", ha="center", va="center", color=INK if lab == "silver" else "white", fontsize=11.5)
         bottom += vals
     ax.annotate("6 g\ngold", (0.2, 4), (0.5, 70), color=GOLD, fontsize=11, ha="center", va="center",
                 arrowprops=dict(arrowstyle="->", color=GOLD, lw=1.2))
@@ -173,10 +173,10 @@ def _():
         for j in range(4):
             v = M[i, j]
             fc = "#ffffff" if v == 0 else (BLUE if v < 0 else ACC)
-            al = 0 if v == 0 else min(1, 0.35 + 0.18 * abs(v))
-            ax.add_patch(Rectangle((j, 5 - i), 0.94, 0.9, fc=fc, alpha=al if v else 1, ec="#c9d3cc"))
+            al = {0: 1, 0.5: 0.25, 1: 0.35, 2: 0.5}.get(abs(v), 1)
+            ax.add_patch(Rectangle((j, 5 - i), 0.94, 0.9, fc=fc, alpha=al, ec="#c9d3cc"))
             txt = {-0.5: "−½", 0.5: "½"}.get(v, f"{int(v):+d}".replace("-", "−") if v else "0")
-            ax.text(j + 0.47, 5 - i + 0.45, txt, ha="center", va="center", color=INK if v == 0 else "white", fontsize=12)
+            ax.text(j + 0.47, 5 - i + 0.45, txt, ha="center", va="center", color="white" if abs(v) > 2 else INK, fontsize=12)
     ax.axvline(3 - 0.03, color=INK, lw=1.2)
     ax.set_xticks(np.arange(4) + 0.47); ax.set_xticklabels(cols); ax.xaxis.tick_top()
     ax.set_yticks(5 - np.arange(6) + 0.45); ax.set_yticklabels(species, fontsize=12)
@@ -198,7 +198,7 @@ def _():
     corners = [a * s + b * u for a, b in ((-2.2, -1.2), (1.6, -1.2), (1.6, 1.6), (-2.2, 1.6))]
     a1.add_collection3d(Poly3DCollection([corners], facecolor="#cfe0d6", edgecolor=TEAL, alpha=0.4))
     for vec, lab in (((0, 2.6, 0), "N"), ((2.6, 0, 0), "E"), ((0, 0, 2.3), "up")):
-        arrow3(a1, (0, 0, 0), vec, "#8fa098", lw=1, label=lab, off=(0.08, 0.08, 0.05), fs=11.5)
+        arrow3(a1, (0, 0, 0), vec, MUTED, lw=1, label=lab, off=(0.08, 0.08, 0.05), fs=11.5)
     for vec, col, lw, lab, off in ((s, INK, 2, r"$\mathbf{s}$", (0.05, 0, -0.45)), (u, INK, 2, r"$\mathbf{u}$", (0.12, 0, 0.02)), (w, ACC, 2.6, r"$\mathbf{w}$", (-0.42, 0, -0.25))):
         arrow3(a1, (0, 0, 0), vec, col, lw=lw, label=lab, off=off, fs=13)
     a1.set_xlim(-1.5, 1.9); a1.set_ylim(-1.4, 2.0); a1.set_zlim(-1.1, 1.9); a1.view_init(elev=20, azim=-62)
@@ -223,7 +223,7 @@ def _():
     R = np.array([0.4124, 0.2126, 0.0193]); G = np.array([0.3576, 0.7152, 0.1192]); B = np.array([0.1805, 0.0722, 0.9505])
     W = R + G + B
     arrow3(a1, (0, 0, 0), R, "#c0392b", label="red", off=(0.02, 0, 0.03), fs=11.5)
-    arrow3(a1, (0, 0, 0), G, "#2e8b57", label="green", off=(0.02, 0, 0.03), fs=11.5)
+    arrow3(a1, (0, 0, 0), G, "#237a4b", label="green", off=(0.02, 0, 0.03), fs=11.5)
     arrow3(a1, (0, 0, 0), B, BLUE, label="blue", off=(0.02, 0, 0.03), fs=11.5)
     for p, q in ((R, R + G), (R + G, W)):
         a1.plot(*np.column_stack([p, q]), color=MUTED, ls=":")
@@ -280,8 +280,8 @@ def _():
     ax.plot(*np.column_stack([foot, st]), color=INK, lw=2)
     for frac in (0.35, 0.7, 1.0):
         q = foot + frac * (top - foot); ax.plot(*np.column_stack([q + 14 * s, P(q)]), color=GOLD, lw=1.1)
-    ax.scatter(*st, color=ACC, s=30); ax.text(*(st + np.array([3, -4, -1])), "shadow of\nthe top", color=ACC, fontsize=11.5, va="top")
-    ax.plot([0, 0], [y0, 70], [0, 0], color=MUTED, ls="--", lw=0.9); ax.text(0, 70, 0.5, "north", color=MUTED, fontsize=11.5)
+    ax.scatter(*st, color=ACC, s=30, depthshade=False); ax.text(*(st + np.array([3, -4, -1])), "shadow of\nthe top", color=ACC, fontsize=11.5, va="top", zorder=50)
+    ax.plot([0, 0], [y0, 70], [0, 0], color=MUTED, ls="--", lw=0.9); ax.text(0, 70, 0.5, "north", color=INK, fontsize=11.5, zorder=50)
     ax.text(*(top + np.array([2, 1, 1.5])), "top of the wall", color=INK, fontsize=11.5)
     ax.text(*(top + 14 * s + np.array([-2, -3, 2.5])), "sunlight", color=GOLD, fontsize=11.5)
     ax.set_xlim(-12, 38); ax.set_ylim(-5, 70); ax.set_zlim(0, 30); ax.view_init(elev=32, azim=-58)
@@ -392,7 +392,7 @@ def _():
     a1.set_title("Columns of $E$ and the area they span", color=INK, fontsize=12.5)
     wl = [660, 800, 940]; hbo = [319.6, 816, 1214]; hb = [3226.56, 761.72, 693.44]
     a2.plot(wl, hbo, "o-", color=ACC, lw=2, label="with oxygen")
-    a2.plot(wl, hb, "s-", color=BLUE, lw=2, label="without oxygen")
+    a2.plot(wl, hb, "s--", color=BLUE, lw=2, label="without oxygen")
     a2.set_yscale("log"); a2.set_xticks(wl); a2.set_xlabel("wavelength (nm)"); a2.set_ylabel("absorption")
     a2.legend(frameon=False, loc="upper right", handlelength=1.4)
     a2.set_title("Three tabulated wavelengths", color=INK, fontsize=12.5)
@@ -474,7 +474,7 @@ def _():
     t = np.linspace(0, 48, 1000)
     m2 = 0.491 * np.cos(np.radians(28.984104 * t - 309.4)); k1 = 0.366 * np.cos(np.radians(15.041069 * t - 99.3))
     ax.plot(t, m2, color=TEAL, lw=1.3, ls="--", label="M2: 0.491 m, period 12.42 h")
-    ax.plot(t, k1, color=GOLD, lw=1.3, ls="--", label="K1: 0.366 m, period 23.93 h")
+    ax.plot(t, k1, color=GOLD, lw=1.5, ls="-.", label="K1: 0.366 m, period 23.93 h")
     ax.plot(t, m2 + k1, color=INK, lw=2.4, label="$h(t)$ = M2 + K1")
     h12 = 0.491 * np.cos(np.radians(28.984104 * 12 - 309.4)) + 0.366 * np.cos(np.radians(15.041069 * 12 - 99.3))
     ax.plot([12], [h12], "o", color=ACC, ms=7)
@@ -584,7 +584,7 @@ def _():
     pos = {"A": (0, 1.6), "B": (2.4, 1.9), "C": (1.4, 0), "D": (-1.0, -0.9)}
     rad = {k: 0.9 * np.sqrt(v) for k, v in pr.items()}
     for k, (x, y) in pos.items():
-        ax.add_patch(Circle((x, y), rad[k], fc=ACC if k == "C" else TEAL, alpha=0.85, ec="white"))
+        ax.add_patch(Circle((x, y), rad[k], fc=ACC if k == "C" else TEAL, ec="white"))
         big = rad[k] > 0.3
         ax.text(x if big else x - 0.32, y + 0.03 if big else y, k, ha="center", va="center",
                 color="white" if big else INK, fontsize=13 if big else 12)
@@ -625,7 +625,7 @@ def _():
     f, ax = plt.subplots(figsize=(7.2, 4.2), constrained_layout=True)
     k = np.linspace(0, 150, 600); l1, l2 = 98 / 99, 21 / 22
     m = l1 ** k; h = 2 / 7 * (l1 ** k - l2 ** k)
-    ax.plot(k, m, color=TEAL, lw=2.2, label="Lake Michigan, $m_k$"); ax.plot(k, h, color=ACC, lw=2.2, label="Lake Huron, $h_k$")
+    ax.plot(k, m, color=TEAL, lw=2.2, label="Lake Michigan, $m_k$"); ax.plot(k, h, color=ACC, lw=2.2, ls="--", label="Lake Huron, $h_k$")
     ax.text(108, 0.78, "after the fast mode fades,\n$h_k$ follows $m_k$ at a fixed ratio", color=ACC, fontsize=11.5,
             ha="center", va="center")
     ax.set_xlabel("years after the pollutant enters Lake Michigan"); ax.set_ylabel("fraction of the initial amount")

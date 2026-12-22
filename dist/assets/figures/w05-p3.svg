@@ -103,12 +103,12 @@ z
    <g id="patch_10">
     <path d="M 30.45313 38.671307 
 Q 120.037972 128.256148 208.199788 216.417964 
-" clip-path="url(#p20c4da7417)" style="fill: none; stroke: #c55d40; stroke-width: 1.8; stroke-linecap: round"/>
+" clip-path="url(#p20c4da7417)" style="fill: none; stroke: #b34a2c; stroke-width: 1.8; stroke-linecap: round"/>
     <path d="M 206.219889 210.478267 
 L 208.199788 216.417964 
 L 202.260091 214.438065 
 z
-" clip-path="url(#p20c4da7417)" style="fill: #c55d40; stroke: #c55d40; stroke-width: 1.8; stroke-linecap: round"/>
+" clip-path="url(#p20c4da7417)" style="fill: #b34a2c; stroke: #b34a2c; stroke-width: 1.8; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- $\mu_1$ -->
@@ -575,7 +575,7 @@ z
    </g>
    <g id="text_9">
     <!-- diagonal -->
-    <g style="fill: #c55d40" transform="translate(193.611011 244.734098) scale(0.115 -0.115)">
+    <g style="fill: #b34a2c" transform="translate(193.611011 244.734098) scale(0.115 -0.115)">
      <defs>
       <path id="DejaVuSans-47" d="M 2906 2969 
 L 2906 4863 
@@ -1136,7 +1136,7 @@ z
    </g>
    <g id="text_19">
     <!-- diagonal: $\sqrt{2}\,(\mu_1+\mu_4)=0.59\sqrt{2}$ -->
-    <g style="fill: #c55d40" transform="translate(289.733917 51.724197) scale(0.115 -0.115)">
+    <g style="fill: #b34a2c" transform="translate(289.733917 51.724197) scale(0.115 -0.115)">
      <defs>
       <path id="DejaVuSans-1d" d="M 750 794 
 L 1409 794 
