@@ -53,7 +53,7 @@ function feedback(id,result,restoring){  // restoring: re-showing a saved check 
  line.replaceChildren();line.className='feedback';if(isGrid(q))markGrid(q,section,result);
  if(!result){if(input&&!isGrid(q))input.removeAttribute('aria-invalid');return;}
  const head=document.createElement('strong'),body=document.createElement('span');line.append(head,' ',body);
- if(result.correct){head.textContent='✓ Correct.';body.textContent=section.closest('.step')?'Your work on paper agrees with this.':'Check that your written setup and units support this result.';line.classList.add('success');}
+ if(result.correct){head.textContent='✓ Correct.';body.textContent=section.closest('.step')?'':'Check that your written setup and units support this result.';line.classList.add('success');}
  else if(result.invalid){head.textContent='⚠ Not checked yet:';body.textContent=result.message;line.classList.add('format-error');}
  else{
   if(!restoring)attempts[id]=(attempts[id]||0)+1;
@@ -69,7 +69,7 @@ function feedback(id,result,restoring){  // restoring: re-showing a saved check 
   else if(result.wrongParts&&result.wrongParts.length)notes.push((result.wrongParts.length===1?'Component ':'Components ')+result.wrongParts.join(' and ')+(result.wrongParts.length===1?' is':' are')+' not right.');
   else if(q.kind!=='choice')notes.push('Check the setup against the model first, then the arithmetic and the units.');
   const hintButton=section.querySelector('[data-hint]');
-  notes.push(hintButton&&!hintButton.disabled?'Try “Need a hint?” for a step in the right direction.':section.closest('.step')?'Compare your paper with this step worked out below.':'Compare your work with the full solution below.');
+  if(!section.closest('.step'))notes.push(hintButton&&!hintButton.disabled?'Try “Need a hint?” for a step in the right direction.':'Compare your work with the full solution below.');
   body.textContent=notes.join(' ');line.classList.add('retry');
   if(!restoring){void line.offsetWidth;line.classList.add('pulse');}  // restart the nudge animation on every wrong try
  }

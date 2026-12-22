@@ -58,12 +58,12 @@ mass = lambda a_: a_.get("C", 0)*MC + a_.get("H", 0)*MH + a_.get("O", 0)*MO
 Mfuel = mass(atoms[0])
 per_kg = [ns[j]*mass(atoms[j]) / (ns[0]*Mfuel) for j in range(4)]
 D["w02-p2-s4a"] = [Mfuel, mass(atoms[2])]
-D["w02-p2-s4b"] = per_kg[2]
+D["w02-p2-s4b"] = [per_kg[2]]
 assert abs(N(per_kg[2]) - 3.157) / 3.157 < 0.02  # within 2% of ICAO's constant
 D["w02-p2-s5"] = [per_kg[1], 1 + per_kg[1] - per_kg[2]]
 assert 1 + per_kg[1] - per_kg[2] == per_kg[3]  # conservation of mass, exactly
 D["w02-p2-s6a"] = [100*12*MC/Mfuel, 100*Q(3157, 1000)*MC/mass(atoms[2])]
-D["w02-p2-s6b"] = 12*MC/(12*MC + 24*MH) * mass(atoms[2])/MC  # carbon fraction times CO2 per kg of carbon
+D["w02-p2-s6b"] = [12*MC/(12*MC + 24*MH) * mass(atoms[2])/MC]
 # P3: conservation on each reach, from the gauged flows.
 Lv, Sv, Ev = symbols("L S E")
 G = {k: Q(v) for k, v in {"mongalla": "33.1", "malakal": "29.6", "blue": "50.1", "atbara": "10.6", "dongola": "82.7", "sudd": "16.9", "tail": "16.1"}.items()}
@@ -80,7 +80,7 @@ nile = solve([upper, lower], [Lv, Ev], dict=True)[0]
 Lt = nile[Lv].subs(Sv, t_v); assert diff(Lt, t_v) == 1
 D["w02-p3-s3a"] = [Lt, Lt.subs(t_v, 0)]
 D["w02-p3-s3b"] = 2; assert simplify(Lt - t_v).is_number
-D["w02-p3-s4"] = solve(nile[Lv] - G["sudd"], Sv)[0]
+D["w02-p3-s4"] = [solve(nile[Lv] - G["sudd"], Sv)[0]]
 entering = G["malakal"] + G["blue"] + G["atbara"]
 D["w02-p3-s5"] = [(G["blue"] + G["atbara"])/G["malakal"], 100*nile[Ev]/entering]
 assert abs(N(D["w02-p3-s5"][0]) - 2) < 0.1  # FAO: about twice

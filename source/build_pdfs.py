@@ -26,7 +26,7 @@ def tex(s):
         if part.startswith("$") and part.endswith("$") and len(part) > 1:
             out.append(part)
         else:
-            out.append("".join(SPECIAL.get(c, c) for c in part))
+            out.append("".join(SPECIAL.get(c, c) for c in part).replace("[[data]]", r"\emph{published values}"))
     return "".join(out)
 
 def items(xs, env="itemize"):
@@ -111,7 +111,7 @@ def week_tex(w, solutions):
     t += r"\begin{panel}{The idea this week}" + tex(w["overview"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Skills this week}" + items(w["skills"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Key facts}" + items(w["formulas"]) + r"\end{panel}" + "\n"
-    how = ("Work each step on paper, then check that step online, with hints and worked steps, at" if any("steps" in p for p in w["problems"]) else
+    how = ("Work each step on paper, then check it online at" if any("steps" in p for p in w["problems"]) else
            "Work on paper first. Check your final answers, hints, and full solutions online at")
     t += (r"\small " + how + r"\\ "
           r"\url{https://jha-abhinav.github.io/math21-applications/week-" + f"{n:02d}" + r".html}.\normalsize" + "\n")

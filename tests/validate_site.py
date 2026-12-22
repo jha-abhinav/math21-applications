@@ -13,6 +13,20 @@ used = {k for w in data['weeks'] for p in w['problems'] for k in p['sources']}
 assert set(data['sources']) == used, ('unused or missing sources', set(data['sources']) ^ used)
 for w in data['weeks']:
     assert {k for p in w['problems'] for k in p['sources']} == set(w['sources']), ('week source list', w['week'])
+def words(text):
+    return len(re.sub(r'\$[^$]*\$', 'x', text).split())
+def numbers(text):
+    return {float(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', text.replace('{,}', ''))}
+def unshown(p, s):
+    """Numbers a stored answer is computed from that the student has not met: not published at the top of the problem, not in this step, not in an earlier one."""
+    checks = [q for q in p['questions'] if q['id'] in s['checks']]
+    earlier = [t for e in p['steps'][:p['steps'].index(s)] for t in [e['text'], *e['worked']]]
+    shown = numbers(' '.join([*p['modelSpec']['data'], *p['modelSpec']['assume'], *earlier, s['text'], *(q['prompt'] for q in checks)]))
+    shown |= {x / 100 for x in shown} | {100.0}  # a percentage may be used as a decimal
+    if any('_{' in t for t in [s['text'], *earlier]): shown |= {1.0, 2.0}  # atoms per molecule, read from a formula such as CO2
+    formulas = [e for q in checks if q['kind'] in ('number', 'fields') for e in ([q['expected']] if q['kind'] == 'number' else [f['expected'] for f in q['fields']])]
+    formulas += [e for q in checks if q['kind'] == 'matrix' for row in q['expected'] for e in row]
+    return {x for e in formulas if re.search(r'\d\S*[-+*/]', e) and not re.fullmatch(r'-?\d+/\d+', e) for x in numbers(e) - shown}
 problems = [p for w in data['weeks'] for p in w['problems']]
 questions = [q for p in problems for q in p['questions']]
 assert len(problems) == 27 and len({q['id'] for q in questions}) == len(questions)
@@ -26,8 +40,13 @@ for p in problems:
         assert sum(s['picture'] for s in p['steps']) == 1, (p['id'], 'the figure belongs to exactly one step')
         for s in p['steps']:
             assert s['checks'] and s['worked'] and s['title'], (s['id'], 'needs a check and a worked version')
-            n_words = len(re.sub(r'\$[^$]*\$', 'x', s['text']).split()); assert 40 <= n_words <= 150, (s['id'], 'paragraph words', n_words)
-        assert p['closing'] and p['model'], p['id']
+            assert 10 <= words(s['text']) <= 60, (s['id'], 'paragraph words', words(s['text']))
+            assert max(words(q['prompt']) for q in p['questions'] if q['id'] in s['checks']) <= 45, (s['id'], 'question too long')
+            assert sum(map(words, s['worked'])) <= 90, (s['id'], 'worked step words')
+            assert not unshown(p, s), (s['id'], 'needs numbers that are neither published values nor results of an earlier step', unshown(p, s))
+            asked = s['text'] + ' '.join(q['prompt'] for q in p['questions'] if q['id'] in s['checks'])
+            assert s is p['steps'][0] or '[[data]]' in asked or re.search(r'Step \d', asked), (s['id'], 'does not say where its data is')
+        assert p['closing'] and words(p['closing']) <= 60 and p['model'], p['id']
         for q in p['questions']:  # a row with one nonzero entry matches every other such row, so it cannot be compared up to a multiple
             if q['kind'] == 'matrix' and q['compare'] == 'rows':
                 assert all(row[-1] in ('0',) or any(x != '0' for x in row[:-1]) for row in q['expected']), (q['id'], 'compare entries instead')
@@ -44,7 +63,7 @@ for p in problems:
     assert ph['file'] == p['id'] + '.jpg', (p['id'], 'photo file name')
     photo_path = DIST / 'assets/photos' / ph['file']
     assert photo_path.is_file() and photo_path.stat().st_size > 1000 and photo_path.read_bytes().startswith(b'\xff\xd8'), (p['id'], 'photo file')
-    n_words = len(re.sub(r'\$[^$]*\$', 'x', p['context']).split()); assert 60 <= n_words <= 140, (p['id'], 'context words', n_words)
+    n_words = len(re.sub(r'\$[^$]*\$', 'x', p['context']).split()); assert (30 if 'steps' in p else 60) <= n_words <= (70 if 'steps' in p else 140), (p['id'], 'context words', n_words)
     for q in p['questions']:
         if q['kind'] == 'choice': assert 0 <= int(q['expected']) < len(q['options'])
 class Page(HTMLParser):
@@ -89,7 +108,7 @@ for week in data['weeks']:
     html = (DIST / f'week-{n:02d}.html').read_text(encoding='utf-8')
     assert 'class="week-idea"' in html and 'Key facts' in html, (n, 'week overview')
     assert html.count('class="problem-photo"') == 3, (n, 'problem photos')
-    ow = len(re.sub(r'\$[^$]*\$', 'x', week['overview']).split()); assert 100 <= ow <= 180, (n, 'overview words', ow)
+    ow = len(re.sub(r'\$[^$]*\$', 'x', week['overview']).split()); assert (30 <= ow <= 80) if any('steps' in p for p in week['problems']) else (100 <= ow <= 180), (n, 'overview words', ow)
     for suffix in ('', '_solutions'):
         pdf = DIST / 'downloads' / f'application_worksheet_week_{n:02d}{suffix}.pdf'
         assert pdf.read_bytes().startswith(b'%PDF-'), pdf

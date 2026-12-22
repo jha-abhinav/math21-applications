@@ -158,8 +158,11 @@ ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</summary>
     '<li>LaTeX such as \\frac{1}{2}, \\sqrt{2}, and \\pi also works. Units are shown beside each box; leave them out of your answer.</li></ul>'
     '<p>Hints and solutions are built into the page, and nothing you type is sent anywhere: your answers and notes stay in this browser. This is an ungraded practice site.</p></details>')
 
-STEP_HELP = ('<li>A matrix has one box per entry. Write 0 where a term is missing; fractions such as -3/8 are fine. When a step asks for your equations as a matrix, any nonzero multiple of a row is accepted, because it is the same equation. After a row operation the entries themselves are compared.</li>'
-    '<li>When a box asks for a formula, use the letter named in the step, as in (5 - 2c)/3.</li>')
+STEP_ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</summary><ul class="format-list">'
+    '<li>Type numbers or formulas, such as 3/2, 1.5, sqrt(2), or (5 - 2c)/3. Leave out units.</li>'
+    '<li>Round decimals to two places, unless the box says otherwise.</li>'
+    '<li>In a matrix, write 0 for a missing term. A row that stands for an equation may be multiplied by any nonzero number.</li></ul>'
+    '<p>Your answers stay in this browser.</p></details>')
 
 PRECISION = {3: "to three decimal places", 2: "to two decimal places", 1: "to one decimal place", 0: "to the nearest whole number", -1: "to the nearest 10", -2: "to the nearest 100"}
 
@@ -178,12 +181,12 @@ def matrix_html(q):
         name = rows[i] if rows else f"Row {i + 1}"
         body += "<tr>" + (f'<th scope="row">{rich(name)}</th>' if rows else "")
         body += "".join(f"<td{line(j)}>" + cell_html(f"{name}, column {j + 1}") + "</td>" for j in range(len(row))) + "</tr>"
-    return f'<div class="matrix-wrap"><table class="matrix-entry">{head}<tbody>{body}</tbody></table></div>'
+    return f'<div class="matrix-wrap"><table class="matrix-entry">{head}<tbody>{body}</tbody></table></div>'  + (f'<p class="entry-note">{esc(q["note"])}</p>' if q["note"] else "")
 
 def fields_html(q):
     out = ""
     for f in q["fields"]:
-        note = f'formula in {f["variable"]}' if "variable" in f else ("" if "decimals" not in f else "checked " + PRECISION[f["decimals"]])
+        note = PRECISION[f["decimals"]] if "decimals" in f and numeric(f["expected"]) != round(numeric(f["expected"]), f["decimals"]) else ""
         out += (f'<label class="field{" field-formula" if "variable" in f else ""}"><span class="field-lead">{rich(f["lead"])}</span>' + cell_html(f["name"])
                 + (f'<span class="answer-unit">{esc(f["units"])}</span>' if f["units"] else "") + (f'<small>{note}</small>' if note else "") + "</label>")
     return f'<div class="field-list">{out}</div>'
@@ -226,6 +229,10 @@ def figure_html(p):
     return (f'<figure class="model-figure"><img src="assets/figures/{f["file"]}.svg?v={VER}" alt="{attr(f["alt"])}" loading="lazy">'
             f'<figcaption>{rich(f["caption"])}</figcaption></figure>')
 
+def with_link(html_text, pid):
+    """[[data]] in a step becomes a link to the published values, which are stated once at the top of the problem."""
+    return html_text.replace("[[data]]", f'<a href="#{pid}-data">published values</a>')
+
 def step_html(p, s, i):
     """Paragraph, then its own check, then the same step worked out."""
     checks = {q["id"]: q for q in p["questions"]}
@@ -235,7 +242,7 @@ def step_html(p, s, i):
           + "".join(f"<p>{rich(w)}</p>" for w in s["worked"]) + "</div></details>")
     if s["picture"]:
         h += f'<details class="step-worked step-picture" data-picture="{s["id"]}"><summary>Compare your work with the picture</summary>{figure_html(p)}</details>'
-    return h + "</section>"
+    return with_link(h, p["id"]) + "</section>"
 
 def problem_head(p, i):
     return (f'<article class="problem-card" id="{p["id"]}"><div class="problem-heading"><span class="eyebrow">Problem {i:02d} · {esc(p["region"])}</span>'
@@ -249,7 +256,7 @@ def problem_steps_html(p, i):
     lis = lambda xs: "".join(f"<li>{rich(x)}</li>" for x in xs)
     return (problem_head(p, i)
          + f'<section class="model-panel" aria-label="What we start from"><h3 class="model-title">What we start from</h3><div class="model-grid">'
-         f'<div class="model-step model-data"><h4>Published values</h4><ul>{lis(ms["data"])}</ul><p class="source-links">Source: {src_links}</p></div>'
+         f'<div class="model-step model-data" id="{p["id"]}-data"><h4>Published values</h4><ul>{lis(ms["data"])}</ul><p class="source-links">Source: {src_links}</p></div>'
          f'<div class="model-step model-assume"><h4>Assumptions</h4><ul>{lis(ms["assume"])}</ul></div></div></section>'
          + "".join(step_html(p, s, j) for j, s in enumerate(p["steps"], 1))
          + f'<section class="closing"><h3>What you have found</h3><p>{rich(p["closing"])}</p></section></article>')
@@ -282,9 +289,9 @@ def problem_html(p, i):
 def week_page(w, prev_n, next_n):
     n = w["week"]; nq = sum(len(p["questions"]) for p in w["problems"])
     steps = any("steps" in p for p in w["problems"])
-    side_note = ("<strong>One step at a time.</strong><p>Work each step on paper, then check that work in the boxes right below it before you go on.</p>" if steps else
+    side_note = ("<strong>One step at a time.</strong><p>Work it on paper, check it, then go on.</p>" if steps else
                  "<strong>Work on paper first.</strong><p>Answer checks verify final expressions, not the reasoning that earns full credit.</p>")
-    answer_help = ANSWER_HELP.replace("<li>LaTeX such as", STEP_HELP + "<li>LaTeX such as") if steps else ANSWER_HELP
+    answer_help = STEP_ANSWER_HELP if steps else ANSWER_HELP
     side = "".join(f'<a href="week-{x["week"]:02d}.html" {"aria-current=\"page\"" if x["week"] == n else ""}><span>{x["week"]:02d}</span>{esc(x["title"])}</a>' for x in DATA["weeks"])
     theory = ('<h2 class="ref-heading">Read the theory</h2><p><a href="https://understandinglinearalgebra.org/"><cite>Understanding Linear Algebra</cite></a> '
               'by David Austin (free, CC BY 4.0)</p><ul>'
