@@ -33,10 +33,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Multiply matrices and interpret the product as a composition, checking dimensions and order | p1 steps 1 and 2; p2 steps 1 and 2 |
-| Find the inverse of a square matrix (for example by row reducing $[\,A\mid I\,]$) and use it to solve $A\mathbf x=\mathbf b$ | p1 step 3; p2 steps 3 and 4 |
-| Use the invertible matrix theorem to decide invertibility from pivots, rank, or the null space | p3 steps 2 and 3 |
-| Interpret a non-invertible matrix in an application: which inputs it cannot distinguish | p1 step 4; p3 steps 3 to 5 |
+| Multiply matrices, and read the product as one transformation after another | p1 steps 1 and 2; p2 steps 1 and 2 |
+| Find an inverse, and use it to solve $A\mathbf x=\mathbf b$ | p1 step 3; p2 steps 3 and 4 |
+| Decide whether a matrix is invertible from its pivots, its rank, or its null space | p3 steps 2 and 3 |
+| Say what a non-invertible matrix cannot distinguish | p1 step 4; p3 steps 3 to 5 |
 
 ## Week 6: Crystals, oximeters, and an ocean triangle
 

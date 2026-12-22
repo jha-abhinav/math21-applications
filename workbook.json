@@ -4142,18 +4142,18 @@
    "week": 5,
    "title": "Salts, prints, and scanners",
    "subtitle": "The Return of the Inverse",
-   "overview": "Matrices can be added, scaled, and multiplied, and multiplication is composition: $AB\\mathbf x$ means do $B$, then $A$, as when a photo’s colors pass from screen primaries to XYZ and then on to the lighting a print is judged under. A square matrix $A$ is invertible when some matrix $A^{-1}$ undoes it, $A^{-1}A=AA^{-1}=I$, and then $A\\mathbf x=\\mathbf b$ has exactly one solution, $\\mathbf x=A^{-1}\\mathbf b$, for every right-hand side. That is what makes an inverse useful in practice: compute it once, then turn any target into a recipe, such as grams of salts for an oral rehydration solution, or any measurement into a cause. The invertible matrix theorem ties together many equivalent conditions: $A$ is invertible exactly when it has a pivot in every row and column, when its columns are independent, and when $A\\mathbf x=\\mathbf 0$ has only the zero solution. Failure is as informative. A CT scanner whose measurements only add up rows and columns of an image has a non-invertible matrix, and some images are invisible to it until a new direction of measurement is added.",
+   "overview": "Multiplying matrices chains one transformation after another. Inverting a matrix runs a transformation backward, from the result to its cause: from target concentrations to a recipe, or from a printed color back to the screen. Not every matrix can be inverted. When one cannot, the reason is always the same: two different inputs give the same output, and no calculation can tell them apart.",
    "skills": [
-    "Multiply matrices and interpret the product as a composition, checking dimensions and order",
-    "Find the inverse of a square matrix (for example by row reducing $[\\,A\\mid I\\,]$) and use it to solve $A\\mathbf x=\\mathbf b$",
-    "Use the invertible matrix theorem to decide invertibility from pivots, rank, or the null space",
-    "Interpret a non-invertible matrix in an application: which inputs it cannot distinguish"
+    "Multiply matrices, and read the product as one transformation after another",
+    "Find an inverse, and use it to solve $A\\mathbf x=\\mathbf b$",
+    "Decide whether a matrix is invertible from its pivots, its rank, or its null space",
+    "Say what a non-invertible matrix cannot distinguish"
    ],
    "formulas": [
-    "$(AB)_{ij}=\\sum_k a_{ik}b_{kj}$; $(AB)^{-1}=B^{-1}A^{-1}$ and $(A^T)^{-1}=(A^{-1})^T$ when the inverses exist",
-    "If $A$ is invertible, $A\\mathbf x=\\mathbf b$ has the unique solution $\\mathbf x=A^{-1}\\mathbf b$; row reducing $[\\,A\\mid I\\,]$ to $[\\,I\\mid A^{-1}\\,]$ finds $A^{-1}$",
-    "For $2\\times2$: $\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1}=\\dfrac{1}{ad-bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$ when $ad-bc\\neq0$",
-    "Invertible matrix theorem ($n\\times n$): $A$ invertible $\\iff$ $n$ pivots $\\iff$ columns independent $\\iff$ $A\\mathbf x=\\mathbf 0$ only for $\\mathbf x=\\mathbf 0$ $\\iff$ $\\operatorname{rank}A=n$"
+    "$(AB)\\mathbf x=A(B\\mathbf x)$, and $(AB)^{-1}=B^{-1}A^{-1}$ when both inverses exist",
+    "If $A$ is invertible, $A\\mathbf x=\\mathbf b$ has the one solution $\\mathbf x=A^{-1}\\mathbf b$; row reducing $[\\,A\\mid I\\,]$ to $[\\,I\\mid A^{-1}\\,]$ finds the inverse",
+    "An $n\\times n$ matrix is invertible exactly when it has $n$ pivots, that is, when its columns are independent, or when $A\\mathbf x=\\mathbf 0$ only for $\\mathbf x=\\mathbf 0$",
+    "The rank of a matrix is its number of pivots"
    ],
    "theory": [
     [
@@ -4178,86 +4178,87 @@
      "place": "UNICEF Supply Catalogue (oral rehydration salts)",
      "lat": null,
      "lon": null,
-     "context": "Oral rehydration salts treat the dehydration caused by diarrhea, and UNICEF supplies them as sachets of four ingredients to be dissolved in one liter of clean water: glucose, sodium chloride, potassium chloride, and trisodium citrate. The specification lists both the grams of each ingredient and the concentrations of the ions they release. Each ingredient contributes a fixed amount of each ion per gram, so the recipe-to-ions map is a matrix. Given a recipe, multiplying gives the ions; given target ions, the inverse matrix gives the recipe. What sodium does the published recipe deliver, what recipe hits the targets exactly, and what is the solution’s total osmolarity?",
+     "views": [
+      "At the bench",
+      "In the matrix"
+     ],
+     "context": "A pharmacist thinks of a salt solution as ions, not powders: once a powder has dissolved, only the concentration of each ion matters. Oral rehydration salts, which treat dehydration from diarrhea, come as four powders to dissolve in one liter of water. What concentrations does the published recipe give, and which recipe would hit the targets exactly?",
+     "modelSpec": {
+      "data": [
+       "Recipe for one liter: sodium chloride 2.6 g, potassium chloride 1.5 g, trisodium citrate 2.9 g, glucose 13.5 g",
+       "Targets (mmol/l): sodium 75, chloride 65, potassium 20, citrate 10, glucose 75; total 245",
+       "Molar masses (g/mol): sodium chloride 58.440, potassium chloride 74.548, trisodium citrate 294.099, glucose 180.156"
+      ],
+      "assume": [
+       "Every powder dissolves completely. One unit of trisodium citrate gives three sodium ions and one citrate ion.",
+       "The solution fills exactly one liter."
+      ]
+     },
+     "steps": [
+      {
+       "title": "Each powder is a column",
+       "scene": "A gram of a powder with molar mass $M$ holds $1000/M$ *millimoles* (mmol) of it. So a gram of sodium chloride releases $1000/58.440\\approx17.11$ mmol of sodium and as much chloride.",
+       "algebra": "Each powder gives one column of a matrix $A$: what one gram of it adds to each of the five concentrations.",
+       "worked": [
+        "One gram is $1000/294.099\\approx3.40$ mmol of the salt. It gives 3.40 mmol of citrate and $3(3.40)=10.20$ mmol of sodium."
+       ],
+       "picture": false,
+       "space": 2.4,
+       "id": "w05-p1-s1",
+       "checks": [
+        "w05-p1-s1"
+       ]
+      },
+      {
+       "title": "A recipe times the matrix gives the ions",
+       "scene": "Before mixing anything, a pharmacist predicts every concentration. Their sum is the *osmolarity*, which has a target of its own.",
+       "algebra": "If $\\mathbf g$ lists the grams of the four powders, the concentrations are $A\\mathbf g$. Each entry collects one ion from every powder that releases it.",
+       "worked": [
+        "Sodium 74.1, chloride 64.6, potassium 20.1, citrate 9.9, and glucose 74.9 mmol/l. Each is within 1.5% of its target, and the sum, 243.6, is close to 245. The small gaps come from rounding each powder to a tenth of a gram."
+       ],
+       "picture": true,
+       "space": 3.6,
+       "id": "w05-p1-s2",
+       "checks": [
+        "w05-p1-s2"
+       ]
+      },
+      {
+       "title": "Working backward needs an inverse",
+       "scene": "Now start from the targets and ask for the recipe that meets them exactly.",
+       "algebra": "Set the chloride row aside. The other four rows form a square matrix $A_4$ with four pivots, so it is *invertible*: for every target $\\mathbf c$ there is exactly one recipe, $\\mathbf g=A_4^{-1}\\mathbf c$.",
+       "worked": [
+        "Citrate salt: $10(294.099)/1000\\approx2.94$ g. It brings 30 mmol of sodium, so sodium chloride supplies the other 45: $45(58.440)/1000\\approx2.63$ g. Potassium chloride: 1.49 g. Glucose: 13.51 g."
+       ],
+       "picture": false,
+       "space": 3.2,
+       "id": "w05-p1-s3",
+       "checks": [
+        "w05-p1-s3"
+       ]
+      },
+      {
+       "title": "The row set aside takes care of itself",
+       "scene": "No powder carries a net charge, so the charges in the solution balance: chloride equals sodium plus potassium, minus three times citrate.",
+       "algebra": "So the chloride row of $A$ is a combination of the other rows. Once the other targets are met, its value is already decided.",
+       "worked": [
+        "$75+20-30=65$ mmol/l, exactly the published target. Asking for 70 makes the five equations inconsistent. A powder that brings sodium without chloride would add a new column and remove the obstacle."
+       ],
+       "picture": false,
+       "space": 1.8,
+       "id": "w05-p1-s4",
+       "checks": [
+        "w05-p1-s4a",
+        "w05-p1-s4b"
+       ]
+      }
+     ],
+     "closing": "Forward, the matrix turned a recipe into ions. Backward, its inverse turned targets into a recipe. The fifth equation could not be chosen freely, because chemistry had already tied it to the others.",
      "model": "The recipe, the ion targets, and the atomic weights are published; complete dissolving into separate ions, in exactly one liter, is the model.",
      "sources": [
       "unicef_ors",
       "ciaaw"
      ],
-     "modelSpec": {
-      "data": [
-       "Per sachet for 1 liter: anhydrous glucose 13.5 g; sodium chloride 2.6 g; trisodium citrate dihydrate 2.9 g; potassium chloride 1.5 g",
-       "Prepared solution: sodium 75, chloride 65, citrate 10, potassium 20, glucose 75 mmol/l (each ±10%); osmolarity 245 mOsm/l",
-       "Conventional atomic weights: Na 22.990, Cl 35.45, K 39.098, C 12.011, H 1.008, O 15.999"
-      ],
-      "assume": [
-       "Each salt dissolves completely into separate ions; trisodium citrate dihydrate, $\\mathrm{Na_3C_6H_5O_7\\cdot2H_2O}$, gives three Na⁺ and one citrate.",
-       "The powder makes exactly 1.000 liter of solution, and osmolarity is the sum of the five concentrations."
-      ],
-      "model": [
-       "Molar masses (g/mol): NaCl 58.440, KCl 74.548, citrate salt 294.099, glucose 180.156",
-       "Ingredients $\\mathbf g=(g_1,g_2,g_3,g_4)$ in grams of NaCl, KCl, citrate salt, glucose; ions in mmol/l: $\\mathbf c=A\\mathbf g$ with rows Na, Cl, K, citrate, glucose",
-       "$A=\\begin{bmatrix}\\frac{1000}{58.440}&0&\\frac{3000}{294.099}&0\\\\\\frac{1000}{58.440}&\\frac{1000}{74.548}&0&0\\\\0&\\frac{1000}{74.548}&0&0\\\\0&0&\\frac{1000}{294.099}&0\\\\0&0&0&\\frac{1000}{180.156}\\end{bmatrix}$ ($5\\times4$)"
-      ]
-     },
-     "work": [
-      "Explain the entry $3000/294.099$: what does one gram of the citrate salt release, and why the 3?",
-      "Compute $A\\mathbf g$ for the published recipe and compare each ion with its target.",
-      "Delete the chloride row to get a square $4\\times4$ matrix $A_4$. Why is it invertible? Find $A_4^{-1}\\mathbf c$ for the targets (75, 20, 10, 75).",
-      "Before (b): predict whether the exact recipe needs more or less NaCl than 2.6 g, from your answer to the first part of (a).",
-      "After (b): use the deleted chloride row to check the recipe. Why is the $5\\times4$ system consistent?"
-     ],
-     "questions": [
-      {
-       "prompt": "Using the published recipe, what sodium concentration, in mmol/l, does the solution contain?",
-       "expected": "1000*2.6/58.44+3000*2.9/294.099",
-       "units": "mmol/l",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Sodium is the first entry of $A\\mathbf g$: it comes from both NaCl and the citrate salt.",
-        "$2.6\\,\\text{g}/58.440$ g/mol and $3\\times2.9\\,\\text{g}/294.099$ g/mol, each converted to mmol. Size check: close to the 75 mmol/l target."
-       ],
-       "id": "w05-p1-a",
-       "label": "a"
-      },
-      {
-       "prompt": "Find the recipe that hits sodium 75, potassium 20, citrate 10, and glucose 75 mmol/l exactly by solving $A_4\\mathbf g=(75,20,10,75)$. How many grams of NaCl does it use?",
-       "expected": "(75-3*10)*58.44/1000",
-       "units": "g",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "$A_4$ is upper triangular: the citrate row involves only $g_3$, and then the sodium row gives $g_1$.",
-        "Citrate supplies 3 mmol of sodium for each mmol of citrate, so NaCl must supply $75-3(10)$ mmol of sodium."
-       ],
-       "id": "w05-p1-b",
-       "label": "b"
-      },
-      {
-       "prompt": "Find the total osmolarity, in mOsm/l, of the solution made with the published recipe: the sum of all five entries of $A\\mathbf g$.",
-       "expected": "2*1000*2.6/58.44+2*1000*1.5/74.548+4*1000*2.9/294.099+1000*13.5/180.156",
-       "units": "mOsm/l",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Compute all five concentrations, then add them.",
-        "Size check: compare with the published 245 mOsm/l."
-       ],
-       "id": "w05-p1-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Entries: a mass in milligrams divided by a molar mass in g/mol is an amount in millimoles. The solution is one liter, so a gram (1000 mg) of an ingredient contributes $1000/M$ mmol/l of each ion it releases once. One gram of the citrate salt is $1000/294.099=3.400$ mmol, and each formula unit releases three Na⁺ and one citrate, so it gives $10.201$ mmol of Na⁺ and $3.400$ mmol of citrate per gram.",
-      "Published recipe (a): sodium $=2600/58.440+3(2900)/294.099\\approx44.49+29.58=74.07$ mmol/l, within 1.3% of 75. The other ions: chloride $44.49+20.12=64.61$, potassium $20.12$, citrate $9.86$, glucose $74.94$ mmol/l, all well inside ±10%.",
-      "Exact recipe (b): $A_4$ (rows Na, K, citrate, glucose) is upper triangular with nonzero diagonal entries, so it is already in echelon form with four pivots and is invertible. Back substitution starts at the bottom: the citrate row gives $g_3=10\\times294.099/1000\\approx2.941$ g; the potassium row gives $g_2=20\\times74.548/1000\\approx1.491$ g; the sodium row gives $g_1=(75-30)\\times58.440/1000\\approx2.630$ g; the glucose row gives $g_4\\approx13.512$ g. The prediction holds: slightly more NaCl than 2.6 g, since the published recipe gives a little less sodium than 75.",
-      "Consistency: the deleted chloride row predicts $1000g_1/58.440+1000g_2/74.548=45+20=65$ mmol/l, exactly the target. The $5\\times4$ system is consistent because the targets balance charge: chloride $=$ sodium $+$ potassium $-3\\times$citrate, $65=75+20-30$.",
-      "Osmolarity (c): $74.07+64.61+20.12+9.86+74.94\\approx243.60$ mOsm/l, against the published 245; the exact recipe gives $75+65+20+10+75=245$.",
-      "Reality check: the published recipe rounds each ingredient to 0.1 g, which here moves each ion by less than 1.5%, far inside the ±10% tolerance. The model’s main simplification is ideal dissolving: real solutions are not ideal, so measured osmolality differs slightly from the sum of concentrations."
-     ],
-     "reflection": "A pharmacist wants to adjust the recipe to sodium 75, chloride 70, potassium 20, citrate 10, and glucose 75. Is there any recipe of these four ingredients that hits all five targets?",
-     "discussionSolution": "No. Any recipe gives chloride $=$ sodium $+$ potassium $-3\\times$citrate, because every ingredient is electrically neutral. With the other four targets fixed, chloride must be $75+20-30=65$, not 70, so the $5\\times4$ system is inconsistent. To change the chloride independently, another ingredient (for example sodium bicarbonate, which adds sodium without chloride) would be needed, adding a column to $A$.",
      "figure": {
       "file": "w05-p1",
       "alt": "Bars comparing the five ion concentrations from the published recipe with the published targets (75, 65, 20, 10, 75 mmol per liter), each target drawn with a plus or minus 10 percent band; every recipe bar falls inside its band.",
@@ -4272,7 +4273,176 @@
       "page": "https://commons.wikimedia.org/wiki/File:Oral_rehydration_salts_-_Packet.jpg"
      },
      "extension": false,
-     "id": "w05-p1"
+     "id": "w05-p1",
+     "questions": [
+      {
+       "prompt": "Use the molar mass in the [[data]] to enter the column of trisodium citrate.",
+       "expected": [
+        [
+         "3*1000/294.099"
+        ],
+        [
+         "0"
+        ],
+        [
+         "0"
+        ],
+        [
+         "1000/294.099"
+        ],
+        [
+         "0"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "Each millimole of the salt releases three of sodium and one of citrate."
+       ],
+       "cols": [
+        "citrate salt"
+       ],
+       "rows": [
+        "sodium",
+        "chloride",
+        "potassium",
+        "citrate",
+        "glucose"
+       ],
+       "bar": null,
+       "compare": "entries",
+       "note": "Two decimals.",
+       "id": "w05-p1-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Use the recipe and molar masses in the [[data]] to find the five concentrations, in mmol/l.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Sodium comes from two powders: $2.6(17.11)+2.9(10.20)$.",
+        "Chloride also comes from two: sodium chloride and potassium chloride."
+       ],
+       "fields": [
+        {
+         "name": "sodium",
+         "lead": "Sodium:",
+         "expected": "1000*2.6/58.440+3*1000*2.9/294.099",
+         "units": "",
+         "decimals": 1
+        },
+        {
+         "name": "chloride",
+         "lead": "Chloride:",
+         "expected": "1000*2.6/58.440+1000*1.5/74.548",
+         "units": "",
+         "decimals": 1
+        },
+        {
+         "name": "potassium",
+         "lead": "Potassium:",
+         "expected": "1000*1.5/74.548",
+         "units": "",
+         "decimals": 1
+        },
+        {
+         "name": "citrate",
+         "lead": "Citrate:",
+         "expected": "1000*2.9/294.099",
+         "units": "",
+         "decimals": 1
+        },
+        {
+         "name": "glucose",
+         "lead": "Glucose:",
+         "expected": "1000*13.5/180.156",
+         "units": "",
+         "decimals": 1
+        }
+       ],
+       "id": "w05-p1-s2",
+       "label": ""
+      },
+      {
+       "prompt": "Use the targets in the [[data]] for sodium, potassium, citrate, and glucose to find the recipe, in grams.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Only one powder supplies citrate, so its amount comes first. Then subtract the sodium that it brings."
+       ],
+       "fields": [
+        {
+         "name": "sodium chloride",
+         "lead": "Sodium chloride:",
+         "expected": "(75-3*10)*58.440/1000",
+         "units": ""
+        },
+        {
+         "name": "potassium chloride",
+         "lead": "Potassium chloride:",
+         "expected": "20*74.548/1000",
+         "units": ""
+        },
+        {
+         "name": "trisodium citrate",
+         "lead": "Citrate salt:",
+         "expected": "10*294.099/1000",
+         "units": ""
+        },
+        {
+         "name": "glucose",
+         "lead": "Glucose:",
+         "expected": "75*180.156/1000",
+         "units": ""
+        }
+       ],
+       "id": "w05-p1-s3",
+       "label": ""
+      },
+      {
+       "prompt": "How much chloride does your recipe from Step 3 give, in mmol/l?",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Use the charge balance with sodium 75, potassium 20, and citrate 10."
+       ],
+       "fields": [
+        {
+         "name": "chloride",
+         "lead": "Chloride:",
+         "expected": "75+20-3*10",
+         "units": ""
+        }
+       ],
+       "id": "w05-p1-s4a",
+       "label": "a"
+      },
+      {
+       "prompt": "A pharmacist asks for chloride 70 with the other targets unchanged. Why can no recipe of these powders give it?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Which two sides of the charge balance would disagree?"
+       ],
+       "options": [
+        "The powders do not dissolve well enough",
+        "Charge balance forces chloride to be 65",
+        "The matrix $A_4$ is not invertible",
+        "It would take a negative amount of glucose"
+       ],
+       "id": "w05-p1-s4b",
+       "label": "b"
+      }
+     ]
     },
     {
      "title": "Matching a photo on screen to the same photo on paper",
@@ -4280,81 +4450,85 @@
      "place": "Color conversion (W3C CSS Color 4)",
      "lat": null,
      "lon": null,
-     "context": "A photo edited on a screen is judged under the standard daylight called D65, but prints are usually judged under a warmer standard light, D50. To keep colors looking the same, color software applies a chromatic adaptation matrix that maps XYZ colors seen under D65 to the XYZ colors that look the same under D50. The W3C’s color standard publishes this matrix, its reverse, and the matrix from screen primaries to XYZ, so the whole pipeline is matrix multiplication. Does the adaptation send white to white, what does pure green become after the pipeline, and is the published reverse matrix really the inverse?",
+     "views": [
+      "In color",
+      "In the matrix"
+     ],
+     "context": "Screens and prints are judged under different standard lights: daylight D65 for screens, and the warmer D50 for prints. To keep a photo looking the same, color software uses *chromatic adaptation*, a matrix that turns each color seen under D65 into the one that looks the same under D50. How do such matrices combine, and how does the software go back?",
+     "modelSpec": {
+      "data": [
+       "Adaptation from D65 to D50: $A=\\begin{bmatrix}1.04793&0.02295&-0.05019\\\\0.02963&0.99043&-0.01707\\\\-0.00924&0.01506&0.75187\\end{bmatrix}$",
+       "D65 white: $\\mathbf w=(0.95046,\\ 1,\\ 1.08906)$",
+       "Screen matrix $M$, from red, green, and blue to D65 color; its green column is $(0.35758,\\ 0.71517,\\ 0.11919)$"
+      ],
+      "assume": [
+       "Adaptation is one linear map, as in the web’s color standard. The eye itself is not exactly linear."
+      ]
+     },
+     "steps": [
+      {
+       "title": "Adaptation sends white to white",
+       "scene": "Paper under its lamp should look as white as the screen does under daylight. Meeting that demand is what an adaptation is for.",
+       "algebra": "So $A$ must send the vector of D65 white to the vector of D50 white. The product $A\\mathbf w$ tells you what that is.",
+       "worked": [
+        "$A\\mathbf w\\approx(0.96,\\ 1.00,\\ 0.83)$. The brightness $Y$ stays 1, while $Z$, which is large for blue light, falls from 1.09 to 0.83. D50 is indeed the warmer light."
+       ],
+       "picture": false,
+       "space": 2.2,
+       "id": "w05-p2-s1",
+       "checks": [
+        "w05-p2-s1"
+       ]
+      },
+      {
+       "title": "A chain of conversions is a product",
+       "scene": "A photo is stored as amounts of red, green, and blue. The screen matrix $M$ turns these into a D65 color, and $A$ then adapts that color to D50.",
+       "algebra": "Doing $M$ and then $A$ gives $A(M\\mathbf x)=(AM)\\mathbf x$. One matrix, the product $AM$, does both jobs.",
+       "worked": [
+        "$A(0.35758,0.71517,0.11919)\\approx(0.385,\\ 0.717,\\ 0.097)$. The product $MA$ is defined, but it would feed colors into a matrix that expects amounts of red, green, and blue."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w05-p2-s2",
+       "checks": [
+        "w05-p2-s2a",
+        "w05-p2-s2b"
+       ]
+      },
+      {
+       "title": "The inverse adapts back",
+       "scene": "To preview a print on a screen, software has to run the adaptation backward, from D50 to D65.",
+       "algebra": "The matrix that undoes $A$ is its *inverse*, with $A^{-1}A=I$. The standard publishes a matrix $B$ for the way back. If it is really the inverse, then $BA$ must be the identity.",
+       "worked": [
+        "The row is $(1.000,\\ 0.000,\\ 0.000)$ to three decimals, the first row of $I$. The other two rows of $B$ work the same way, so $B=A^{-1}$ up to rounding."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w05-p2-s3",
+       "checks": [
+        "w05-p2-s3"
+       ]
+      },
+      {
+       "title": "Undo the last conversion first",
+       "scene": "The preview has to undo two conversions: the screen’s and the adaptation.",
+       "algebra": "What was done last must be undone first. That is the rule $(AM)^{-1}=M^{-1}A^{-1}$.",
+       "worked": [
+        "$M^{-1}B$: first $B$ takes the D50 color back to D65, and then $M^{-1}$ turns it into amounts of red, green, and blue. Like taking off shoes before socks, the order reverses."
+       ],
+       "picture": true,
+       "space": 1.4,
+       "id": "w05-p2-s4",
+       "checks": [
+        "w05-p2-s4"
+       ]
+      }
+     ],
+     "closing": "Color software is a chain of matrices. A product runs the chain forward in one step, and inverses in the opposite order run it back.",
      "model": "The three matrices and both white points are published by the W3C; treating color adaptation as one linear map is the model (it is the standard’s own model).",
      "sources": [
       "w3c_conv"
      ],
-     "modelSpec": {
-      "data": [
-       "D65_to_D50, rows: $(1.04793,\\ 0.02295,\\ -0.05019)$, $(0.02963,\\ 0.99043,\\ -0.01707)$, $(-0.00924,\\ 0.01506,\\ 0.75187)$ (full digits on the source card)",
-       "D65 white $\\mathbf w_{65}=(0.95046,\\,1,\\,1.08906)$",
-       "lin_sRGB_to_XYZ, column 2 (pure green): $(0.35758,\\ 0.71517,\\ 0.11919)$"
-      ],
-      "assume": [
-       "Adaptation is a single linear map of XYZ colors, as in the standard (the Bradford method)."
-      ],
-      "model": [
-       "$A$ = D65_to_D50 and $M$ = lin_sRGB_to_XYZ; the W3C also publishes $B$ = D50_to_D65, meant to be $A^{-1}$ (on the source card)",
-       "Pipeline from linear screen colors to XYZ under D50: $\\mathbf x\\mapsto A(M\\mathbf x)=(AM)\\mathbf x$"
-      ]
-     },
-     "work": [
-      "Before (a): say what a chromatic adaptation matrix ought to do to the D65 white point.",
-      "Write the sizes of $A$, $M$, and $AM$, and explain why the product is taken in the order $AM$ and not $MA$ for this pipeline.",
-      "Compute one more entry of $AM$ of your choice and say what color it describes.",
-      "After (c): explain how $B=A^{-1}$ lets software undo the adaptation, for example to show a print preview on screen."
-     ],
-     "questions": [
-      {
-       "prompt": "Compute $A\\mathbf w_{65}$. What is its third ($Z$) coordinate?",
-       "expected": "-0.009243040646204504*0.3127/0.3290+0.015055191490298152+0.7518742814281371*(1-0.3127-0.3290)/0.3290",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "The third coordinate is row 3 of $A$ times $\\mathbf w_{65}$.",
-        "Size check: the D50 light is warmer (less blue), so expect a $Z$ well below the 1.089 of D65 white."
-       ],
-       "id": "w05-p2-a",
-       "label": "a"
-      },
-      {
-       "prompt": "Find the entry in row 1, column 2 of $AM$: the $X$ value, under D50, of pure linear green.",
-       "expected": "1.0479297925449969*87881/245763+0.022946870601609652*175762/245763-0.05019226628920524*87881/737289",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Row 1 of $A$ times column 2 of $M$.",
-        "$1.04793(0.35758)+0.02295(0.71517)-0.05019(0.11919)$."
-       ],
-       "id": "w05-p2-b",
-       "label": "b"
-      },
-      {
-       "prompt": "Use technology, or row reduce $[\\,A\\mid I\\,]$, to find $A^{-1}$. What is its entry in row 1, column 1? (Then compare $A^{-1}$ with the published $B$ on the source card.)",
-       "expected": "0.955473421488075",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Enter $A$ with all the digits on the source card and use an inverse command, or row reduce $[\\,A\\mid I\\,]$ to $[\\,I\\mid A^{-1}\\,]$.",
-        "$A$ is close to the identity matrix, so expect an entry a little below 1. Check: row 1 of your $A^{-1}$ times column 1 of $A$ must give 1."
-       ],
-       "id": "w05-p2-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "White (a): $A\\mathbf w_{65}=(0.96430,\\ 1.00000,\\ 0.82510)=\\mathbf w_{50}$ to five places; the third coordinate is $-0.00924(0.95046)+0.01506+0.75187(1.08906)\\approx0.8251$. Adaptation maps the screen’s white to the paper’s white, which is its defining property.",
-      "Order: $M$ is $3\\times3$ from linear RGB to XYZ (D65), and $A$ acts on XYZ, so the pipeline applies $M$ first and $A$ second; the composite is $AM$. $MA$ would feed XYZ values into a matrix that expects RGB amounts.",
-      "Green (b): $(AM)_{12}=1.04793(0.35758)+0.02295(0.71517)-0.05019(0.11919)\\approx0.37472+0.01641-0.00598=0.3852$. Under D50 the green primary has a larger $X$ value than under D65 (0.3576), while white’s $Z$ falls from 1.089 to 0.825: colors that look the same under the warmer D50 light have relatively more $X$ and less $Z$.",
-      "Inverse (c): row reducing $[\\,A\\mid I\\,]$, or an inverse command, gives $A^{-1}$ with first row $(0.95547,\\ -0.02310,\\ 0.06326)$, so $(A^{-1})_{11}\\approx0.95547$. This is the first row of the published D50_to_D65 matrix $B$ to five places, and the other rows agree too: $B$ really is $A^{-1}$. Check: row 1 of $B$ times the columns of $A$ gives $1.00000$, $0.00000$, $0.00000$.",
-      "Reality check: the published matrices are inverses only up to rounding in their last digits, which is far below what the eye can see. The linear model of adaptation is the standard’s own simplification; real visual adaptation is not exactly linear."
-     ],
-     "reflection": "To show a D50 print preview on a D65 screen, software must go from XYZ under D50 back to linear screen RGB. Which product of $A$, $B$, $M$, and $M^{-1}$ does it use, and in which order?",
-     "discussionSolution": "$M^{-1}B$: first $B=A^{-1}$ takes XYZ under D50 back to XYZ under D65, then $M^{-1}$ takes XYZ to linear RGB. It undoes $AM$ in reverse order, since $(AM)^{-1}=M^{-1}A^{-1}=M^{-1}B$.",
      "figure": {
       "file": "w05-p2",
       "alt": "A pipeline diagram: linear screen RGB goes through M to XYZ under D65, then through A to XYZ under D50; arrows back show B = A inverse and M inverse. Below, the D65 white point (0.950, 1, 1.089), which A maps to the white of D50 light.",
@@ -4369,7 +4543,123 @@
       "page": "https://commons.wikimedia.org/wiki/File:2024_X-Rite_ColorChecker_Passport_Photo_2_(1).jpg"
      },
      "extension": false,
-     "id": "w05-p2"
+     "id": "w05-p2",
+     "questions": [
+      {
+       "prompt": "Use $A$ and $\\mathbf w$ from the [[data]] to enter $A\\mathbf w$.",
+       "expected": [
+        [
+         "1.04793*0.95046+0.02295*1-0.05019*1.08906",
+         "0.02963*0.95046+0.99043*1-0.01707*1.08906",
+         "-0.00924*0.95046+0.01506*1+0.75187*1.08906"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "Multiply each row of $A$ by $\\mathbf w$."
+       ],
+       "cols": [
+        "$X$",
+        "$Y$",
+        "$Z$"
+       ],
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "Two decimals.",
+       "id": "w05-p2-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Use the [[data]] to enter the green column of $AM$.",
+       "expected": [
+        [
+         "1.04793*0.35758+0.02295*0.71517-0.05019*0.11919",
+         "0.02963*0.35758+0.99043*0.71517-0.01707*0.11919",
+         "-0.00924*0.35758+0.01506*0.71517+0.75187*0.11919"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "Each column of $AM$ is $A$ times that column of $M$."
+       ],
+       "cols": [
+        "$X$",
+        "$Y$",
+        "$Z$"
+       ],
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "Three decimals.",
+       "decimals": 3,
+       "id": "w05-p2-s2a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why is the matrix $AM$ and not $MA$?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "What kind of numbers does $A$ expect as input?"
+       ],
+       "options": [
+        "The two products are always equal",
+        "The matrix next to $\\mathbf x$ acts first, and a photo’s amounts must meet $M$ first",
+        "$A$ has larger entries",
+        "$MA$ is not defined"
+       ],
+       "id": "w05-p2-s2b",
+       "label": "b"
+      },
+      {
+       "prompt": "The first row of $B$ is $(0.95547,-0.02310,0.06326)$. Multiply it by $A$ from the [[data]], and enter the first row of $BA$.",
+       "expected": [
+        [
+         "1",
+         "0",
+         "0"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "The first entry is $0.95547(1.04793)-0.02310(0.02963)+0.06326(-0.00924)$."
+       ],
+       "cols": null,
+       "rows": null,
+       "bar": null,
+       "compare": "entries",
+       "note": "Two decimals.",
+       "id": "w05-p2-s3",
+       "label": ""
+      },
+      {
+       "prompt": "With $B=A^{-1}$ from Step 3, which product turns a D50 color into amounts of red, green, and blue?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "The first matrix to act stands next to the vector. It must accept a D50 color."
+       ],
+       "options": [
+        "$BM^{-1}$",
+        "$MB$",
+        "$M^{-1}B$",
+        "$AM^{-1}$"
+       ],
+       "id": "w05-p2-s4",
+       "label": ""
+      }
+     ]
     },
     {
      "title": "Why a CT scanner needs more than one direction",
@@ -4377,87 +4667,102 @@
      "place": "EMI Central Research Laboratories, London",
      "lat": 51.51,
      "lon": -0.13,
-     "context": "Godfrey Hounsfield won the 1979 Nobel Prize in Physiology or Medicine for developing computer-assisted tomography at EMI in London. A CT scanner sends X-ray beams through a slice of the body and measures how much each beam is weakened. Each measurement is the sum of the attenuation of the small squares, or pixels, along the beam, so reconstructing the image means solving a linear system. In a model slice of only four pixels, beams along the two rows and the two columns give four equations in four unknowns. Is that enough, which images can it not tell apart, and what does one diagonal beam add?",
+     "views": [
+      "In the scanner",
+      "In the matrix"
+     ],
+     "data_name": "measurements",
+     "context": "A CT scanner never photographs a slice of the body. It sends X-ray beams through the slice, records how much each beam is weakened, and computes the picture from these sums. Godfrey Hounsfield shared the 1979 Nobel Prize in Physiology or Medicine for developing the method at EMI in London. How many beams does a picture need, and in which directions?",
+     "modelSpec": {
+      "data": [
+       "Beam along the top row: 0.38; along the bottom row: 0.59",
+       "Beam along the left column: 0.38; along the right column: 0.59",
+       "Beam along the diagonal through $\\mu_1$ and $\\mu_4$: $0.59\\sqrt2$"
+      ],
+      "assume": [
+       "The slice is two pixels by two, each 1 cm wide: $\\mu_1,\\mu_2$ in the top row and $\\mu_3,\\mu_4$ in the bottom row.",
+       "The slice and its measurements are invented for this problem."
+      ]
+     },
+     "steps": [
+      {
+       "title": "Each beam is a row",
+       "scene": "Every *pixel*, a small square of the slice, weakens X-rays by its own *attenuation* $\\mu$, in cm⁻¹. A beam records the sum of $\\mu$ times path length along its way.",
+       "algebra": "A beam along a row or column crosses 1 cm of each pixel it meets. So it gives a row with 1 for those pixels and 0 for the others.",
+       "worked": [
+        "$S=\\begin{bmatrix}1&1&0&0\\\\0&0&1&1\\\\1&0&1&0\\\\0&1&0&1\\end{bmatrix}$, and the unknown slice satisfies $S\\boldsymbol\\mu=(0.38,0.59,0.38,0.59)$."
+       ],
+       "picture": false,
+       "space": 1.8,
+       "id": "w05-p3-s1",
+       "checks": [
+        "w05-p3-s1"
+       ]
+      },
+      {
+       "title": "Four beams, three facts",
+       "scene": "The two rows together cover the whole slice, and so do the two columns. Both pairs must therefore give the same total, so one of the four readings was known in advance.",
+       "algebra": "The rows of $S$ are dependent. The number of pivots, called the *rank*, counts how many of the readings are really new.",
+       "worked": [
+        "Top plus bottom minus left minus right is the zero row, so at most three rows are independent, and row reduction finds three pivots. With rank 3 instead of 4, $S$ is not invertible."
+       ],
+       "picture": false,
+       "space": 2.8,
+       "id": "w05-p3-s2",
+       "checks": [
+        "w05-p3-s2a",
+        "w05-p3-s2b"
+       ]
+      },
+      {
+       "title": "What the beams cannot see",
+       "scene": "Two slices that give the same four readings are the same to this scanner, however different they are to the patient.",
+       "algebra": "The difference of two such slices is a vector that $S$ sends to $\\mathbf 0$. These vectors form the *null space* of $S$.",
+       "worked": [
+        "$(1,-1,-1,1)$ adds up to 0 along every row and column. It is a checkerboard: up in two opposite corners and down in the other two. With rank 3 and four columns, its multiples are the whole null space."
+       ],
+       "picture": true,
+       "space": 2.0,
+       "id": "w05-p3-s3",
+       "checks": [
+        "w05-p3-s3"
+       ]
+      },
+      {
+       "title": "A new direction sees the pattern",
+       "scene": "A beam along the diagonal crosses $\\mu_1$ and $\\mu_4$, with a path of $\\sqrt2$ cm in each.",
+       "algebra": "It adds the row $(\\sqrt2,0,0,\\sqrt2)$. The null space shrinks to $\\{\\mathbf 0\\}$ if this row does not send the checkerboard to 0.",
+       "worked": [
+        "The change along the diagonal is $1+1=2$, not 0. From the first four beams, $\\mu_2=\\mu_3=0.38-\\mu_1$ and $\\mu_4=0.21+\\mu_1$. The diagonal then gives $2\\mu_1+0.21=0.59$, so $\\mu_1=0.19$: one dense pixel, $\\mu_4=0.40$, in a uniform slice."
+       ],
+       "picture": false,
+       "space": 3.0,
+       "id": "w05-p3-s4",
+       "checks": [
+        "w05-p3-s4a",
+        "w05-p3-s4b"
+       ]
+      },
+      {
+       "title": "Not every new beam helps",
+       "scene": "Each beam costs time and exposes the patient, so each should tell the scanner something new.",
+       "algebra": "A new row raises the rank only if it is independent of the rows already there.",
+       "worked": [
+        "A second pass along the top row repeats a row of $S$ and reads $1-1=0$ on the checkerboard. The other three beams all give a nonzero sum there, so any of them would complete the picture."
+       ],
+       "picture": false,
+       "space": 1.4,
+       "id": "w05-p3-s5",
+       "checks": [
+        "w05-p3-s5"
+       ]
+      }
+     ],
+     "closing": "The number of beams was not the point; their directions were. Real scanners use many angles and far more beams than unknowns, and find the slice that fits them best. That method is least squares, in Week 10.",
      "model": "The CT principle is published; the four-pixel slice and its attenuation values are an illustrative model.",
      "sources": [
       "nobel_hounsfield"
      ],
-     "modelSpec": {
-      "data": [
-       "Nobel Prize in Physiology or Medicine 1979 (shared): Hounsfield, ‘for the development of computer assisted tomography’, at EMI’s Central Research Laboratories, London"
-      ],
-      "assume": [
-       "The slice is a $2\\times2$ grid of 1 cm pixels with attenuation coefficients $\\mu_1,\\mu_2$ (top row) and $\\mu_3,\\mu_4$ (bottom row), in cm⁻¹.",
-       "A beam’s measurement is the sum of path length times attenuation over the pixels it crosses; a diagonal beam crosses $\\mu_1$ and $\\mu_4$ with path $\\sqrt2$ cm in each.",
-       "The measurements below are illustrative, not from a real scan: a uniform slice with one denser pixel."
-      ],
-      "model": [
-       "Rows and columns: $\\mu_1+\\mu_2=r_1$, $\\mu_3+\\mu_4=r_2$, $\\mu_1+\\mu_3=c_1$, $\\mu_2+\\mu_4=c_2$, so $S\\boldsymbol\\mu=\\mathbf m$ with $S=\\begin{bmatrix}1&1&0&0\\\\0&0&1&1\\\\1&0&1&0\\\\0&1&0&1\\end{bmatrix}$",
-       "Measured: $r_1=0.38$, $r_2=0.59$, $c_1=0.38$, $c_2=0.59$; diagonal: $\\sqrt2(\\mu_1+\\mu_4)=0.59\\sqrt2$"
-      ]
-     },
-     "work": [
-      "Draw the four pixels and the four row and column beams, and write $S$.",
-      "Before (a): add the two row equations and the two column equations. What do you notice, and what does it say about $S$?",
-      "Row reduce $S$ and find its rank and a basis for its null space.",
-      "Add the diagonal beam as a fifth row and row reduce again."
-     ],
-     "questions": [
-      {
-       "prompt": "What is the rank of the $4\\times4$ matrix $S$ for the row and column beams?",
-       "expected": "3",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Row 1 + row 2 equals row 3 + row 4: one equation repeats information.",
-        "Row reduce and count the pivots."
-       ],
-       "id": "w05-p3-a",
-       "label": "a"
-      },
-      {
-       "prompt": "Which change to the four pixels is invisible to all four row and column beams, that is, lies in the null space of $S$?",
-       "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
-       "hints": [
-        "A vector in the null space adds to zero along every row and every column of the grid.",
-        "Try $\\boldsymbol\\mu=(a,b,c,d)$ with $a+b=0$, $c+d=0$, $a+c=0$, $b+d=0$."
-       ],
-       "options": [
-        "Adding the same amount to all four pixels, $(1,1,1,1)$",
-        "Adding to the top row and removing from the bottom row, $(1,1,-1,-1)$",
-        "A checkerboard, $(1,-1,-1,1)$",
-        "No change is invisible: the null space is $\\{\\mathbf 0\\}$"
-       ],
-       "id": "w05-p3-b",
-       "label": "b"
-      },
-      {
-       "prompt": "Using the four row and column measurements together with the diagonal measurement $0.59\\sqrt2$, find $\\mu_4$, in cm⁻¹.",
-       "expected": "0.40",
-       "units": "cm⁻¹",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "The row and column equations leave one free variable; write $\\mu_2$, $\\mu_3$, $\\mu_4$ in terms of $\\mu_1$.",
-        "You should get $\\mu_4=0.21+\\mu_1$; the diagonal equation $\\mu_1+\\mu_4=0.59$ then fixes $\\mu_1$."
-       ],
-       "id": "w05-p3-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Dependence: $(r_1)+(r_2)$ and $(c_1)+(c_2)$ both equal $\\mu_1+\\mu_2+\\mu_3+\\mu_4$, so row 1 + row 2 − row 3 − row 4 of $S$ is the zero row. The rows are dependent and $S$ is not invertible.",
-      "Rank (a): subtracting row 1 from row 3, then adding the new row 3 to row 4 and subtracting row 2, gives $S\\sim\\begin{bmatrix}1&1&0&0\\\\0&-1&1&0\\\\0&0&1&1\\\\0&0&0&0\\end{bmatrix}$ (rows reordered): three pivots, so $\\operatorname{rank}S=3$ and, with four columns, the null space is one-dimensional.",
-      "Null space (b): $a+b=0$, $c+d=0$, $a+c=0$ give $b=-a$, $c=-a$, $d=a$, and then $b+d=0$ holds automatically, so the null space is spanned by the checkerboard $(1,-1,-1,1)$. Adding any multiple of it changes the image without changing any row or column sum.",
-      "Diagonal beam (c): the row and column equations give $\\mu_2=0.38-\\mu_1$, $\\mu_3=0.38-\\mu_1$, $\\mu_4=0.59-\\mu_3=0.21+\\mu_1$. The diagonal gives $\\mu_1+\\mu_4=0.59$, so $2\\mu_1+0.21=0.59$, $\\mu_1=0.19$, and $\\mu_4=0.40$ cm⁻¹. The checkerboard adds $+1$ to both $\\mu_1$ and $\\mu_4$, so it changes the diagonal sum by $2\\neq0$. The diagonal beam therefore sees the one pattern the other beams miss, the null space shrinks to $\\{\\mathbf 0\\}$, and the new $5\\times4$ matrix has rank 4.",
-      "Reality check: the reconstruction recovers the slice behind the measurements, $0.19$ cm⁻¹ in three pixels and $0.40$ in the denser one, exactly because the data have no noise. Real scanners measure many beams at many angles, far more equations than pixels, and solve them in the least-squares sense, which is the subject of Week 10."
-     ],
-     "reflection": "Would a second diagonal beam, through $\\mu_2$ and $\\mu_3$, have worked instead of the first? What about a beam that passes through the top row twice?",
-     "discussionSolution": "The other diagonal works too: the checkerboard gives $-1-1=-2\\neq0$ along it, so it is not invisible. A second pass along the top row does not help: it repeats the equation $\\mu_1+\\mu_2=r_1$, adding a dependent row that cannot raise the rank. A new beam helps exactly when the null-space pattern gives a nonzero sum along it.",
      "figure": {
       "file": "w05-p3",
       "alt": "Left: a 2 by 2 grid of pixels mu1 to mu4 with two horizontal beams, two vertical beams, and a diagonal beam through mu1 and mu4. Right: the same grid with each pixel unknown and the five measurements: row sums 0.38 and 0.59, column sums 0.38 and 0.59, and the diagonal 0.59 times the square root of 2.",
@@ -4472,7 +4777,192 @@
       "page": "https://commons.wikimedia.org/wiki/File:Model_positioned_in_computed_tomography_scanner.jpg"
      },
      "extension": false,
-     "id": "w05-p3"
+     "id": "w05-p3",
+     "questions": [
+      {
+       "prompt": "Enter the matrix $S$ of the four beams along the rows and columns.",
+       "expected": [
+        [
+         "1",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "1",
+         "0",
+         "1"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "The left column of the slice contains $\\mu_1$ and $\\mu_3$."
+       ],
+       "cols": [
+        "$\\mu_1$",
+        "$\\mu_2$",
+        "$\\mu_3$",
+        "$\\mu_4$"
+       ],
+       "rows": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+       ],
+       "bar": null,
+       "compare": "entries",
+       "note": "",
+       "id": "w05-p3-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Row reduce $S$ from Step 1. What is its rank?",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Subtract the first row from the third, and look for a row of zeros at the end."
+       ],
+       "fields": [
+        {
+         "name": "the rank",
+         "lead": "Rank:",
+         "expected": "3",
+         "units": ""
+        }
+       ],
+       "id": "w05-p3-s2a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why does $S$ have no inverse?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Compare your rank with the size of $S$."
+       ],
+       "options": [
+        "Its entries are only 0 and 1",
+        "It is symmetric",
+        "A $4\\times4$ matrix is invertible only when it has 4 pivots",
+        "The readings repeat the values 0.38 and 0.59"
+       ],
+       "id": "w05-p3-s2b",
+       "label": "b"
+      },
+      {
+       "prompt": "Which change $(\\mu_1,\\mu_2,\\mu_3,\\mu_4)$ to the slice leaves all four readings of Step 1 the same?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "The change must add up to 0 along each row and each column of the slice."
+       ],
+       "options": [
+        "$(1,1,1,1)$",
+        "$(1,1,-1,-1)$",
+        "$(1,-1,-1,1)$",
+        "Only $(0,0,0,0)$"
+       ],
+       "id": "w05-p3-s3",
+       "label": ""
+      },
+      {
+       "prompt": "Why does the diagonal beam detect the checkerboard $(1,-1,-1,1)$?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Add the changes in the two pixels that it crosses."
+       ],
+       "options": [
+        "Its path is longer than the others",
+        "It crosses two pixels that change in the same direction, so the changes do not cancel",
+        "It crosses the center of the slice",
+        "It crosses fewer pixels than the other beams"
+       ],
+       "id": "w05-p3-s4a",
+       "label": "a"
+      },
+      {
+       "prompt": "Use all five [[data]] to find the slice, in cm⁻¹.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Write the other three unknowns in terms of $\\mu_1$. You should find $\\mu_4=0.21+\\mu_1$.",
+        "The diagonal gives $\\mu_1+\\mu_4=0.59$."
+       ],
+       "fields": [
+        {
+         "name": "μ₁",
+         "lead": "$\\mu_1=$",
+         "expected": "0.19",
+         "units": ""
+        },
+        {
+         "name": "μ₂",
+         "lead": "$\\mu_2=$",
+         "expected": "0.19",
+         "units": ""
+        },
+        {
+         "name": "μ₃",
+         "lead": "$\\mu_3=$",
+         "expected": "0.19",
+         "units": ""
+        },
+        {
+         "name": "μ₄",
+         "lead": "$\\mu_4=$",
+         "expected": "0.40",
+         "units": ""
+        }
+       ],
+       "id": "w05-p3-s4b",
+       "label": "b"
+      },
+      {
+       "prompt": "Which extra beam would have told the scanner of Step 1 nothing new?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Which of these beams reads 0 on the checkerboard?"
+       ],
+       "options": [
+        "The other diagonal, through $\\mu_2$ and $\\mu_3$",
+        "A beam that crosses only $\\mu_4$",
+        "A second pass along the top row",
+        "A beam that crosses only $\\mu_1$"
+       ],
+       "id": "w05-p3-s5",
+       "label": ""
+      }
+     ]
     }
    ]
   },

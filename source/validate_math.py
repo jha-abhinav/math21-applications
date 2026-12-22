@@ -207,11 +207,11 @@ Aors = Matrix([[1000/mNaCl, 0, 3000/mcit, 0], [1000/mNaCl, 1000/mKCl, 0, 0], [0,
                [0, 0, 1000/mcit, 0], [0, 0, 0, 1000/mglu]])
 recipe = Matrix([Q(26, 10), Q(15, 10), Q(29, 10), Q(135, 10)])
 ions = Aors*recipe
-D["w05-p1-a"] = ions[0]
+known["w05-p1-a"] = ions[0]
 A4 = Aors.extract([0, 2, 3, 4], [0, 1, 2, 3]); gexact = A4.solve(Matrix([75, 20, 10, 75]))
-D["w05-p1-b"] = gexact[0]
+known["w05-p1-b"] = gexact[0]
 assert (Aors*gexact)[1] == 65  # chloride follows from charge balance
-D["w05-p1-c"] = sum(ions)
+known["w05-p1-c"] = sum(ions)
 Ab = Matrix([[1.0479297925449969, 0.022946870601609652, -0.05019226628920524],
              [0.02962780877005599, 0.9904344267538799, -0.017073799063418826],
              [-0.009243040646204504, 0.015055191490298152, 0.7518742814281371]])
@@ -219,20 +219,43 @@ Bb = Matrix([[0.955473421488075, -0.02309845494876471, 0.06325924320057072],
              [-0.0283697093338637, 1.0099953980813041, 0.021041441191917323],
              [0.012314014864481998, -0.020507649298898964, 1.330365926242124]])
 w65 = Matrix([Q(3127, 3290), 1, Q(1 * 10000 - 3127 - 3290, 3290)])
-D["w05-p2-a"] = (Ab*w65)[2]
+known["w05-p2-a"] = (Ab*w65)[2]
 assert abs(N((Ab*w65)[2]) - (1 - 0.3457 - 0.3585)/0.3585) < 1e-6
-D["w05-p2-b"] = (Ab*Mx)[0, 1]
+known["w05-p2-b"] = (Ab*Mx)[0, 1]
 assert max(abs(N(v)) for v in (Bb*Ab - eye(3))) < 1e-9
-D["w05-p2-c"] = Ab.inv()[0, 0]
+known["w05-p2-c"] = Ab.inv()[0, 0]
 Sct = Matrix([[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1]])
-D["w05-p3-a"] = Sct.rank()
+known["w05-p3-a"] = Sct.rank()
 nul = Sct.nullspace(); assert len(nul) == 1
 opts = [Matrix([1, 1, 1, 1]), Matrix([1, 1, -1, -1]), Matrix([1, -1, -1, 1])]
-D["w05-p3-b"] = [i for i, o in enumerate(opts) if Matrix.hstack(nul[0], o).rank() == 1][0]
+known["w05-p3-b"] = [i for i, o in enumerate(opts) if Matrix.hstack(nul[0], o).rank() == 1][0]
 Sfull = Sct.col_join(Matrix([[sqrt(2), 0, 0, sqrt(2)]]))
 meas = Matrix([Q(38, 100), Q(59, 100), Q(38, 100), Q(59, 100), Q(59, 100)*sqrt(2)])
 mus = (Sfull.T*Sfull).solve(Sfull.T*meas); assert Sfull.rank() == 4
-D["w05-p3-c"] = simplify(mus[3])
+known["w05-p3-c"] = simplify(mus[3])
+# -- steps, week 5
+D["w05-p1-s1"] = Aors[:, 2]
+D["w05-p1-s2"] = list(ions); assert abs(N(sum(ions)) - 243.6) < 0.05 and known["w05-p1-c"] == sum(ions)
+assert max(abs(N(a_/b_ - 1)) for a_, b_ in zip(ions, [75, 65, 20, 10, 75])) < 0.015
+D["w05-p1-s3"] = list(gexact)
+D["w05-p1-s4a"] = [(Aors*gexact)[1]]; D["w05-p1-s4b"] = 1
+Ab5 = Matrix(3, 3, lambda i, j: Q(str(round(Ab[i, j], 5)))); w5 = Matrix([Q("0.95046"), 1, Q("1.08906")]); g5 = Matrix([Q("0.35758"), Q("0.71517"), Q("0.11919")])
+assert max(abs(N(v)) for v in w5 - w65) < 6e-6 and max(abs(N(v)) for v in g5 - Mx[:, 1]) < 6e-6  # printed values are the standard's, rounded
+D["w05-p2-s1"] = (Ab5*w5).T; assert abs(N(D["w05-p2-s1"][2] - known["w05-p2-a"])) < 2e-5
+D["w05-p2-s2a"] = (Ab5*g5).T; assert abs(N(D["w05-p2-s2a"][0] - known["w05-p2-b"])) < 2e-5
+D["w05-p2-s2b"] = 1
+b1 = Matrix([[Q("0.95547"), Q("-0.02310"), Q("0.06326")]]); assert max(abs(N(v)) for v in b1*Ab5 - Matrix([[1, 0, 0]])) < 5e-4 and max(abs(N(v)) for v in b1 - Bb[0, :]) < 6e-6
+D["w05-p2-s3"] = Matrix([[1, 0, 0]])
+D["w05-p2-s4"] = 2; assert max(abs(N(v)) for v in (Mx.inv()*Bb)*(Ab*Mx) - eye(3)) < 1e-9
+D["w05-p3-s1"] = Sct
+D["w05-p3-s2a"] = [Sct.rank()]; D["w05-p3-s2b"] = 2
+D["w05-p3-s3"] = known["w05-p3-b"]
+check_ = nul[0]; assert (Sfull[4, :]*check_)[0] != 0
+D["w05-p3-s4a"] = 1
+D["w05-p3-s4b"] = [simplify(v) for v in mus]
+extra = [Matrix([[0, 1, 1, 0]]), Matrix([[0, 0, 0, 1]]), Matrix([[1, 1, 0, 0]]), Matrix([[1, 0, 0, 0]])]
+D["w05-p3-s5"] = [i for i, r_ in enumerate(extra) if Sct.col_join(r_).rank() == 3][0]
+# -- end steps
 
 # ---------------------------------------------------------------- Week 6
 ag, bg, cg, beta = Q(5670, 1000), Q(15201, 1000), Q(6533, 1000), Q(11860, 100)*deg
