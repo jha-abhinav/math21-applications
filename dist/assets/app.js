@@ -28,6 +28,11 @@ window.addEventListener('storage',event=>{
 function currentInput(id){const f=document.querySelector('[data-answer-form="'+id+'"]');if(!f)return '';const q=questions.get(id);return q.kind==='choice'?f.querySelector('input:checked')?.value??'':f.querySelector('input[type=text]').value;}
 const attempts={};  // wrong tries per part in this visit, so a repeated wrong answer visibly registers
 function fmt(x){return Number.isFinite(x)?String(Number(x.toPrecision(6))):String(x);}
+function precision(q){  // the rounding this box asks for, in words
+ const named={'-2':'the nearest 100','-1':'the nearest 10','0':'the nearest whole number','1':'one decimal place','2':'two decimal places','3':'three decimal places'};
+ if(q.decimals!==undefined)return named[q.decimals];
+ return AnswerChecker.defaultPlaces(AnswerChecker.evaluate(q.expected))===2?named[2]:'two significant digits';
+}
 function feedback(id,result,restoring){  // restoring: re-showing a saved check on page load (no attempt count, no animation)
  const section=document.querySelector('[data-question="'+id+'"]');if(!section)return;
  const line=section.querySelector('.feedback'),input=section.querySelector('input[type=text]'),q=questions.get(id);
@@ -43,9 +48,9 @@ function feedback(id,result,restoring){  // restoring: re-showing a saved check 
   const notes=[];
   if(q.kind==='choice')notes.push('That option is not the right one.');
   if(typeof result.value==='number'&&Number.isFinite(result.value))notes.push('Your answer works out to '+fmt(result.value)+(q.units?' '+q.units:'')+'.');
-  if(result.close)notes.push('That is close: check your rounding (two decimal places) or a small arithmetic slip.');
+  if(result.close)notes.push('That is close: this box is checked to '+precision(q)+', so check your rounding, then look for a small arithmetic slip.');
   else if(result.wrongParts&&result.wrongParts.length)notes.push((result.wrongParts.length===1?'Component ':'Components ')+result.wrongParts.join(' and ')+(result.wrongParts.length===1?' is':' are')+' not right.');
-  else if(q.kind!=='choice')notes.push('Check your bounds, orientation, and any area or speed factors.');
+  else if(q.kind!=='choice')notes.push('Check the setup against the model first, then the arithmetic and the units.');
   const hintButton=section.querySelector('[data-hint]');
   notes.push(hintButton&&!hintButton.disabled?'Try “Need a hint?” for a step in the right direction.':'Compare your work with the full solution below.');
   body.textContent=notes.join(' ');line.classList.add('retry');
