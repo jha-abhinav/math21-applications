@@ -80,8 +80,8 @@ def blank(q):
     if q["kind"] == "matrix":
         return matrix_blank(q)
     if q["kind"] == "fields":
-        sep = r"\par\medskip " if any("variable" in f for f in q["fields"]) else r"\hspace{2em} "  # formulas get a line each
-        return r"\par\smallskip{\raggedright " + sep.join(r"\mbox{" + tex(f["lead"]) + "~" + (r"\underline{\hspace{6cm}}" if "variable" in f else BLANK) + "~" + tex(f["units"]) + "}" for f in q["fields"]) + r"\par}" + "\n"
+        sep = r"\par\medskip " if any("at" in f for f in q["fields"]) else r"\hspace{2em} "  # formulas get a line each
+        return r"\par\smallskip{\raggedright " + sep.join(r"\mbox{" + tex(f["lead"]) + "~" + (r"\underline{\hspace{6cm}}" if "at" in f else BLANK) + "~" + tex(f["units"]) + "}" for f in q["fields"]) + r"\par}" + "\n"
     return r"\par\smallskip Answer: " + BLANK + "~" + tex(q["units"]) + r"\par" + "\n"
 
 def picture(p):

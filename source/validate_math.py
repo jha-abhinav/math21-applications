@@ -520,10 +520,10 @@ pred = rat[0] - rat[3]; D["w10-p3-s5a"] = [pred, -1 - pred]; D["w10-p3-s5b"] = 2
 assert max(abs(v) for v in list(b10 - A10*rat)[1:]) < Q(9, 4)
 # -- end steps
 
-def as_number(expr):
+def as_number(expr, point={}):
     e = str(expr).replace("^", "**")
     return N(sympify(e, locals={"log": log, "ln": log, "pi": pi, "e": exp(1), "sqrt": sqrt, "exp": exp,
-                                "asin": asin, "acos": acos, "atan": atan}), 15)
+                                "asin": asin, "acos": acos, "atan": atan} | {k: sympify(v) for k, v in point.items()}), 15)
 
 # ---- Numbers quoted in solutions, hints, and discussions ----
 def prose_checks():
@@ -632,8 +632,8 @@ def prose_checks():
     assert list(bmas - Amas*rat) == [Q(-9, 4), Q(1, 4), Q(3, 2), 1, Q(5, 4), Q(3, 4)]
     print("PASS: numbers quoted in the prose re-derived.")
 
-def same(got, want):
-    return abs(N(got, 15) - as_number(want)) <= 1e-9 * max(1, abs(N(got, 15)))
+def same(got, want, point={}):
+    return abs(N(got, 15) - as_number(want, point)) <= 1e-9 * max(1, abs(N(got, 15)))
 
 def matches(q, dv):
     """Does an independently derived value agree with the stored answer, as the site would read it?"""
@@ -646,12 +646,9 @@ def matches(q, dv):
         return dv.shape == (len(want), len(want[0])) and all(same(dv[i, j], want[i][j]) for i in range(dv.rows) for j in range(dv.cols))
     if q["kind"] == "fields":
         for a_, f_ in zip(dv, q["fields"], strict=True):
-            if "variable" in f_:
-                v = symbols(f_["variable"])
-                if not all(same(a_.subs(v, k), f_["expected"].replace(f_["variable"], f"({k})")) for k in f_["at"]):
+            for point in f_.get("at", [{}]):  # a formula is compared at each of its sample points
+                if not same(sympify(a_).subs({v: point[v.name] for v in sympify(a_).free_symbols}), f_["expected"], point):
                     return False
-            elif not same(a_, f_["expected"]):
-                return False
         return True
     return same(dv, q["expected"])
 

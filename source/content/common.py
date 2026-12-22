@@ -17,8 +17,13 @@ def matrix(prompt, expected, hints, cols=None, rows=None, bar=None, compare="ent
 
 def field(name, expected, units="", lead=None, **extra):
     """One named box. name is used in feedback, lead is the text before the box (math allowed).
-    A formula names its variable and the sample values at which it is compared: variable="c", at=[0, 50, 100]."""
+    A formula is compared at sample points: at=points(c=[0, 50, 100])."""
     return {"name": name, "lead": lead or name, "expected": expected, "units": units} | extra
+
+
+def points(**values):
+    """Sample points for a formula box: points(x=[1, 2], y=[3, 5]) gives (1, 3) and (2, 5)."""
+    return [dict(zip(values, v)) for v in zip(*values.values(), strict=True)]
 
 
 def fields(prompt, boxes, hints, **extra):

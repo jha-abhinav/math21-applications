@@ -1,4 +1,4 @@
-from common import P, ULA, matrix, field, fields, choice, step
+from common import P, ULA, matrix, field, fields, points, choice, step
 
 WEEK = {
  "week": 2,
@@ -72,9 +72,9 @@ P(
    r"The complex brings phosphate and potash of its own, so each kilogram of it replaces some DAP and some muriate of potash.",
    r"To see every such trade at once, keep $c$ as a letter and repeat the back substitution. The result is the *parametric form* of the solutions. With one free unknown, they form a line, here in $\mathbb R^4$.",
    fields(r"Use your matrix from Step 1 to write $d$, $m$, and $u$ as formulas in $c$.",
-    [field("d", "(50-0.26*c)/0.46", "", "$d=$", variable="c", at=[0, 50, 100, 150]),
-     field("m", "(50-0.26*c)/0.60", "", "$m=$", variable="c", at=[0, 50, 100, 150]),
-     field("u", "(150-0.18*(50-0.26*c)/0.46-0.10*c)/0.46", "", "$u=$", variable="c", at=[0, 50, 100, 150])],
+    [field("d", "(50-0.26*c)/0.46", "", "$d=$", at=points(c=[0, 50, 100, 150])),
+     field("m", "(50-0.26*c)/0.60", "", "$m=$", at=points(c=[0, 50, 100, 150])),
+     field("u", "(150-0.18*(50-0.26*c)/0.46-0.10*c)/0.46", "", "$u=$", at=points(c=[0, 50, 100, 150]))],
     [r"The P₂O₅ row reads $0.46d=50-0.26c$.",
      r"In the N row, substitute your formula for $d$, not its value from Step 3. Setting $c=0$ should give back Step 3."]),
    worked=[r"$d=\dfrac{50-0.26c}{0.46}$, $m=\dfrac{50-0.26c}{0.60}$, and $u=\dfrac{1}{0.46}\Big(150-0.18\cdot\dfrac{50-0.26c}{0.46}-0.10c\Big)\approx283.55+0.0038\,c$.",
@@ -224,7 +224,7 @@ P(
    r"Many rivers would give these gauge readings, because a larger flow from the Sobat can be hidden by a larger loss in the Sudd. The one limit is that the Sobat cannot flow backward.",
    r"Set the free unknown $S=t$, with $t\ge0$. Each value of $t$ is one solution: one river that agrees with the gauges.",
    fields(r"Use your matrix from Step 2 to write $L$ as a formula in $t$, and find the smallest possible $L$.",
-    [field("the formula for L", "3.5+t", "", "$L=$", variable="t", at=[0, 5, 10, 15]), field("the smallest L", "3.5", "km³/yr", "Smallest $L$:", decimals=1)],
+    [field("the formula for L", "3.5+t", "", "$L=$", at=points(t=[0, 5, 10, 15])), field("the smallest L", "3.5", "km³/yr", "Smallest $L$:", decimals=1)],
     [r"The first row says $L-S=3.5$."]),
    choice(r"What do the gauges at Mongalla and Malakal measure about $L$ and $S$?", ["Each one separately", "Only the sum $L+S$", "Only the difference $L-S$", "Nothing"], 2,
     [r"Which combination of $L$ and $S$ does not depend on $t$?"]),

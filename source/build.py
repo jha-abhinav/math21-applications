@@ -187,7 +187,7 @@ def fields_html(q):
     out = ""
     for f in q["fields"]:
         note = PRECISION[f["decimals"]] if "decimals" in f and numeric(f["expected"]) != round(numeric(f["expected"]), f["decimals"]) else ""
-        out += (f'<label class="field{" field-formula" if "variable" in f else ""}"><span class="field-lead">{rich(f["lead"])}</span>' + cell_html(f["name"])
+        out += (f'<label class="field{" field-formula" if "at" in f else ""}"><span class="field-lead">{rich(f["lead"])}</span>' + cell_html(f["name"])
                 + (f'<span class="answer-unit">{esc(f["units"])}</span>' if f["units"] else "") + (f'<small>{note}</small>' if note else "") + "</label>")
     return f'<div class="field-list">{out}</div>'
 

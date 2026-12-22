@@ -116,14 +116,14 @@ function checkMatrix(question,input){
  });
  return {correct:ok.every(Boolean),invalid:false,wrong:ok.flatMap((v,i)=>v?[]:[i]),names:rows.map((_,i)=>name(i))};
 }
-// Named boxes: a number, or (when the field names a variable) a formula compared at the field's sample values.
+// Named boxes: a number, or (when the box lists sample points) a formula compared at those points.
 function checkFields(question,input){
  const fields=question.fields,cells=fields.map((_,i)=>String(input?.[i]??'').trim());
  if(cells.every(cell=>!cell))return {correct:false,invalid:true,message:'Enter an answer first.'};
  if(cells.some(cell=>!cell))return {correct:false,invalid:true,message:'Fill in every box.'};
  const ok=fields.map((field,i)=>{
-  if(field.variable){
-   const at=field.at.map(value=>({[field.variable]:value})),want=at.map(env=>evaluate(field.expected,env)),size=Math.max(...want.map(Math.abs));
+  if(field.at){
+   const at=field.at,want=at.map(env=>evaluate(field.expected,env)),size=Math.max(...want.map(Math.abs));
    return at.map(env=>readCell(cells[i],field.name,env)).every((x,k)=>Math.abs(x-want[k])<=1e-3*size);
   }
   const exact=evaluate(field.expected);return decimalClose(readCell(cells[i],field.name),exact,field.decimals??defaultPlaces(exact));
