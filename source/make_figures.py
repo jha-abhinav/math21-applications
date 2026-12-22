@@ -116,7 +116,9 @@ def _():
     ax.plot([2.15, 9.2], [y0, y0], color=BLUE, lw=5, solid_capstyle="round", zorder=1)
     for name, x in nodes.items():
         ax.plot([x], [y0], "o", color=INK, ms=7, zorder=3)
-        ax.text(x, y0 - 0.48, name, ha="center", va="top", color=INK, fontsize=11.5)
+        # Tributaries arrive from below at Khartoum and the Atbara mouth, so those names go above the river.
+        above = name in ("Khartoum", "Atbara\nmouth")
+        ax.text(x, y0 + (0.24 if above else -0.48), name, ha="center", va="bottom" if above else "top", color=INK, fontsize=11.5)
     ax.add_patch(Ellipse((1.55, y0), 1.2, 0.58, fc="#cfe0c4", ec=TEAL, zorder=2))
     ax.text(1.55, y0, "Sudd", ha="center", va="center", color=INK, fontsize=11.5, zorder=4)
     for x, lab, ha in ((1.55, "loss $L$", "left"), (8.1, "loss $E$", "left")):
