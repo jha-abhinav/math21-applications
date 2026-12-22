@@ -41,8 +41,8 @@ PRE = r"""\documentclass[10.5pt]{article}
 \setsansfont{DejaVu Sans}[Scale=0.92]
 \usepackage{amsmath,amssymb,graphicx,enumitem,booktabs,tabularx,xcolor,fancyhdr,microtype,needspace}
 \usepackage[most]{tcolorbox}
-\usepackage{xurl}\usepackage[hidelinks]{hyperref}
-\definecolor{ink}{HTML}{173d38}\definecolor{teal}{HTML}{1d7165}\definecolor{accent}{HTML}{c55d40}\definecolor{light}{HTML}{e4eee6}
+\usepackage{xurl}\usepackage[hidelinks,pdflang=en-US,pdfdisplaydoctitle,pdftitle={PDFTITLE}]{hyperref}
+\definecolor{ink}{HTML}{173d38}\definecolor{teal}{HTML}{1d7165}\definecolor{accent}{HTML}{a3431f}\definecolor{light}{HTML}{e4eee6}
 \setlist{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
@@ -104,7 +104,7 @@ def steps_tex(p, solutions):
 
 def week_tex(w, solutions):
     n = w["week"]
-    t = PRE.replace("TITLE · Math NUMBER · Week WEEKNO", f"{TITLE} · Math {NUMBER} · Week {n}")
+    t = PRE.replace("TITLE · Math NUMBER · Week WEEKNO", f"{TITLE} · Math {NUMBER} · Week {n}").replace("PDFTITLE", f"Math {NUMBER}, Week {n}: {tex(w['title'])}" + (" (solutions)" if solutions else ""))
     t += (r"{\sffamily\small\color{teal} UCSC MATH " + f"{NUMBER} · APPLICATION WORKSHEET · WEEK {n:02d}" + (" · SOLUTIONS" if solutions else "") + r"}\par" + "\n"
           + r"{\LARGE\color{ink} " + tex(w["title"]) + r"}\par{\large\itshape " + tex(w["subtitle"]) + r"}\par\medskip" + "\n")
     t += r"\begin{panel}{The idea this week}" + tex(w["overview"]) + r"\end{panel}" + "\n"
