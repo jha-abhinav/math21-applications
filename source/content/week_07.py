@@ -73,7 +73,7 @@ P(
  model="The check positions and the decoding rule are published by Hamming; arithmetic modulo 2 is exact; a channel that flips at most one bit per word is the model.",
  sources=["hamming1950"],
  figure={"file": "w07-p1", "alt": "Three overlapping circles, one per parity check, with the seven positions placed in the regions: positions 1, 2, and 4 each in one circle only, 3, 5, and 6 in two circles, and 7 in all three.",
-         "caption": r"The model: each parity check is a circle; position $j$ sits in the circles given by the binary digits of $j$. Failed checks locate a single error."},
+         "caption": r"Each check is a circle. The pattern of failed checks points to one position."},
  photo={"file": "w07-p1.jpg", "alt": "Aerial view of the AT&T Bell Laboratories site in Murray Hill, New Jersey", "credit": "U.S. Geological Survey", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:AT%26T_Murray_Hill.jpg"},
 ),
 P(
@@ -125,7 +125,7 @@ P(
  model="The amplitudes, phases, and speeds are published by NOAA; keeping only constituents and measuring time from the epoch of the local phases are simplifications.",
  sources=["noaa_harcon"],
  figure={"file": "w07-p2", "alt": "The model tide h(t) over 48 hours, a curve with two unequal highs per day, drawn as the sum of the M2 component, a 12.4-hour oscillation of amplitude 0.49 m, and the K1 component, a 23.9-hour oscillation of amplitude 0.37 m, with the point t = 12 hours marked.",
-         "caption": r"The model: $h(t)$ (solid) is a linear combination of the M2 and K1 curves (dashed), which are themselves combinations of cosines and sines."},
+         "caption": r"The tide (solid) is the sum of the M2 and K1 waves (dashed)."},
  photo={"file": "w07-p2.jpg", "alt": "The coast of Monterey Bay, California", "credit": "Joe Milmoe / U.S. Fish and Wildlife Service", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Monterey_Bay_Coast_(7161010684).jpg"},
 ),
 P(
@@ -176,7 +176,7 @@ P(
  model="The reactions and their net effect are published by NOAA; treating each reaction as an exact vector of whole molecules is the model.",
  sources=["noaa_ozone_q8"],
  figure={"file": "w07-p3", "alt": "A cycle diagram: ClO pairs into (ClO)2, sunlight splits (ClO)2 into ClOO and Cl, ClOO splits into Cl and O2, and Cl reacts with O3 to make ClO and O2, closing the loop; the arrows are labeled with unknown weights x1 to x4.",
-         "caption": r"The model: a cycle runs reaction $j$ a number $x_j$ of times, with weights that return every chlorine species: $N_{\text{Cl}}\mathbf x=\mathbf 0$."},
+         "caption": r"The four reactions close into a cycle. Reaction $j$ runs $x_j$ times."},
  photo={"file": "w07-p3.jpg", "alt": "NOAA satellite map of the Antarctic ozone hole over the South Pole at its annual maximum in October 2015", "credit": "NOAA", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Ozone_Hole_Over_Antarctica_Reaches_Annual_Maximum_(24270792702).jpg"},
 ),
  ],

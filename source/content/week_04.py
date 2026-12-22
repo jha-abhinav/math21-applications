@@ -75,7 +75,7 @@ P(
  model="The conversion matrix and the D65 white point are published by the W3C; working directly in linear light, before the screen’s nonlinear encoding, is the model.",
  sources=["w3c_conv"],
  figure={"file": "w04-p1", "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum drawn as a fourth vector. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, b) lying in it.",
-         "caption": r"The model: the columns of $M$ are the primaries, and their sum is white (left). The kernel of the luminance map is a plane (right)."},
+         "caption": r"Left: the columns of $M$ add up to white. Right: every change in the plane $\ker L$ keeps the luminance."},
  photo={"file": "w04-p1.jpg", "alt": "Macro photograph of a laptop LCD screen showing the red, green, and blue subpixels of a rainbow pattern", "credit": "Politelyinsulting", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg"},
 ),
 P(
@@ -130,7 +130,7 @@ P(
  model="ALMA’s latitude, longitude, and altitude are published by ESO; a spherical Earth, whose local vertical points away from its center, is the model.",
  sources=["alma_site"],
  figure={"file": "w04-p2", "alt": "A sketch of Earth with its polar axis, the Earth-centered x, y, and z axes, and ALMA at latitude 23 degrees south, where three short arrows show the local east, north, and up directions; north tilts toward the North Pole and up points away from Earth’s center.",
-         "caption": r"The model: the local frame at ALMA. The rows of $R$ are the east, north, and up unit vectors written in Earth’s frame. Not to scale."},
+         "caption": r"The frame of an observer at ALMA: east, north, and up. Up points away from the center of Earth. Not to scale."},
  photo={"file": "w04-p2.jpg", "alt": "Antennas of the Atacama Large Millimeter/submillimeter Array (ALMA) on the Chajnantor Plateau, Chile, in a long-exposure night photograph", "credit": "ESO/B. Tafreshi (twanight.org)", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "page": "https://commons.wikimedia.org/wiki/File:ALMA_antennas_on_Chajnantor.jpg"},
 ),
 P(
@@ -182,7 +182,7 @@ P(
  model="The wall’s dimensions are published by ICOMOS and the site’s coordinates by Wikipedia; sunlight as parallel rays on an equinox, and level ground, are the model.",
  sources=["icomos_jm", "wiki_jm"],
  figure={"file": "w04-p3", "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle theta east of north.",
-         "caption": r"The model: sunlight projects each point along $\mathbf s$ onto the ground. The kernel of $P$ is the line of the sun’s rays. Not to scale."},
+         "caption": r"Sunlight carries each point of the wall along the same direction to the ground. Not to scale."},
  photo={"file": "w04-p3.jpg", "alt": "The Brihat Samrat Yantra, the giant sundial at Jantar Mantar in Jaipur, India", "credit": "Jakub Hałun", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:20191218_Brihat_Samrat_Yantra,_Jantar_Mantar,_Jaipur,_0909_8993.jpg"},
 ),
  ],

@@ -1198,7 +1198,7 @@
      "figure": {
       "file": "w02-p1",
       "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at the same value of c, where the shaded range of admissible blends ends.",
-      "caption": "The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill the shaded interval of $c$."
+      "caption": "Every value of $c$ in the shaded range gives a blend. Where the two lower lines reach 0, DAP and potash run out together."
      },
      "photo": {
       "file": "w02-p1.jpg",
@@ -1605,7 +1605,7 @@
      "figure": {
       "file": "w02-p2",
       "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
-      "caption": "The model: one row per element and one column per substance. Balanced equations are the vectors in $\\operatorname{Nul}A$, a line through the origin."
+      "caption": "One row per element, one column per substance. Orange entries count atoms used, blue entries atoms made."
      },
      "photo": {
       "file": "w02-p2.jpg",
@@ -2008,7 +2008,7 @@
      "figure": {
       "file": "w02-p3",
       "alt": "A schematic network of the Nile from Mongalla (33.1) through the Sudd (loss L) to Malakal (29.6), with the Sobat (S) joining above Malakal, the Blue Nile (50.1) joining at Khartoum, the Atbara (10.6) joining further north, a loss E along the main Nile, and Dongola (82.7) at the end.",
-      "caption": "The model: conservation on each reach. Gauged flows (km³/yr) are printed; the unknowns $L$, $S$, and $E$ are in italics. Not to scale."
+      "caption": "The Nile as a chain of balances. Printed flows are measured, in km³ per year; $L$, $S$, and $E$ are unknown. Not to scale."
      },
      "photo": {
       "file": "w02-p3.jpg",
@@ -2457,7 +2457,7 @@
      "figure": {
       "file": "w03-p1",
       "alt": "Stacked bars for the three medals showing grams of gold, silver, bronze alloy, and iron: gold medal 6 + 505 + 18 = 529 g, silver medal 507 + 18 = 525 g, bronze medal 437 + 18 = 455 g, with the 18 g iron segment the same in every bar.",
-      "caption": "The model: the material vectors $\\mathbf g$, $\\mathbf s$, and $\\mathbf b$. Every medal carries the same 18 g of Eiffel Tower iron."
+      "caption": "The three medal vectors, material by material. Each medal carries the same 18 g of iron."
      },
      "photo": {
       "file": "w03-p1.jpg",
@@ -2778,7 +2778,7 @@
      "figure": {
       "file": "w03-p2",
       "alt": "A grid with one row per substance (CH4, H2O, CO, H2, CO2, O2) and one column per reaction vector r1, r2, r3, and r1 + r2, with negative entries shaded blue (used) and positive entries shaded orange (made); in r1 + r2 the CO entry is zero.",
-      "caption": "The model: each reaction is a column vector of moles used (negative) and made (positive); adding columns runs reactions in sequence."
+      "caption": "Each reaction is a column. In $\\mathbf r_1+\\mathbf r_2$ the CO made by the first reaction is used by the second."
      },
      "photo": {
       "file": "w03-p2.jpg",
@@ -3167,8 +3167,8 @@
      ],
      "figure": {
       "file": "w03-p3",
-      "alt": "A 3D sketch of the fault plane dipping 70 degrees to the southwest, with the strike vector s along its top edge, the up-dip vector u in the plane, the slip w = -1.6 s + 1.2 u drawn as the diagonal of the parallelogram they span, and the normal n perpendicular to the plane.",
-      "caption": "The model: the fault plane is $\\operatorname{span}\\{\\mathbf s,\\mathbf u\\}$, and the slip $\\mathbf w=-1.6\\mathbf s+1.2\\mathbf u$ lies in it. Not to scale."
+      "alt": "Left: a three-dimensional sketch of the fault plane with the axes east, north, and up, the horizontal vector s along the fault, the vector u up the slope, and the slip w. Right: the fault seen straight on, where w is the diagonal of the rectangle with sides minus 1.6 s and 1.2 u.",
+      "caption": "Left: the fault plane and the slip in space. Right: in the plane itself, the slip is a combination of $\\mathbf s$ and $\\mathbf u$."
      },
      "photo": {
       "file": "w03-p3.jpg",
@@ -3447,7 +3447,7 @@
      "figure": {
       "file": "w04-p1",
       "alt": "Left: the three columns of M drawn as vectors from the origin in XYZ space, labeled red, green, and blue primaries, with their sum drawn as a fourth vector. Right: the plane of colors with zero luminance change, perpendicular to the luminance weights (0.2126, 0.7152, 0.0722), with the vector (0.1, -0.05, b) lying in it.",
-      "caption": "The model: the columns of $M$ are the primaries, and their sum is white (left). The kernel of the luminance map is a plane (right)."
+      "caption": "Left: the columns of $M$ add up to white. Right: every change in the plane $\\ker L$ keeps the luminance."
      },
      "photo": {
       "file": "w04-p1.jpg",
@@ -3717,7 +3717,7 @@
      "figure": {
       "file": "w04-p2",
       "alt": "A sketch of Earth with its polar axis, the Earth-centered x, y, and z axes, and ALMA at latitude 23 degrees south, where three short arrows show the local east, north, and up directions; north tilts toward the North Pole and up points away from Earth’s center.",
-      "caption": "The model: the local frame at ALMA. The rows of $R$ are the east, north, and up unit vectors written in Earth’s frame. Not to scale."
+      "caption": "The frame of an observer at ALMA: east, north, and up. Up points away from the center of Earth. Not to scale."
      },
      "photo": {
       "file": "w04-p2.jpg",
@@ -3987,7 +3987,7 @@
      "figure": {
       "file": "w04-p3",
       "alt": "A 3D sketch of the triangular gnomon wall in the north-south plane with its sloping edge rising toward the north at about 27 degrees, sun rays arriving from the southwest at 15:00, and the shadows of the top point and the sloping edge on the ground, the edge’s shadow making an angle theta east of north.",
-      "caption": "The model: sunlight projects each point along $\\mathbf s$ onto the ground. The kernel of $P$ is the line of the sun’s rays. Not to scale."
+      "caption": "Sunlight carries each point of the wall along the same direction to the ground. Not to scale."
      },
      "photo": {
       "file": "w04-p3.jpg",
@@ -4261,8 +4261,8 @@
      ],
      "figure": {
       "file": "w05-p1",
-      "alt": "Bars comparing the five ion concentrations from the published recipe with the published targets (75, 65, 20, 10, 75 mmol per liter), each target drawn with a plus or minus 10 percent band; every recipe bar falls inside its band.",
-      "caption": "The model: $A\\mathbf g$ for the published recipe against the targets and their ±10% tolerance."
+      "alt": "Bars for the five ion concentrations of the published recipe, each just reaching or falling slightly below a line at its target: 75, 65, 20, 10, and 75 mmol per liter.",
+      "caption": "The concentrations $A\\mathbf g$ of the published recipe, next to the targets."
      },
      "photo": {
       "file": "w05-p1.jpg",
@@ -4532,7 +4532,7 @@
      "figure": {
       "file": "w05-p2",
       "alt": "A pipeline diagram: linear screen RGB goes through M to XYZ under D65, then through A to XYZ under D50; arrows back show B = A inverse and M inverse. Below, the D65 white point (0.950, 1, 1.089), which A maps to the white of D50 light.",
-      "caption": "The model: matrix products as a pipeline. $AM$ goes forward; $(AM)^{-1}=M^{-1}B$ comes back."
+      "caption": "Forward, the conversions multiply to $AM$. Backward, their inverses act in the opposite order."
      },
      "photo": {
       "file": "w05-p2.jpg",
@@ -4765,8 +4765,8 @@
      ],
      "figure": {
       "file": "w05-p3",
-      "alt": "Left: a 2 by 2 grid of pixels mu1 to mu4 with two horizontal beams, two vertical beams, and a diagonal beam through mu1 and mu4. Right: the same grid with each pixel unknown and the five measurements: row sums 0.38 and 0.59, column sums 0.38 and 0.59, and the diagonal 0.59 times the square root of 2.",
-      "caption": "The model: each beam measures a sum of attenuations along its path. Four row and column beams give four equations in four unknowns; the diagonal beam adds a fifth."
+      "alt": "Left: a 2 by 2 grid of pixels mu1 to mu4 with beams along the top and bottom rows, along the left and right columns, and along the diagonal through mu1 and mu4. Right: the same grid with each pixel unknown and the five measurements beside it: 0.38, 0.59, 0.38, 0.59, and 0.59 times the square root of 2.",
+      "caption": "Left: the four beams along rows and columns, and the diagonal. Right: what each beam measured."
      },
      "photo": {
       "file": "w05-p3.jpg",
@@ -5090,7 +5090,7 @@
      "figure": {
       "file": "w06-p1",
       "alt": "A side view, looking along b, of the slanted unit cell: the vector a horizontal, c leaning back at 118.6 degrees, and the dashed vector c’ = c + 2a leaning forward at a smaller angle beta’; the two parallelograms spanned by (a, c) and (a, c’) have the same base and height, hence the same area.",
-      "caption": "The model, seen along $\\mathbf b$: cells spanned by $(\\mathbf a,\\mathbf c)$ and $(\\mathbf a,\\mathbf c+2\\mathbf a)$ have the same base and height, so the same determinant."
+      "caption": "Seen along $\\mathbf b$. Both cells have the edge $\\mathbf a$ and the same height, so they have the same volume."
      },
      "photo": {
       "file": "w06-p1.jpg",
@@ -5330,8 +5330,8 @@
      ],
      "figure": {
       "file": "w06-p2",
-      "alt": "Left: the two columns of E drawn as vectors in the plane for 660 and 940 nanometers, far from parallel, spanning a large parallelogram; and for 800 and 940 nanometers, nearly parallel, spanning a thin parallelogram. Right: absorption of HbO2 and Hb against wavelength at the three tabulated points.",
-      "caption": "The model: $|\\det E|$ is the area spanned by the columns. Nearly parallel columns (800/940 nm) span a thin parallelogram and give unstable answers."
+      "alt": "Left: the two columns for 660 and 940 nanometers drawn as vectors, far from parallel, spanning a large parallelogram; and for 800 and 940 nanometers, nearly parallel, spanning a thin one. Right: absorption of hemoglobin with and without oxygen at the three wavelengths.",
+      "caption": "Left: the two columns for red and infrared span a large parallelogram; for two infrared colors it is thin. Right: the published absorptions."
      },
      "photo": {
       "file": "w06-p2.jpg",
@@ -5611,7 +5611,7 @@
      "figure": {
       "file": "w06-p3",
       "alt": "A globe in orthographic projection centered on the central Pacific, with dots at Honolulu, Hanga Roa, and Auckland joined by great-circle arcs that enclose the shaded Polynesian Triangle, and the three vectors from Earth’s center to the corners sketched in an inset.",
-      "caption": "The model: the spherical triangle with corners $\\mathbf h$, $\\mathbf r$, $\\mathbf a$. Land outlines: Natural Earth (public domain)."
+      "caption": "The triangle on the globe, and the three directions $\\mathbf h$, $\\mathbf r$, $\\mathbf a$ that span it. Land outlines: Natural Earth (public domain)."
      },
      "photo": {
       "file": "w06-p3.jpg",
@@ -5903,7 +5903,7 @@
      "figure": {
       "file": "w07-p1",
       "alt": "Three overlapping circles, one per parity check, with the seven positions placed in the regions: positions 1, 2, and 4 each in one circle only, 3, 5, and 6 in two circles, and 7 in all three.",
-      "caption": "The model: each parity check is a circle; position $j$ sits in the circles given by the binary digits of $j$. Failed checks locate a single error."
+      "caption": "Each check is a circle. The pattern of failed checks points to one position."
      },
      "photo": {
       "file": "w07-p1.jpg",
@@ -6182,7 +6182,7 @@
      "figure": {
       "file": "w07-p2",
       "alt": "The model tide h(t) over 48 hours, a curve with two unequal highs per day, drawn as the sum of the M2 component, a 12.4-hour oscillation of amplitude 0.49 m, and the K1 component, a 23.9-hour oscillation of amplitude 0.37 m, with the point t = 12 hours marked.",
-      "caption": "The model: $h(t)$ (solid) is a linear combination of the M2 and K1 curves (dashed), which are themselves combinations of cosines and sines."
+      "caption": "The tide (solid) is the sum of the M2 and K1 waves (dashed)."
      },
      "photo": {
       "file": "w07-p2.jpg",
@@ -6426,7 +6426,7 @@
      "figure": {
       "file": "w07-p3",
       "alt": "A cycle diagram: ClO pairs into (ClO)2, sunlight splits (ClO)2 into ClOO and Cl, ClOO splits into Cl and O2, and Cl reacts with O3 to make ClO and O2, closing the loop; the arrows are labeled with unknown weights x1 to x4.",
-      "caption": "The model: a cycle runs reaction $j$ a number $x_j$ of times, with weights that return every chlorine species: $N_{\\text{Cl}}\\mathbf x=\\mathbf 0$."
+      "caption": "The four reactions close into a cycle. Reaction $j$ runs $x_j$ times."
      },
      "photo": {
       "file": "w07-p3.jpg",
@@ -6735,7 +6735,7 @@
      "figure": {
       "file": "w08-p1",
       "alt": "The three normal modes of the model CO2 molecule drawn as arrows on three dots, oxygen, carbon, oxygen: translation with three equal arrows; the symmetric stretch with the oxygens moving apart and the carbon still; and the antisymmetric stretch with both oxygens moving one way and the carbon moving the other way by a larger amount. The measured frequencies 1333 and 2349 per centimeter label the two stretches.",
-      "caption": "The model: the eigenvectors of $M^{-1}K$ are the normal modes; arrows show the eigenvector entries, and the carbon’s entry in the antisymmetric mode is part (b)."
+      "caption": "The three patterns of motion. Arrows show the entries of each eigenvector; how far does the carbon move in the last one?"
      },
      "photo": {
       "file": "w08-p1.jpg",
@@ -6987,7 +6987,7 @@
      "figure": {
       "file": "w08-p2",
       "alt": "Left: the share of the population in each of the five stages over 60 years, starting from 1000 adults, settling to the stable distribution of about 24, 65, 10, 0.7, and 0.3 percent. Right: the total population on a logarithmic scale, which after the first decades falls along a straight line: the same factor every year.",
-      "caption": "The model: repeated multiplication by $A$ (the power method) settles into the dominant eigenvector, after which the population shrinks by the same factor $\\lambda$ each year."
+      "caption": "Starting from 1000 adults. Left: the shares settle to $\\mathbf w$. Right: from then on, the total falls by the same factor each year."
      },
      "photo": {
       "file": "w08-p2.jpg",
@@ -7246,7 +7246,7 @@
      "figure": {
       "file": "w08-p3",
       "alt": "The ellipse x transpose E x = 1 in the plane, tilted so that its long and short axes lie along the two perpendicular eigenvectors of E, with the optic axis (the eigenvector of the smaller eigenvalue, along the long axis) drawn as an arrow and the perpendicular polarization drawn as a second arrow.",
-      "caption": "The model: the eigenvectors of the symmetric matrix $E$ are the axes of the ellipse $\\mathbf x^TE\\mathbf x=1$ and are perpendicular; the optic axis lies along the eigenvector for the smaller eigenvalue."
+      "caption": "The curve $\\mathbf x^TE\\mathbf x=1$. Its two axes are the eigenvectors of $E$, the polarizations of the two beams."
      },
      "photo": {
       "file": "w08-p3.jpg",
@@ -7505,7 +7505,7 @@
        "worked": [
         "$\\mathbf x\\approx(0.373,\\,0.196,\\,0.394,\\,0.038)$. C has three incoming links and ranks first. A link is worth as much as the page it comes from, which is the idea behind PageRank."
        ],
-       "picture": true,
+       "picture": false,
        "space": 3.2,
        "id": "w09-p1-s3",
        "checks": [
@@ -7520,7 +7520,7 @@
        "worked": [
         "$|\\mu|=\\tfrac{1}{\\sqrt2}\\approx0.707$, so the factor is $0.601$. Since $0.601^9\\approx0.0102$ and $0.601^{10}\\approx0.0061$, ten clicks are enough. On any web the factor is at most 0.85, so the jumps guarantee that the ranking settles."
        ],
-       "picture": false,
+       "picture": true,
        "space": 2.6,
        "id": "w09-p1-s4",
        "checks": [
@@ -7537,7 +7537,7 @@
      "figure": {
       "file": "w09-p1",
       "alt": "The four pages A, B, C, and D as circles whose areas are proportional to their PageRanks, with arrows for the links A to B, A to C, B to C, C to A, and D to C; a second panel plots the distance from the steady state against the number of clicks on a logarithmic scale, falling along a straight line.",
-      "caption": "The model: the four-page web, with circle areas proportional to PageRank (the steady state of $G$); the right panel shows the distance shrinking by a constant factor $|\\lambda|$ per click."
+      "caption": "Left: the four pages, with area proportional to PageRank. Right: the distance to the steady state shrinks by about the same factor at each click."
      },
      "photo": {
       "file": "w09-p1.jpg",
@@ -7828,7 +7828,7 @@
      "figure": {
       "file": "w09-p2",
       "alt": "Left: a model seed head of 500 dots, each turned by the same angle from the one before, with radius growing like the square root of the seed number, in which spiral arms are visible. Right: the ratios of consecutive Fibonacci numbers, 1, 2, 1.5, 1.67, 1.6, and so on, approaching a dashed line at the golden ratio.",
-      "caption": "The model: seeds turned by $360^\\circ(1-1/\\varphi)$ form Fibonacci spirals (left); $F_{n+1}/F_n\\to\\varphi$, the dominant eigenvalue (right)."
+      "caption": "Left: 500 seeds, each turned by the golden angle from the one before. Right: the ratios $F_{n+1}/F_n$ settle at $\\varphi$."
      },
      "photo": {
       "file": "w09-p2.jpg",
@@ -8074,7 +8074,7 @@
      "figure": {
       "file": "w09-p3",
       "alt": "The fractions of the pollutant in Lake Michigan and Lake Huron over 150 years after it enters Lake Michigan: Michigan’s fraction decays slowly from 1, while Huron’s rises from 0 to a single peak and then decays alongside Michigan, at a fixed fraction of its level.",
-      "caption": "The model: $m_k$ and $h_k$ from $\\mathbf x_k=A^k(1,0)$. After the fast mode fades, $h_k$ stays a fixed fraction of $m_k$: the ratio in the slow eigenvector."
+      "caption": "Michigan only drains. Huron first fills, then follows Michigan down at the fixed ratio of the slow mode."
      },
      "photo": {
       "file": "w09-p3.jpg",
@@ -8374,7 +8374,7 @@
      "figure": {
       "file": "w10-p1",
       "alt": "A log-log plot of orbital period against distance from the sun for Mercury through Saturn, with the least-squares line passing almost exactly through the six points, and Uranus plotted beyond the data, just above the extended line.",
-      "caption": "The model: the least-squares line through the six classical planets, extended to Uranus."
+      "caption": "The best line through the six planets that Kepler knew. Uranus was not used, and lies almost on it."
      },
      "photo": {
       "file": "w10-p1.jpg",
@@ -8604,7 +8604,7 @@
      "figure": {
       "file": "w10-p2",
       "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted constant-plus-cosine curve, the mean drawn as a dashed line, and the residuals drawn as short vertical segments.",
-      "caption": "The model: $\\hat{\\mathbf y}=a_0\\mathbf 1+a_1\\mathbf c+b_1\\mathbf s$, the projection of the twelve monthly normals onto three orthogonal vectors."
+      "caption": "The twelve months and the best single wave. Red segments are the residuals."
      },
      "photo": {
       "file": "w10-p2.jpg",
@@ -8860,7 +8860,7 @@
      "figure": {
       "file": "w10-p3",
       "alt": "The four teams as circles at the corners of a square, labeled with their unknown ratings, and the six games as lines between them, each labeled with its score; the Argentina–Saudi Arabia game, 1–2, is highlighted.",
-      "caption": "The model: each game is an edge whose goal difference measures the difference of two ratings. Only differences are determined, because $(1,1,1,1)\\in\\operatorname{Nul}A$."
+      "caption": "Each line is a game, which measures the difference of two ratings."
      },
      "photo": {
       "file": "w10-p3.jpg",

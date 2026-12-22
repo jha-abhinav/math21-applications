@@ -83,7 +83,7 @@ P(
  model="The medal masses, the iron piece, and the gold plating are published; splitting each medal into exactly four materials, and the batches of metal, are modeling choices.",
  sources=["ioc_medals", "npr_medals"],
  figure={"file": "w03-p1", "alt": "Stacked bars for the three medals showing grams of gold, silver, bronze alloy, and iron: gold medal 6 + 505 + 18 = 529 g, silver medal 507 + 18 = 525 g, bronze medal 437 + 18 = 455 g, with the 18 g iron segment the same in every bar.",
-         "caption": r"The model: the material vectors $\mathbf g$, $\mathbf s$, and $\mathbf b$. Every medal carries the same 18 g of Eiffel Tower iron."},
+         "caption": r"The three medal vectors, material by material. Each medal carries the same 18 g of iron."},
  photo={"file": "w03-p1.jpg", "alt": "Obverse and reverse of the Paris 2024 Olympic medals on display at the Monnaie de Paris", "credit": "AlSepPhoenix", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Medailles-olympiques-Paris2024.jpg"},
 ),
 P(
@@ -153,7 +153,7 @@ P(
  model="The reactions and the 95% share are published by the DOE; the atomic weights are published by IUPAC; ideal, complete reactions are the model.",
  sources=["doe_smr", "ciaaw"],
  figure={"file": "w03-p2", "alt": "A grid with one row per substance (CH4, H2O, CO, H2, CO2, O2) and one column per reaction vector r1, r2, r3, and r1 + r2, with negative entries shaded blue (used) and positive entries shaded orange (made); in r1 + r2 the CO entry is zero.",
-         "caption": r"The model: each reaction is a column vector of moles used (negative) and made (positive); adding columns runs reactions in sequence."},
+         "caption": r"Each reaction is a column. In $\mathbf r_1+\mathbf r_2$ the CO made by the first reaction is used by the second."},
  photo={"file": "w03-p2.jpg", "alt": "A natural gas processing plant in Aderklaa, Lower Austria", "credit": "C.Stadler/Bwag", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Aderklaa_-_Gasstation.JPG"},
 ),
 P(
@@ -208,8 +208,8 @@ P(
  closing=r"Two directions describe every motion the fault allows. With them, two numbers from a survey became a motion in space: about 1 m west, 1.3 m north, and 1.1 m up.",
  model="The fault orientation, rake, and slip components are published by the USGS; uniform slip on one flat plane is the model.",
  sources=["usgs_lp_mech", "usgs_lp_slip"],
- figure={"file": "w03-p3", "alt": "A 3D sketch of the fault plane dipping 70 degrees to the southwest, with the strike vector s along its top edge, the up-dip vector u in the plane, the slip w = -1.6 s + 1.2 u drawn as the diagonal of the parallelogram they span, and the normal n perpendicular to the plane.",
-         "caption": r"The model: the fault plane is $\operatorname{span}\{\mathbf s,\mathbf u\}$, and the slip $\mathbf w=-1.6\mathbf s+1.2\mathbf u$ lies in it. Not to scale."},
+ figure={"file": "w03-p3", "alt": "Left: a three-dimensional sketch of the fault plane with the axes east, north, and up, the horizontal vector s along the fault, the vector u up the slope, and the slip w. Right: the fault seen straight on, where w is the diagonal of the rectangle with sides minus 1.6 s and 1.2 u.",
+         "caption": r"Left: the fault plane and the slip in space. Right: in the plane itself, the slip is a combination of $\mathbf s$ and $\mathbf u$."},
  photo={"file": "w03-p3.jpg", "alt": "Aerial view of collapsed sections of the Cypress Viaduct of Interstate 880 in Oakland after the 1989 Loma Prieta earthquake", "credit": "H.G. Wilshire, U.S. Geological Survey", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:Cypress_structure.jpeg"},
 ),
  ],

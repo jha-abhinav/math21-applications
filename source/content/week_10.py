@@ -72,7 +72,7 @@ P(
  model="The distances and periods are published by NASA; a straight line on log–log axes fitted by least squares is the model.",
  sources=["nasa_planets"],
  figure={"file": "w10-p1", "alt": "A log-log plot of orbital period against distance from the sun for Mercury through Saturn, with the least-squares line passing almost exactly through the six points, and Uranus plotted beyond the data, just above the extended line.",
-         "caption": r"The model: the least-squares line through the six classical planets, extended to Uranus."},
+         "caption": r"The best line through the six planets that Kepler knew. Uranus was not used, and lies almost on it."},
  photo={"file": "w10-p1.jpg", "alt": "A montage of spacecraft images of the planets of the Solar System, from Mercury at the top to Pluto at the bottom", "credit": "NASA/JPL", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:The_Solar_System_Montage_-_GPN-2000-000454.jpg"},
 ),
 P(
@@ -124,7 +124,7 @@ P(
  model="The monthly normals are published by the HKO; one annual cosine wave fitted by least squares is the model.",
  sources=["hko_normals"],
  figure={"file": "w10-p2", "alt": "Hong Kong’s twelve monthly mean temperatures plotted as dots from 16.5 degrees in January to 28.9 degrees in July, with the fitted constant-plus-cosine curve, the mean drawn as a dashed line, and the residuals drawn as short vertical segments.",
-         "caption": r"The model: $\hat{\mathbf y}=a_0\mathbf 1+a_1\mathbf c+b_1\mathbf s$, the projection of the twelve monthly normals onto three orthogonal vectors."},
+         "caption": r"The twelve months and the best single wave. Red segments are the residuals."},
  photo={"file": "w10-p2.jpg", "alt": "Front view of the Hong Kong Observatory headquarters in Tsim Sha Tsui during an open day", "credit": "Stewart~惡龍", "license": "CC BY-SA 2.5", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/", "page": "https://commons.wikimedia.org/wiki/File:Front_View_-_TST_Observatory,_HK_-_2007-03-25.jpg"},
 ),
 P(
@@ -178,7 +178,7 @@ P(
  model="The six results are published; equal home and away conditions and ratings that add to zero are modeling choices.",
  sources=["wiki_wc22c"],
  figure={"file": "w10-p3", "alt": "The four teams as circles at the corners of a square, labeled with their unknown ratings, and the six games as lines between them, each labeled with its score; the Argentina–Saudi Arabia game, 1–2, is highlighted.",
-         "caption": r"The model: each game is an edge whose goal difference measures the difference of two ratings. Only differences are determined, because $(1,1,1,1)\in\operatorname{Nul}A$."},
+         "caption": r"Each line is a game, which measures the difference of two ratings."},
  photo={"file": "w10-p3.jpg", "alt": "Education City Stadium in Doha during a 2022 FIFA World Cup match", "credit": "Mohammed Sardar/Kushared", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Education_city_stadium_2022.jpg"},
 ),
  ],

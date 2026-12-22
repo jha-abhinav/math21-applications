@@ -67,7 +67,7 @@ P(
  model="The cell edges, angle, volume, number of formula units, density, and atomic weights are published; describing the crystal by one perfect, repeating cell is the model.",
  sources=["cod_gypsum", "garcia_naica", "ciaaw"],
  figure={"file": "w06-p1", "alt": "A side view, looking along b, of the slanted unit cell: the vector a horizontal, c leaning back at 118.6 degrees, and the dashed vector c’ = c + 2a leaning forward at a smaller angle beta’; the two parallelograms spanned by (a, c) and (a, c’) have the same base and height, hence the same area.",
-         "caption": r"The model, seen along $\mathbf b$: cells spanned by $(\mathbf a,\mathbf c)$ and $(\mathbf a,\mathbf c+2\mathbf a)$ have the same base and height, so the same determinant."},
+         "caption": r"Seen along $\mathbf b$. Both cells have the edge $\mathbf a$ and the same height, so they have the same volume."},
  photo={"file": "w06-p1.jpg", "alt": "Huge gypsum crystals in the Cueva de los Cristales at Naica, Mexico, with a person visible for scale", "credit": "Alexander Van Driessche", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Cristales_cueva_de_Naica.JPG"},
 ),
 P(
@@ -123,8 +123,8 @@ P(
  closing=r"A nonzero determinant says that two colors are enough. A large one says that they are good enough for a noisy finger. Real devices also isolate the pulse and are calibrated against blood samples.",
  model="The extinction coefficients and typical hemoglobin content are published; an ideal two-substance absorber with a known path length, and the readings, are the model.",
  sources=["omlc_hb"],
- figure={"file": "w06-p2", "alt": "Left: the two columns of E drawn as vectors in the plane for 660 and 940 nanometers, far from parallel, spanning a large parallelogram; and for 800 and 940 nanometers, nearly parallel, spanning a thin parallelogram. Right: absorption of HbO2 and Hb against wavelength at the three tabulated points.",
-         "caption": r"The model: $|\det E|$ is the area spanned by the columns. Nearly parallel columns (800/940 nm) span a thin parallelogram and give unstable answers."},
+ figure={"file": "w06-p2", "alt": "Left: the two columns for 660 and 940 nanometers drawn as vectors, far from parallel, spanning a large parallelogram; and for 800 and 940 nanometers, nearly parallel, spanning a thin one. Right: absorption of hemoglobin with and without oxygen at the three wavelengths.",
+         "caption": r"Left: the two columns for red and infrared span a large parallelogram; for two infrared colors it is thin. Right: the published absorptions."},
  photo={"file": "w06-p2.jpg", "alt": "A finger-mounted Pulox pulse oximeter showing oxygen saturation and pulse rate", "credit": "Stefan Bellini", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Pulox_Pulse_Oximeter.JPG"},
 ),
 P(
@@ -178,7 +178,7 @@ P(
  model="The corners’ coordinates and Earth’s radius are published; a spherical Earth and triangles with great-circle sides are the model.",
  sources=["britannica_polynesia", "wiki_coords", "nasa_earth"],
  figure={"file": "w06-p3", "alt": "A globe in orthographic projection centered on the central Pacific, with dots at Honolulu, Hanga Roa, and Auckland joined by great-circle arcs that enclose the shaded Polynesian Triangle, and the three vectors from Earth’s center to the corners sketched in an inset.",
-         "caption": r"The model: the spherical triangle with corners $\mathbf h$, $\mathbf r$, $\mathbf a$. Land outlines: Natural Earth (public domain)."},
+         "caption": r"The triangle on the globe, and the three directions $\mathbf h$, $\mathbf r$, $\mathbf a$ that span it. Land outlines: Natural Earth (public domain)."},
  photo={"file": "w06-p3.jpg", "alt": "The double-hulled Hawaiian voyaging canoe Hōkūleʻa sailing off Honolulu", "credit": "HongKongHuey", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Hokule%27aSailing2009.jpg"},
 ),
  ],

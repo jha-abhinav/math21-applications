@@ -67,7 +67,7 @@ P(
  model="The vibrational frequencies and atomic weights are published; masses on springs moving along a line are the model.",
  sources=["cccbdb_co2", "ciaaw"],
  figure={"file": "w08-p1", "alt": "The three normal modes of the model CO2 molecule drawn as arrows on three dots, oxygen, carbon, oxygen: translation with three equal arrows; the symmetric stretch with the oxygens moving apart and the carbon still; and the antisymmetric stretch with both oxygens moving one way and the carbon moving the other way by a larger amount. The measured frequencies 1333 and 2349 per centimeter label the two stretches.",
-         "caption": r"The model: the eigenvectors of $M^{-1}K$ are the normal modes; arrows show the eigenvector entries, and the carbon’s entry in the antisymmetric mode is part (b)."},
+         "caption": r"The three patterns of motion. Arrows show the entries of each eigenvector; how far does the carbon move in the last one?"},
  photo={"file": "w08-p1.jpg", "alt": "Ball-and-stick molecular model of carbon dioxide, with a central black carbon atom and two red oxygen atoms", "credit": "Jynto", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Carbon_dioxide_3D_ball.png"},
 ),
 P(
@@ -120,7 +120,7 @@ P(
  model="The stage matrix and the stable stage distribution are published by Crowder et al.; a constant matrix with no year-to-year variation is the model.",
  sources=["crowder1994"],
  figure={"file": "w08-p2", "alt": "Left: the share of the population in each of the five stages over 60 years, starting from 1000 adults, settling to the stable distribution of about 24, 65, 10, 0.7, and 0.3 percent. Right: the total population on a logarithmic scale, which after the first decades falls along a straight line: the same factor every year.",
-         "caption": r"The model: repeated multiplication by $A$ (the power method) settles into the dominant eigenvector, after which the population shrinks by the same factor $\lambda$ each year."},
+         "caption": r"Starting from 1000 adults. Left: the shares settle to $\mathbf w$. Right: from then on, the total falls by the same factor each year."},
  photo={"file": "w08-p2.jpg", "alt": "Underside of a loggerhead sea turtle as it swims overhead", "credit": "ukanda", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"},
 ),
 P(
@@ -172,7 +172,7 @@ P(
  model=r"The refractive indices of calcite are published; describing light crossing a thin slice by a $2\times2$ symmetric matrix in that slice’s plane is the model.",
  sources=["mindat_calcite", "rs_sunstone"],
  figure={"file": "w08-p3", "alt": "The ellipse x transpose E x = 1 in the plane, tilted so that its long and short axes lie along the two perpendicular eigenvectors of E, with the optic axis (the eigenvector of the smaller eigenvalue, along the long axis) drawn as an arrow and the perpendicular polarization drawn as a second arrow.",
-         "caption": r"The model: the eigenvectors of the symmetric matrix $E$ are the axes of the ellipse $\mathbf x^TE\mathbf x=1$ and are perpendicular; the optic axis lies along the eigenvector for the smaller eigenvalue."},
+         "caption": r"The curve $\mathbf x^TE\mathbf x=1$. Its two axes are the eigenvectors of $E$, the polarizations of the two beams."},
  photo={"file": "w08-p3.jpg", "alt": "Printed text seen doubled through a transparent Iceland spar calcite crystal, demonstrating double refraction", "credit": "Furrfu", "license": "Public domain", "licenseUrl": "", "page": "https://commons.wikimedia.org/wiki/File:3310.calcite_(Iceland_Spar)_birefringence.jpg"},
 ),
  ],

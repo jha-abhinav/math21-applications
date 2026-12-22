@@ -102,7 +102,7 @@ P(
  ],
  closing=r"The agronomist’s questions turned out to be questions about pivots. A choice between products was a column without a pivot, and an impossible target was a row $0=-20$.",
  figure={"file": "w02-p1", "alt": "Graph of the kilograms of urea, DAP, and muriate of potash per hectare against the amount c of 10:26:26 from 0 to about 200 kg. Urea stays almost level; DAP falls from about 109 kg and muriate of potash from about 83 kg, both reaching zero at the same value of c, where the shaded range of admissible blends ends.",
-         "caption": r"The model: the solution set is a line, parametrized by the free variable $c$. Blends with every amount nonnegative fill the shaded interval of $c$."},
+         "caption": r"Every value of $c$ in the shaded range gives a blend. Where the two lower lines reach 0, DAP and potash run out together."},
  photo={"file": "w02-p1.jpg", "alt": "Green rice paddies in Thanjavur district, Tamil Nadu, India", "credit": "Ricardo.martins", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Paddy_Fields_Thanjavur.jpg"},
 ),
 P(
@@ -181,7 +181,7 @@ P(
  ],
  closing=r"Balancing the reaction left one unknown free, because a reaction can run at any scale. The emission factor then depended only on carbon. Your prediction falls 1.8% short of ICAO’s because dodecane contains slightly less carbon than the fuel behind that number.",
  figure={"file": "w02-p2", "alt": "The 3 by 4 matrix A as a grid, one row per element (C, H, O) and one column per substance (C12H26, O2, CO2, H2O): rows (12, 0, -1, 0), (26, 0, 0, -2), and (0, 2, -2, -1), with positive entries for the substances used and negative entries for the products.",
-         "caption": r"The model: one row per element and one column per substance. Balanced equations are the vectors in $\operatorname{Nul}A$, a line through the origin."},
+         "caption": r"One row per element, one column per substance. Orange entries count atoms used, blue entries atoms made."},
  photo={"file": "w02-p2.jpg", "alt": "An EVA Air Boeing 777 being refueled on the apron at Taiwan Taoyuan International Airport", "credit": "Bahnfrend", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:EVA_Air_Boeing_777_B-16720_Taiwan_Taoyuan_2026_(01).jpg"},
 ),
 P(
@@ -258,7 +258,7 @@ P(
  ],
  closing=r"Two unmeasured flows in one reach became a column without a pivot, and the gauge that separated them became a new row. The matrix told you not only what the record says, but also which measurement it lacks.",
  figure={"file": "w02-p3", "alt": "A schematic network of the Nile from Mongalla (33.1) through the Sudd (loss L) to Malakal (29.6), with the Sobat (S) joining above Malakal, the Blue Nile (50.1) joining at Khartoum, the Atbara (10.6) joining further north, a loss E along the main Nile, and Dongola (82.7) at the end.",
-         "caption": r"The model: conservation on each reach. Gauged flows (km³/yr) are printed; the unknowns $L$, $S$, and $E$ are in italics. Not to scale."},
+         "caption": r"The Nile as a chain of balances. Printed flows are measured, in km³ per year; $L$, $S$, and $E$ are unknown. Not to scale."},
  photo={"file": "w02-p3.jpg", "alt": "CBERS-4 satellite image of the Sudd wetlands in South Sudan, with the White Nile and its tributaries crossing the flooded plains", "credit": "Coordenação-Geral de Observação da Terra/INPE", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Pantanal_Sudd,_Sud%C3%A3o_do_Sul.jpg"},
 ),
  ],

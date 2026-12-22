@@ -190,21 +190,29 @@ def _():
 
 @fig("w03-p3")
 def _():
-    f = plt.figure(figsize=(7.2, 4.6), constrained_layout=True); ax = f.add_subplot(111, projection="3d", computed_zorder=False)
+    f = plt.figure(figsize=(7.4, 3.7), constrained_layout=True)
+    a1 = f.add_subplot(121, projection="3d", computed_zorder=False); a2 = f.add_subplot(122)
     d = np.radians
     s = np.array([np.sin(d(130)), np.cos(d(130)), 0]); u = np.array([-np.cos(d(70)) * np.sin(d(220)), -np.cos(d(70)) * np.cos(d(220)), np.sin(d(70))])
-    n = np.cross(s, u); w = -1.6 * s + 1.2 * u
-    corners = [a * s + b * u for a, b in ((-2.2, -1.2), (2.0, -1.2), (2.0, 1.6), (-2.2, 1.6))]
-    ax.add_collection3d(Poly3DCollection([corners], facecolor="#cfe0d6", edgecolor=TEAL, alpha=0.4))
-    arrow3(ax, (0, 0, 0), s, INK, label=r"$\mathbf{s}$ (strike)", off=(0.05, 0, 0.05), fs=12)
-    arrow3(ax, (0, 0, 0), u, INK, label=r"$\mathbf{u}$ (up dip)", off=(0.05, 0, 0.08), fs=12)
-    arrow3(ax, (0, 0, 0), w, ACC, lw=2.6, label=r"$\mathbf{w}=-1.6\mathbf{s}+1.2\mathbf{u}$", off=(-1.0, 0.35, 0.22), fs=12)
-    ax.plot(*np.column_stack([-1.6 * s, w]), color=MUTED, ls=":"); ax.plot(*np.column_stack([1.2 * u, w]), color=MUTED, ls=":")
-    arrow3(ax, (0, 0, 0), 0.9 * n, GOLD, label=r"$\mathbf{n}=\mathbf{s}\times\mathbf{u}$", off=(0, -0.1, 0.05), fs=12)
-    for vec, lab in ((np.array([0, 2.3, 0]), "N"), (np.array([2.3, 0, 0]), "E"), (np.array([0, 0, 1.8]), "up")):
-        ax.plot(*np.column_stack([0 * vec, vec]), color="#b7c2bb", lw=0.8); ax.text(*vec, lab, color=MUTED, fontsize=11.5)
-    ax.set_xlim(-2, 2); ax.set_ylim(-2, 2); ax.set_zlim(-1.3, 1.8); ax.view_init(elev=22, azim=-68)
-    clean3(ax); ax.set_box_aspect((1, 1, 0.8))
+    w = -1.6 * s + 1.2 * u
+    corners = [a * s + b * u for a, b in ((-2.2, -1.2), (1.6, -1.2), (1.6, 1.6), (-2.2, 1.6))]
+    a1.add_collection3d(Poly3DCollection([corners], facecolor="#cfe0d6", edgecolor=TEAL, alpha=0.4))
+    for vec, lab in (((0, 2.6, 0), "N"), ((2.6, 0, 0), "E"), ((0, 0, 2.3), "up")):
+        arrow3(a1, (0, 0, 0), vec, "#8fa098", lw=1, label=lab, off=(0.08, 0.08, 0.05), fs=11.5)
+    for vec, col, lw, lab, off in ((s, INK, 2, r"$\mathbf{s}$", (0.05, 0, -0.45)), (u, INK, 2, r"$\mathbf{u}$", (0.12, 0, 0.02)), (w, ACC, 2.6, r"$\mathbf{w}$", (-0.42, 0, -0.25))):
+        arrow3(a1, (0, 0, 0), vec, col, lw=lw, label=lab, off=off, fs=13)
+    a1.set_xlim(-1.5, 1.9); a1.set_ylim(-1.4, 2.0); a1.set_zlim(-1.1, 1.9); a1.view_init(elev=20, azim=-62)
+    clean3(a1); a1.set_box_aspect((1, 1, 0.88), zoom=1.25); a1.set_title("The fault in space", color=INK, fontsize=12.5)
+    a2.add_patch(Rectangle((-2.2, -0.5), 3.8, 2.1, fc="#cfe0d6", ec=TEAL, alpha=0.4))
+    for p, q in (((-1.6, 0), (-1.6, 1.2)), ((0, 1.2), (-1.6, 1.2))):
+        a2.plot(*zip(p, q), color=MUTED, ls=":", lw=1.4)
+    arrow(a2, (0, 0), (-1.6, 0), MUTED, lw=1.2); arrow(a2, (0, 0), (0, 1.2), MUTED, lw=1.2)
+    arrow(a2, (0, 0), (1, 0), INK); arrow(a2, (0, 0), (0, 1), INK); arrow(a2, (0, 0), (-1.6, 1.2), ACC, lw=2.6)
+    a2.text(1.12, 0, r"$\mathbf{s}$", va="center", fontsize=13); a2.text(0.12, 0.93, r"$\mathbf{u}$", va="center", fontsize=13)
+    a2.text(-0.62, 0.72, r"$\mathbf{w}$", color=ACC, fontsize=13, ha="center"); a2.text(-0.8, -0.25, r"$-1.6\,\mathbf{s}$", ha="center", va="center", fontsize=12)
+    a2.text(-0.02, 1.40, r"$1.2\,\mathbf{u}$", ha="center", va="center", fontsize=12)
+    a2.set_xlim(-2.4, 1.8); a2.set_ylim(-0.7, 1.8); a2.set_aspect("equal"); a2.axis("off")
+    a2.set_title("Looking straight at the fault", color=INK, fontsize=12.5)
     save(f, "w03-p3")
 
 # ------------------------------------------------------------------ Week 4
@@ -227,13 +235,13 @@ def _():
     e1 = np.cross(nhat, [0, 0, 1]); e1 /= np.linalg.norm(e1); e2 = np.cross(nhat, e1)
     sq = [0.32 * (a * e1 + b * e2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     a2.add_collection3d(Poly3DCollection([sq], facecolor="#cfe0d6", edgecolor=TEAL, alpha=0.35))
-    arrow3(a2, (0, 0, 0), 0.3 * nhat, INK, label="luminance weights", off=(0.02, 0, -0.11), fs=11.5)
+    arrow3(a2, (0, 0, 0), 0.3 * nhat, INK, label="weights of $L$", off=(-0.02, 0.0, 0.05), fs=11.5)
     v = np.array([0.1, -0.05, 0.2008])
-    arrow3(a2, (0, 0, 0), v, ACC, lw=2.6, label="(0.1, −0.05, $b$)", off=(-0.16, 0, 0.04), fs=11.5)
-    a2.text(*(sq[0] + np.array([0, 0, -0.07])), r"$\ker L$ (a plane)", color=TEAL, fontsize=11.5)
+    arrow3(a2, (0, 0, 0), v, ACC, lw=2.6, label="$(0.1,-0.05,b)$", off=(-0.17, 0, 0.05), fs=11.5)
+    a2.text(*(-0.17 * e1 + 0.22 * e2), r"$\ker L$", color=TEAL, fontsize=12.5, ha="center")
     a2.set_xlim(-0.3, 0.3); a2.set_ylim(-0.3, 0.3); a2.set_zlim(-0.3, 0.3); a2.view_init(elev=18, azim=-50)
-    a2.set_xticks([-0.2, 0, 0.2]); a2.set_yticks([-0.2, 0, 0.2]); a2.set_zticks([-0.2, 0, 0.2])
-    a2.set_xlabel("$r$"); a2.set_ylabel("$g$"); a2.set_zlabel("$b$")
+    a2.set_xticks([]); a2.set_yticks([]); a2.set_zticks([])
+    a2.set_xlabel("$r$", labelpad=-8); a2.set_ylabel("$g$", labelpad=-8); a2.set_zlabel("$b$", labelpad=-8)
     a2.set_title("Kernel of $L$ is a plane", color=INK, fontsize=12.5)
     save(f, "w04-p1")
 
@@ -272,13 +280,15 @@ def _():
     ax.plot(*np.column_stack([foot, st]), color=INK, lw=2)
     for frac in (0.35, 0.7, 1.0):
         q = foot + frac * (top - foot); ax.plot(*np.column_stack([q + 14 * s, P(q)]), color=GOLD, lw=1.1)
-    ax.scatter(*st, color=ACC, s=30); ax.text(*(st + np.array([1, 1, 2])), "shadow of top", color=ACC, fontsize=11.5)
+    ax.scatter(*st, color=ACC, s=30); ax.text(*(st + np.array([3, -4, -1])), "shadow of\nthe top", color=ACC, fontsize=11.5, va="top")
     ax.plot([0, 0], [y0, 70], [0, 0], color=MUTED, ls="--", lw=0.9); ax.text(0, 70, 0.5, "north", color=MUTED, fontsize=11.5)
-    ax.text(*(top + np.array([-2, -8, 3])), "top of wall", color=INK, fontsize=11.5)
-    ax.text(*(top + 14 * s + np.array([0, -4, 2])), "sunlight", color=GOLD, fontsize=11.5)
-    ax.text(3.5, y0 + 16, 0, "θ", color=ACC, fontsize=13)
+    ax.text(*(top + np.array([2, 1, 1.5])), "top of the wall", color=INK, fontsize=11.5)
+    ax.text(*(top + 14 * s + np.array([-2, -3, 2.5])), "sunlight", color=GOLD, fontsize=11.5)
     ax.set_xlim(-12, 38); ax.set_ylim(-5, 70); ax.set_zlim(0, 30); ax.view_init(elev=32, azim=-58)
     clean3(ax); ax.set_box_aspect((50, 75, 30))
+    from mpl_toolkits.mplot3d import proj3d
+    tx, ty, _z = proj3d.proj_transform(2.6, y0 + 19, 0, ax.get_proj())  # in the plane of the page, so that no surface dims it
+    ax.annotate(r"$\theta$", (tx, ty), color=INK, fontsize=13, ha="center", va="center", zorder=50)
     save(f, "w04-p3")
 
 # ------------------------------------------------------------------ Week 5
@@ -292,12 +302,10 @@ def _():
     tgt = [75, 65, 20, 10, 75]
     x = np.arange(5)
     for i in range(5):
-        ax.add_patch(Rectangle((x[i] - 0.38, 0.9 * tgt[i]), 0.76, 0.2 * tgt[i], fc=LIGHT, ec="none"))
         ax.plot([x[i] - 0.38, x[i] + 0.38], [tgt[i]] * 2, color=TEAL, lw=2)
     ax.bar(x, got, 0.36, color=ACC)
     ax.set_xticks(x); ax.set_xticklabels(ions); ax.set_ylabel("mmol per liter"); ax.set_ylim(0, 88); ax.set_xlim(-0.55, 4.55)
     ax.legend(handles=[Patch(fc=ACC, label="published recipe, $A\\mathbf{g}$"),
-                       Patch(fc=LIGHT, label="target ±10%"),
                        Line2D([0], [0], color=TEAL, lw=2, label="target")],
               frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3,
               handlelength=1.5, columnspacing=1.4)
@@ -328,9 +336,9 @@ def _():
     for (x, y), (lx, ly), lab in zip(pos, lpos, labs):
         a1.add_patch(Rectangle((x, y), 1, 1, fc="#f3efe4", ec=INK))
         a1.text(lx, ly, lab, ha="center", va="center", fontsize=12.5, color=INK)
-    for y, lab in ((1.5, "$r_1$"), (0.5, "$r_2$")):
+    for y, lab in ((1.5, "top"), (0.5, "bottom")):
         arrow(a1, (-0.35, y), (2.35, y), TEAL, lw=1.4); a1.text(2.46, y, lab, va="center", color=TEAL, fontsize=12.5)
-    for x, lab in ((0.5, "$c_1$"), (1.5, "$c_2$")):
+    for x, lab in ((0.5, "left"), (1.5, "right")):
         arrow(a1, (x, 2.35), (x, -0.35), TEAL, lw=1.4); a1.text(x, -0.48, lab, ha="center", va="top", color=TEAL, fontsize=12.5)
     arrow(a1, (-0.25, 2.25), (2.25, -0.25), ACC, lw=1.8)
     a1.text(2.35, -0.60, "diagonal", color=ACC, fontsize=11.5, ha="center")
@@ -340,9 +348,9 @@ def _():
         a2.add_patch(Rectangle((x, y), 1, 1, fc="#f3efe4", ec=INK))
         a2.text(x + 0.5, y + 0.5, lab + " = ?", ha="center", va="center", fontsize=12.5, color=INK)
     for y, v in ((1.5, "0.38"), (0.5, "0.59")):
-        a2.text(2.15, y, f"row sum {v}", va="center", color=TEAL, fontsize=11.5)
+        a2.text(2.15, y, f"beam {v}", va="center", color=TEAL, fontsize=11.5)
     for x, v in ((0.5, "0.38"), (1.5, "0.59")):
-        a2.text(x, -0.15, f"column\nsum {v}", ha="center", va="top", color=TEAL, fontsize=11.5)
+        a2.text(x, -0.15, f"beam\n{v}", ha="center", va="top", color=TEAL, fontsize=11.5)
     a2.text(1.20, 2.30, r"diagonal: $\sqrt{2}\,(\mu_1+\mu_4)=0.59\sqrt{2}$", color=ACC, fontsize=11.5, ha="center")
     a2.set_xlim(-0.35, 3.55); a2.set_ylim(-0.95, 2.65); a2.set_aspect("equal"); a2.axis("off")
     a2.set_title("The five measurements (cm⁻¹ × cm)", color=INK, fontsize=12.5)
@@ -374,18 +382,18 @@ def _():
         p, q = np.array(p), np.array(q)
         a1.add_patch(Polygon([[0, 0], p, p + q, q], fc=col, alpha=0.18, ec=col, lw=1.4, label=lab))
         arrow(a1, (0, 0), tuple(p), col, lw=1.5); arrow(a1, (0, 0), tuple(q), col, lw=1.5)
-    a1.text(270, 1460, "HbO$_2$", color=TEAL, fontsize=11.5, ha="center")
-    a1.text(1110, 1400, "HbO$_2$", color=GOLD, fontsize=11.5, ha="center")
-    a1.text(3200, 480, "Hb", color=TEAL, fontsize=11.5, ha="center")
-    a1.text(795, 470, "Hb", color=GOLD, fontsize=11.5, ha="center")
+    a1.text(300, 1460, "with", color=TEAL, fontsize=11.5, ha="center")
+    a1.text(1060, 1400, "with", color=GOLD, fontsize=11.5, ha="center")
+    a1.text(3150, 480, "without", color=TEAL, fontsize=11.5, ha="center")
+    a1.text(1110, 470, "without", color=GOLD, fontsize=11.5, ha="center")
     a1.set_xlabel("absorption at the first wavelength"); a1.set_ylabel("absorption at 940 nm")
     a1.set_xlim(0, 3700); a1.set_ylim(0, 2800)
     a1.legend(frameon=False, loc="upper right", handlelength=1.4)
     a1.set_title("Columns of $E$ and the area they span", color=INK, fontsize=12.5)
     wl = [660, 800, 940]; hbo = [319.6, 816, 1214]; hb = [3226.56, 761.72, 693.44]
-    a2.plot(wl, hbo, "o-", color=ACC, lw=2, label="HbO$_2$ (oxygenated)")
-    a2.plot(wl, hb, "s-", color=BLUE, lw=2, label="Hb (deoxygenated)")
-    a2.set_yscale("log"); a2.set_xticks(wl); a2.set_xlabel("wavelength (nm)"); a2.set_ylabel("molar extinction (cm⁻¹/M)")
+    a2.plot(wl, hbo, "o-", color=ACC, lw=2, label="with oxygen")
+    a2.plot(wl, hb, "s-", color=BLUE, lw=2, label="without oxygen")
+    a2.set_yscale("log"); a2.set_xticks(wl); a2.set_xlabel("wavelength (nm)"); a2.set_ylabel("absorption")
     a2.legend(frameon=False, loc="upper right", handlelength=1.4)
     a2.set_title("Three tabulated wavelengths", color=INK, fontsize=12.5)
     save(f, "w06-p2")
