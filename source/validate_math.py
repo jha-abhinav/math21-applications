@@ -429,26 +429,47 @@ prv = (eye(4) - dd*Lk).solve(ones(4, 1)*(1 - dd)/4)
 assert sum(prv) == 1
 G = dd*Lk + (1 - dd)/4*ones(4, 4)
 assert G*prv == prv
-D["w09-p1-a"] = prv[2]
-D["w09-p1-b"] = prv[3]
+known["w09-p1-a"] = prv[2]
+known["w09-p1-b"] = prv[3]
 gev = [complex(e) for e in G.eigenvals(multiple=True)]
-D["w09-p1-c"] = max(abs(e) for e in gev if abs(e - 1) > 1e-9)
+known["w09-p1-c"] = max(abs(e) for e in gev if abs(e - 1) > 1e-9)
 Af = Matrix([[1, 1], [1, 0]])
 fe = sorted(Af.eigenvals().keys(), key=lambda e: -N(e))
-D["w09-p2-a"] = fe[0]
+known["w09-p2-a"] = fe[0]
 fib = [1, 1]
 while len(fib) < 12: fib.append(fib[-1] + fib[-2])
 binet = simplify((fe[0]**12 - fe[1]**12)/sqrt(5)); assert binet == fib[11]
-D["w09-p2-b"] = binet
-D["w09-p2-c"] = 360*(1 - 1/fe[0])
+known["w09-p2-b"] = binet
+known["w09-p2-c"] = 360*(1 - 1/fe[0])
 Agl = Matrix([[1 - Q(1, 99), 0], [Q(1, 99), 1 - Q(1, 22)]])
 vslow = (Agl - Q(98, 99)*eye(2)).nullspace()[0]
-D["w09-p3-a"] = vslow[1]/vslow[0]
-D["w09-p3-b"] = (Agl**20*Matrix([1, 0]))[1]
+known["w09-p3-a"] = vslow[1]/vslow[0]
+known["w09-p3-b"] = (Agl**20*Matrix([1, 0]))[1]
 kc = symbols("kc", positive=True)
 Pd, Dd = Agl.diagonalize()
 hk = (Pd*Matrix.diag(Dd[0, 0]**kc, Dd[1, 1]**kc)*Pd.inv()*Matrix([1, 0]))[1]
-D["w09-p3-c"] = nsolve(diff(hk, kc), kc, 40)
+known["w09-p3-c"] = nsolve(diff(hk, kc), kc, 40)
+# -- steps, week 9
+D["w09-p1-s1"] = Lk
+D["w09-p1-s2"] = [prv[3]]
+D["w09-p1-s3a"] = [prv[0], prv[1], prv[2]]; D["w09-p1-s3b"] = 2
+mu9 = symbols("mu9"); rts = Poly(mu9**2 + mu9 + Q(1, 2), mu9).nroots()
+assert simplify(Lk.charpoly(mu9).as_expr() - mu9*(mu9 - 1)*(mu9**2 + mu9 + Q(1, 2))) == 0
+D["w09-p1-s4a"] = [sqrt(2)/2, dd*sqrt(2)/2]; assert abs(abs(rts[0]) - N(sqrt(2)/2)) < 1e-12 and abs(N(D["w09-p1-s4a"][1]) - known["w09-p1-c"]) < 1e-9
+fac = float(N(dd*sqrt(2)/2)); D["w09-p1-s4b"] = [next(k_ for k_ in range(100) if fac**k_ < 0.01)]; assert np_ok([0.0102, 0.0061], [fac**9, fac**10], 6e-5)
+D["w09-p2-s1"] = Af
+D["w09-p2-s2"] = fe
+c9 = Matrix([[fe[0], fe[1]], [1, 1]]).solve(Matrix([1, 0]))
+D["w09-p2-s3"] = [simplify(c9[0]), simplify(c9[1]), known["w09-p2-b"]]
+D["w09-p2-s4"] = 1
+D["w09-p2-s5"] = [known["w09-p2-c"]]
+D["w09-p3-s1"] = Agl
+D["w09-p3-s2"] = [known["w09-p3-a"]]
+D["w09-p3-s3"] = list(Agl**20*Matrix([1, 0]))
+D["w09-p3-s4a"] = [log(Q(2, 9))/log(Q(21, 22)/Q(98, 99))]; D["w09-p3-s4b"] = 2
+huron = [(Agl**k_*Matrix([1, 0]))[1] for k_ in range(60)]; assert huron.index(max(huron)) == 42 and 0.145 < N(max(huron)) < 0.15
+D["w09-p3-s5"] = [log(Q(1, 2))/log(Q(21, 22))]
+# -- end steps
 
 # ---------------------------------------------------------------- Week 10
 apl = [Q(579, 10), Q(1082, 10), Q(1496, 10), Q(228), Q(7785, 10), Q(1432)]
@@ -553,7 +574,7 @@ def prose_checks():
     assert np.allclose(np.array(N(prv), dtype=float).ravel(), [0.3725, 0.1958, 0.3941, 0.0375], atol=5e-5) and (0.425*math.sqrt(2))**10 < 0.01
     # W09-P3: (98/99)^20, (21/22)^20, peak value, 37% after 99 years, half-life 15 years
     assert abs((98/99)**20 - 0.8162) < 5e-5 and abs((21/22)**20 - 0.3944) < 5e-5
-    kp = float(N(D["w09-p3-c"])); assert abs(2/7*((98/99)**kp - (21/22)**kp) - 0.146) < 5e-4
+    kp = float(N(known["w09-p3-c"])); assert abs(2/7*((98/99)**kp - (21/22)**kp) - 0.146) < 5e-4
     assert abs((98/99)**99 - 0.366) < 0.001 and abs(math.log(0.5)/math.log(21/22) - 14.9) < 0.05
     # W10-P1: residuals below 0.001 in log10 T (at most about 0.2% in T)
     res = np.array(N(yk - Ak*coef), dtype=float).ravel(); assert abs(res).max() < 0.001 and 10**abs(res).max() - 1 < 0.0025

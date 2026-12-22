@@ -69,10 +69,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Diagonalize a matrix, $A=PDP^{-1}$, when it has enough independent eigenvectors, and compute $A^k=PD^kP^{-1}$ | p2 (b); p2 checklist |
-| Solve a discrete dynamical system $\mathbf x_{k+1}=A\mathbf x_k$ by writing $\mathbf x_0$ in terms of eigenvectors | p3 (a)(b)(c) |
-| Find the steady state of a Markov chain as an eigenvector for the eigenvalue 1 | p1 (a)(b) |
-| Use the eigenvalues to describe long-run behavior: growth, decay, convergence speed, and which mode dominates | p1 (c), p2 (a)(c) |
+| Diagonalize a matrix, and use $A=PDP^{-1}$ to compute its powers | p1 step 3; p2 steps 2 and 3 |
+| Follow a system $\mathbf x_{k+1}=A\mathbf x_k$ by writing its start in eigenvectors | p2 step 3; p3 steps 2 and 3 |
+| Find the steady state of a Markov matrix | p1 steps 1 to 3 |
+| Read long-run behavior and speed from the sizes of the eigenvalues | p1 step 4; p2 step 4; p3 steps 4 and 5 |
 
 ## Week 10: Planets, seasons, and a World Cup group
 

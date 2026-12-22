@@ -19,6 +19,7 @@ def words(text):
     return len(re.sub(r'\$[^$]*\$', 'x', text).split())
 WORDS = {w: float(n) for n, w in enumerate('one two three four five six seven eight nine ten'.split(), 1)} | {'half': 0.5}
 def numbers(text):
+    text = re.sub(r'\\[td]?frac(\d)(\d)', r'\1 \2', text)  # \tfrac29 is 2 over 9
     return {n for w, n in WORDS.items() if re.search(rf'\b{w}\b', text, re.I)} | {float(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', re.sub(r'(?<=\d)(\{,\}|,)(?=\d{3})', '', text))}
 def unshown(p, s, alone=False):
     """Numbers a stored answer is computed from that the student has not met: not published at the top of the problem, not in
