@@ -1086,7 +1086,6 @@
       "In the matrix"
      ],
      "context": "An agronomist works from a nutrient requirement to a blend: so much nitrogen (N), phosphate (P₂O₅), and potash (K₂O) per hectare, supplied by the products a shop sells. Each bag states its *grade*, the percentages of these three nutrients, in that order. For rice in the Cauvery delta, which blends of four products supply exactly what Tamil Nadu Agricultural University recommends?",
-     "model": "The recommendation and the four grades are published; treating the grades as exact percentages and ignoring losses in the field are modeling choices.",
      "sources": [
       "tnau_rice",
       "vt_grades",
@@ -1208,10 +1207,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Paddy_Fields_Thanjavur.jpg"
      },
-     "extension": false,
      "id": "w02-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Let $u$, $d$, $m$, $c$ be the kilograms per hectare of urea, DAP, muriate of potash, and the complex. Use the [[data]] to write one equation for each nutrient, and enter the augmented matrix.",
        "expected": [
         [
@@ -1236,9 +1235,6 @@
          "50"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "DAP is 18-46-0, so its column has 0.18 in the N row, 0.46 in the P₂O₅ row, and 0 in the K₂O row.",
         "Muriate of potash carries only potash, so its column has one nonzero entry."
@@ -1262,11 +1258,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "In your matrix from Step 1, which unknown is free?",
        "expected": "3",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Circle the first nonzero entry of each row. Which column to the left of the bar has no circle?"
        ],
@@ -1280,11 +1274,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "How many solutions does the system have, if negative amounts are allowed?",
        "expected": "3",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Is there a row that says $0=b$ with $b\\neq0$? If not, what does each choice of the free unknown give you?"
        ],
@@ -1298,11 +1290,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use your matrix from Step 1 to find $m$, $d$, and $u$ when $c=0$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The last two rows read $0.60m=50$ and $0.46d=50$.",
         "The N row then reads $0.46u=150-0.18d$. Urea supplies most of the nitrogen, but not all of it."
@@ -1331,11 +1321,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your matrix from Step 1 to write $d$, $m$, and $u$ as formulas in $c$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The P₂O₅ row reads $0.46d=50-0.26c$.",
         "In the N row, substitute your formula for $d$, not its value from Step 3. Setting $c=0$ should give back Step 3."
@@ -1406,11 +1394,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your formulas from Step 4 to find the largest possible $c$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "As $c$ grows from 0, which amount reaches 0 first?"
        ],
@@ -1426,11 +1412,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What does the blend at that end of the segment contain?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which formulas from Step 4 give 0 there?"
        ],
@@ -1444,6 +1428,7 @@
        "label": "b"
       },
       {
+       "kind": "matrix",
        "prompt": "Use the grades in the [[data]] to write the new augmented matrix. Subtract the P₂O₅ row from the K₂O row, and enter the result with grades as decimals.",
        "expected": [
         [
@@ -1462,9 +1447,6 @@
          "-20"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Before the subtraction, the K₂O row is $0,\\ 0.26,\\ 40$."
        ],
@@ -1485,11 +1467,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What does the last row say about the new target, and why?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Write the row as an equation. Can any $u$ and $c$ make it true?",
         "Compare the new targets for phosphate and potash with the grade of the complex."
@@ -1516,7 +1496,6 @@
       "In the matrix"
      ],
      "context": "An *emission factor* gives the mass of CO₂ released for each kilogram of fuel burned. The International Civil Aviation Organization (ICAO) uses a single one in its emissions calculator for flights. A chemist can predict such a number from the reaction itself, starting from a balanced equation. How close does the prediction come?",
-     "model": "ICAO’s constant and the atomic weights are published; treating jet fuel as pure dodecane, C₁₂H₂₆, burned completely is the model.",
      "sources": [
       "icao_v3",
       "ciaaw"
@@ -1636,10 +1615,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:EVA_Air_Boeing_777_B-16720_Taiwan_Taoyuan_2026_(01).jpg"
      },
-     "extension": false,
      "id": "w02-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Write the hydrogen and oxygen equations in the same way, and enter the matrix $A$ of the system $A\\mathbf x=\\mathbf 0$.",
        "expected": [
         [
@@ -1661,9 +1640,6 @@
          "-1"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Each water molecule has 2 hydrogen atoms, so $26x_1=2x_4$.",
         "Oxygen goes in with O₂ and comes out in both CO₂ and H₂O."
@@ -1686,6 +1662,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Enter the reduced echelon form of your matrix $A$ from Step 1.",
        "expected": [
         [
@@ -1707,9 +1684,6 @@
          "-12/13"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Swap the H and O rows. Then subtract $\\tfrac{26}{12}=\\tfrac{13}{6}$ times the C row from the H row.",
         "The H row is now $0,\\ 0,\\ \\tfrac{13}{6},\\ -2$. Make its pivot 1, and use it to clear the third column."
@@ -1728,11 +1702,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why should a chemist expect one amount to stay free?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "If you burn twice as much fuel, what happens to the other three amounts?"
        ],
@@ -1746,11 +1718,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use your matrix from Step 2 to find the balanced equation.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The first row says $x_1=\\tfrac{1}{13}x_4$. Write $x_2$ and $x_3$ in the same way.",
         "Which $x_4$ clears all three denominators?"
@@ -1785,11 +1755,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the atomic weights in the [[data]] to find the molar masses of the fuel and of CO₂.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The fuel has 12 carbon and 26 hydrogen atoms: $12(12.011)+26(1.008)$."
        ],
@@ -1811,11 +1779,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "Use these and your coefficients from Step 3 to find the CO₂ made by burning 1 kg of fuel.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide the mass of 24 moles of CO₂ by the mass of 2 moles of fuel."
        ],
@@ -1831,11 +1797,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "For 1 kg of fuel, use your coefficients from Step 3 to find the O₂ taken in. Then use the mass balance to find the water made.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The molar mass of O₂ is $2(15.999)=31.998$ g/mol.",
         "Water is $1+(\\text{O}_2)-(\\text{CO}_2)$. Keep four decimal places until the end."
@@ -1858,11 +1822,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the percentage of carbon by mass in dodecane, and the percentage that ICAO’s emission factor in the [[data]] implies.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Dodecane: divide the mass of its 12 carbon atoms by its molar mass from Step 4.",
         "ICAO: solve $3.157=3.664\\times(\\text{carbon share})$."
@@ -1887,11 +1849,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "The ring-shaped fuel $\\mathrm{C_{12}H_{24}}$ has less hydrogen. How much CO₂ does 1 kg of it make?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Find its share of carbon and multiply by 3.664."
        ],
@@ -1919,7 +1879,6 @@
       "In the matrix"
      ],
      "context": "A hydrologist reads a river through its *water budget*, which sets inflow against outflow. In this record of the Nile, two entries are missing. The Sobat is *ungauged*: no gauge in the record measures it. Evaporation from the Sudd, a vast swamp in South Sudan, is not measured directly either. What can the gauges still tell us about these two flows?",
-     "model": "The mean annual flows are published by the FAO; treating them as exact and lumping all losses into two unknowns are modeling choices.",
      "sources": [
       "fao_nile"
      ],
@@ -2039,10 +1998,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Pantanal_Sudd,_Sud%C3%A3o_do_Sul.jpg"
      },
-     "extension": false,
      "id": "w02-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to write the budget from Malakal to Dongola, where the Blue Nile and the Atbara join. Enter the augmented matrix of both budgets.",
        "expected": [
         [
@@ -2058,9 +2017,6 @@
          "82.7-29.6-50.1-10.6"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "In the first equation, move 33.1 to the right side.",
         "In the second, $29.6+50.1+10.6$ enters, $E$ is lost, and $82.7$ leaves."
@@ -2082,6 +2038,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Enter the reduced echelon form of your matrix from Step 1.",
        "expected": [
         [
@@ -2097,9 +2054,6 @@
          "7.6"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The matrix is already in echelon form. Turn each pivot into 1."
        ],
@@ -2117,11 +2071,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Which flow do the gauges determine by themselves?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which row contains only one unknown?"
        ],
@@ -2135,11 +2087,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use your matrix from Step 2 to write $L$ as a formula in $t$, and find the smallest possible $L$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The first row says $L-S=3.5$."
        ],
@@ -2176,11 +2126,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What do the gauges at Mongalla and Malakal measure about $L$ and $S$?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which combination of $L$ and $S$ does not depend on $t$?"
        ],
@@ -2194,11 +2142,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Take the Sudd’s loss $L$ from the [[data]], and use your formula from Step 3 to find $S$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Solve $16.9=3.5+t$."
        ],
@@ -2215,11 +2161,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the ratio of the Blue Nile and Atbara together to the White Nile at Malakal. Then write $E$ from Step 2 as a percentage of these three flows combined.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The three flows add up to $29.6+50.1+10.6=90.3$ km³ per year."
        ],
@@ -2242,6 +2186,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Enter the new augmented matrix.",
        "expected": [
         [
@@ -2263,9 +2208,6 @@
          "82.7-29.6-50.1-10.6"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "In the Sudd, $33.1-L=16.1$.",
         "From the new gauge to Malakal, $16.1+S=29.6$."
@@ -2288,11 +2230,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "Solve it for $L$ and $S$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Each row contains a single unknown."
        ],
@@ -2316,11 +2256,9 @@
        "label": "b"
       },
       {
+       "kind": "choice",
        "prompt": "Why could a more accurate gauge at Malakal not have done this?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Look back at what the two upper gauges measured in Step 3."
        ],
@@ -2477,7 +2415,6 @@
       }
      ],
      "closing": "A stock can be used up exactly when it lies in the span of the bills of materials. Three of its metals fix the batch, and the fourth then has no freedom: 18 g of iron for every medal.",
-     "model": "The medal masses, the iron piece, and the gold plating are published; splitting each medal into exactly four materials, and the batches of metal, are modeling choices.",
      "sources": [
       "ioc_medals",
       "npr_medals"
@@ -2495,10 +2432,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Medailles-olympiques-Paris2024.jpg"
      },
-     "extension": false,
      "id": "w03-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter $A$, in grams.",
        "expected": [
         [
@@ -2522,9 +2459,6 @@
          "18"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The silver in a gold medal is what remains of 529 g after the iron and the gold plating."
        ],
@@ -2546,11 +2480,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your matrix from Step 1 to find the silver needed for 100 medals of each kind.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The silver entry of $A\\mathbf x$ is $505x+507y$, in grams."
        ],
@@ -2566,11 +2498,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your matrix from Step 1 to find the batch that uses up this stock.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Start with the rows that contain one unknown: gold gives $x$, and alloy gives $z$.",
         "Then use the silver row for $y$, and test your answer in the iron row."
@@ -2599,11 +2529,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Row reduce the augmented matrix for this stock, using your matrix from Step 1. What remains in the last column of the iron row when its other entries are 0?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The other rows still give $x=300$, $y=310$, $z=360$. Subtract 18 times each from the iron row."
        ],
@@ -2619,11 +2547,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why can no batch use up this stock?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How many of the four rows are needed to find $x$, $y$, and $z$?"
        ],
@@ -2637,6 +2563,7 @@
        "label": "b"
       },
       {
+       "kind": "matrix",
        "prompt": "Enter $\\mathbf g-\\mathbf s$, using your matrix from Step 1.",
        "expected": [
         [
@@ -2646,9 +2573,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Subtract entry by entry."
        ],
@@ -2666,11 +2590,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is one gram of pure silver, $(0,1,0,0)$, not in the span?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which rows contain only one of the three weights?"
        ],
@@ -2798,7 +2720,6 @@
       }
      ],
      "closing": "Three independent reactions account for everything on the list. The CO₂ in Step 3 is a lower limit, because the heat for reforming also comes from burning natural gas.",
-     "model": "The reactions and the 95% share are published by the DOE; the atomic weights are published by IUPAC; ideal, complete reactions are the model.",
      "sources": [
       "doe_smr",
       "ciaaw"
@@ -2816,10 +2737,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Aderklaa_-_Gasstation.JPG"
      },
-     "extension": false,
      "id": "w03-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter $\\mathbf r_2$ for the shift and $\\mathbf r_3$ for partial oxidation.",
        "expected": [
         [
@@ -2847,9 +2768,6 @@
          "-1/2"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "A substance that does not appear in a reaction has entry 0."
        ],
@@ -2872,6 +2790,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use your vectors from Step 1 to enter the net reaction of each route.",
        "expected": [
         [
@@ -2899,9 +2818,6 @@
          "-1/2"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Add entry by entry. The CO entry should be 0 in both sums."
        ],
@@ -2924,11 +2840,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the net reactions from Step 2 to find the yield of each route.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Compare the H₂ entry with the CH₄ entry."
        ],
@@ -2950,11 +2864,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "For the reforming route, how many kilograms of CO₂ come with each kilogram of H₂? Atomic weights are in the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "One mole of CO₂ comes with four moles of H₂."
        ],
@@ -2970,6 +2882,7 @@
        "label": "b"
       },
       {
+       "kind": "matrix",
        "prompt": "Enter $\\mathbf r_1-\\mathbf r_3$, using the vectors from Step 1.",
        "expected": [
         [
@@ -2981,9 +2894,6 @@
          "1/2"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Subtracting $-\\tfrac12$ adds $\\tfrac12$."
        ],
@@ -3003,11 +2913,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does reforming give more hydrogen?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Read your vector as a chemical equation."
        ],
@@ -3021,11 +2929,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "How many pivots does $[\\,\\mathbf r_1\\ \\mathbf r_2\\ \\mathbf r_3\\,]$ from Step 1 have?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Only $\\mathbf r_2$ has a CO₂ entry, and only $\\mathbf r_3$ has an O₂ entry."
        ],
@@ -3041,11 +2947,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why do the other three vectors on the list not raise this number?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How did you obtain them?"
        ],
@@ -3059,11 +2963,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the vectors from Step 1 to find the weights.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The CO₂ entry gives $c_2$, and the O₂ entry gives $c_3$.",
         "Then the CH₄ entry gives $c_1$."
@@ -3188,7 +3090,6 @@
       }
      ],
      "closing": "Two directions describe every motion the fault allows. With them, two numbers from a survey became a motion in space: about 1 m west, 1.3 m north, and 1.1 m up.",
-     "model": "The fault orientation, rake, and slip components are published by the USGS; uniform slip on one flat plane is the model.",
      "sources": [
       "usgs_lp_mech",
       "usgs_lp_slip"
@@ -3206,10 +3107,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Cypress_structure.jpeg"
      },
-     "extension": false,
      "id": "w03-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the strike in the [[data]] to enter the unit vector $\\mathbf s$.",
        "expected": [
         [
@@ -3218,9 +3119,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$\\alpha=130^\\circ$ points southeast, so the east entry is positive and the north entry negative."
        ],
@@ -3237,6 +3135,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Enter the unit vector $\\mathbf u$ that points straight up the slope.",
        "expected": [
         [
@@ -3245,9 +3144,6 @@
          "sin(70*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The horizontal part is $\\cos70^\\circ$ times $(\\sin40^\\circ,\\cos40^\\circ)$."
        ],
@@ -3264,6 +3160,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use $\\mathbf s$ and $\\mathbf u$ from Steps 1 and 2 to enter $\\mathbf w$, in meters.",
        "expected": [
         [
@@ -3272,9 +3169,6 @@
          "1.2*sin(70*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Work entry by entry. For the east entry, $-1.6(0.7660)+1.2(0.2198)$."
        ],
@@ -3291,11 +3185,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why could the block not have moved straight up, along $(0,0,1)$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which weights make both the east and the north entries of $c_1\\mathbf s+c_2\\mathbf u$ equal 0?"
        ],
@@ -3309,11 +3201,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the length of $\\mathbf w$ and the rake that these coordinates give. Compare it with the rake in the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The point $(-1.6,1.2)$ lies in the second quadrant, so its angle is between 90° and 180°."
        ],
@@ -3468,7 +3358,6 @@
       }
      ],
      "closing": "The columns of $M$ say what each light contributes, and the kernel of $L$ says what gray cannot show. A linear map is known by both: where it sends the basis, and what it sends to zero.",
-     "model": "The conversion matrix and the D65 white point are published by the W3C; working directly in linear light, before the screen’s nonlinear encoding, is the model.",
      "sources": [
       "w3c_conv"
      ],
@@ -3485,10 +3374,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "page": "https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg"
      },
-     "extension": false,
      "id": "w04-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter $T(\\mathbf e_2)$, the color of pure green light.",
        "expected": [
         [
@@ -3497,9 +3386,6 @@
          "0.1192"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "It is the second column of $M$."
        ],
@@ -3516,11 +3402,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why do three columns settle the color of every mixture?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Apply the two properties of a linear map to $T(r\\mathbf e_1+g\\mathbf e_2+b\\mathbf e_3)$."
        ],
@@ -3534,6 +3418,7 @@
        "label": "b"
       },
       {
+       "kind": "matrix",
        "prompt": "Use $M$ from the [[data]] to enter $T(1,1,1)$.",
        "expected": [
         [
@@ -3542,9 +3427,6 @@
          "0.0193+0.1192+0.9505"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Add each row of $M$."
        ],
@@ -3561,11 +3443,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use that row of $M$ in the [[data]] to find the luminance of the mixture $(0.8,0.4,0.1)$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Multiply each amount by its entry in the row, and add."
        ],
@@ -3581,11 +3461,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Which light changes the luminance most, for the same change in its amount?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare the three entries of the row."
        ],
@@ -3599,11 +3477,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the row of $L$ from Step 3 to find the $b$ that puts $(0.1,-0.05,b)$ in $\\ker L$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Solve $0.2126(0.1)-0.7152(0.05)+0.0722b=0$."
        ],
@@ -3619,11 +3495,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "What is the shape of $\\ker L$ in $\\mathbb R^3$?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "How many unknowns are free?"
        ],
@@ -3637,11 +3511,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why can a printer that knows only the luminance not recover the color?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What is $L(\\mathbf x+\\mathbf k)$ when $\\mathbf k$ is in the kernel?"
        ],
@@ -3738,7 +3610,6 @@
       }
      ],
      "closing": "Read by rows, $R$ measures how far a direction points east, north, and up. Read through its transpose, it carries ground measurements back to Earth’s frame. Nothing is lost either way, because a rotation has an inverse.",
-     "model": "ALMA’s latitude, longitude, and altitude are published by ESO; a spherical Earth, whose local vertical points away from its center, is the model.",
      "sources": [
       "alma_site"
      ],
@@ -3755,10 +3626,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:ALMA_antennas_on_Chajnantor.jpg"
      },
-     "extension": false,
      "id": "w04-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter $R$.",
        "expected": [
         [
@@ -3777,9 +3648,6 @@
          "sin(-23.029*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Both angles are negative, so both sines are negative: $\\sin\\varphi\\approx-0.3912$ and $\\sin\\lambda\\approx-0.9256$."
        ],
@@ -3800,11 +3668,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "The celestial north pole lies in the direction $\\mathbf e_3$. Use $R$ from Step 1 to find the up entry of $R\\mathbf e_3$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$R\\mathbf e_3$ is the third column of $R$."
        ],
@@ -3820,11 +3686,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why can ALMA never see the celestial north pole?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does a negative up entry mean for someone standing at the site?"
        ],
@@ -3838,6 +3702,7 @@
        "label": "b"
       },
       {
+       "kind": "matrix",
        "prompt": "Use $R$ from Step 1 to enter both baselines in Earth’s frame, in kilometers.",
        "expected": [
         [
@@ -3851,9 +3716,6 @@
          "16*cos(-23.029*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$R^T(16,0,0)$ is 16 times the first column of $R^T$, which is the first row of $R$."
        ],
@@ -3873,11 +3735,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find the entry of $R_1R_3$ in row 2, column 1, and compare it with $R$ from Step 1.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Row 2 of $R_1$ times column 1 of $R_3$ is $-\\sin\\varphi\\cos\\lambda$."
        ],
@@ -3893,11 +3753,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does $R_3R_1$ give a different matrix?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Turn a book about two different axes, in both orders."
        ],
@@ -4007,7 +3865,6 @@
       }
      ],
      "closing": "One column, $P(\\mathbf e_3)$, described every shadow at that hour. The kernel described what no shadow can show: how far along the ray a point really was.",
-     "model": "The wall’s dimensions are published by ICOMOS and the site’s coordinates by Wikipedia; sunlight as parallel rays on an equinox, and level ground, are the model.",
      "sources": [
       "icomos_jm",
       "wiki_jm"
@@ -4025,15 +3882,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:20191218_Brihat_Samrat_Yantra,_Jantar_Mantar,_Jaipur,_0909_8993.jpg"
      },
-     "extension": false,
      "id": "w04-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the wall’s height and edge in the [[data]] to find the angle at which the edge rises. Compare it with the latitude.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "In the right triangle, the height is opposite the angle, and the edge is the hypotenuse."
        ],
@@ -4049,6 +3903,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use $\\mathbf s$ from the assumptions beside the [[data]] to enter the third column, $P(\\mathbf e_3)$: the shadow of a point 1 m above the origin.",
        "expected": [
         [
@@ -4057,9 +3912,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "For $\\mathbf e_3$, $t=1/0.6305$, and $\\mathbf e_3-t\\,\\mathbf s$ has height 0."
        ],
@@ -4076,6 +3928,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use $P$ from Step 2 to enter the shadow of the top, in meters.",
        "expected": [
         [
@@ -4084,9 +3937,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The east entry is $19.1$ times $1.1215$."
        ],
@@ -4103,11 +3953,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $P$ from Step 2 to find the angle, east of north, at which the shadow lies.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$P(\\mathbf g)$ has east entry $0.4528(1.1215)$ and north entry $0.8916+0.4528(0.5079)$.",
         "The angle from north is the arctangent of east over north."
@@ -4125,11 +3973,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "How many pivots does $P$ from Step 2 have?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The last row of $P$ is zero."
        ],
@@ -4145,11 +3991,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why can one shadow not tell you the shape of a building?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Slide a point of the roof along the sun’s ray. What happens to its shadow?"
        ],
@@ -4282,7 +4126,6 @@
       }
      ],
      "closing": "Forward, the matrix turned a recipe into ions. Backward, its inverse turned targets into a recipe. The fifth equation could not be chosen freely, because chemistry had already tied it to the others.",
-     "model": "The recipe, the ion targets, and the atomic weights are published; complete dissolving into separate ions, in exactly one liter, is the model.",
      "sources": [
       "unicef_ors",
       "ciaaw"
@@ -4300,10 +4143,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Oral_rehydration_salts_-_Packet.jpg"
      },
-     "extension": false,
      "id": "w05-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the molar mass in the [[data]] to enter the column of trisodium citrate.",
        "expected": [
         [
@@ -4322,9 +4165,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Each millimole of the salt releases three of sodium and one of citrate."
        ],
@@ -4345,11 +4185,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the recipe and molar masses in the [[data]] to find the five concentrations, in mmol/l.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Sodium comes from two powders: $2.6(17.11)+2.9(10.20)$.",
         "Chloride also comes from two: sodium chloride and potassium chloride."
@@ -4395,11 +4233,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the targets in the [[data]] for sodium, potassium, citrate, and glucose to find the recipe, in grams.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Only one powder supplies citrate, so its amount comes first. Then subtract the sodium that it brings."
        ],
@@ -4433,11 +4269,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "How much chloride does your recipe from Step 3 give, in mmol/l?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Use the charge balance with sodium 75, potassium 20, and citrate 10."
        ],
@@ -4453,11 +4287,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "A pharmacist asks for chloride 70 with the other targets unchanged. Why can no recipe of these powders give it?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which two sides of the charge balance would disagree?"
        ],
@@ -4553,7 +4385,6 @@
       }
      ],
      "closing": "Color software is a chain of matrices. A product runs the chain forward in one step, and inverses in the opposite order run it back.",
-     "model": "The three matrices and both white points are published by the W3C; treating color adaptation as one linear map is the model (it is the standard’s own model).",
      "sources": [
       "w3c_conv"
      ],
@@ -4570,10 +4401,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:2024_X-Rite_ColorChecker_Passport_Photo_2_(1).jpg"
      },
-     "extension": false,
      "id": "w05-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use $A$ and $\\mathbf w$ from the [[data]] to enter $A\\mathbf w$.",
        "expected": [
         [
@@ -4582,9 +4413,6 @@
          "-0.00924*0.95046+0.01506*1+0.75187*1.08906"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Multiply each row of $A$ by $\\mathbf w$."
        ],
@@ -4601,6 +4429,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter the green column of $AM$.",
        "expected": [
         [
@@ -4609,9 +4438,6 @@
          "-0.00924*0.35758+0.01506*0.71517+0.75187*0.11919"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Each column of $AM$ is $A$ times that column of $M$."
        ],
@@ -4629,11 +4455,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why is the matrix $AM$ and not $MA$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What kind of numbers does $A$ expect as input?"
        ],
@@ -4647,6 +4471,7 @@
        "label": "b"
       },
       {
+       "kind": "matrix",
        "prompt": "The first row of $B$ is $(0.95547,-0.02310,0.06326)$. Multiply it by $A$ from the [[data]], and enter the first row of $BA$.",
        "expected": [
         [
@@ -4655,9 +4480,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The first entry is $0.95547(1.04793)-0.02310(0.02963)+0.06326(-0.00924)$."
        ],
@@ -4670,11 +4492,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "With $B=A^{-1}$ from Step 3, which product turns a D50 color into amounts of red, green, and blue?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "The first matrix to act stands next to the vector. It must accept a D50 color."
        ],
@@ -4787,7 +4607,6 @@
       }
      ],
      "closing": "The number of beams was not the point; their directions were. Real scanners use many angles and far more beams than unknowns, and find the slice that fits them best. That method is least squares, in Week 10.",
-     "model": "The CT principle is published; the four-pixel slice and its attenuation values are an illustrative model.",
      "sources": [
       "nobel_hounsfield"
      ],
@@ -4804,10 +4623,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Model_positioned_in_computed_tomography_scanner.jpg"
      },
-     "extension": false,
      "id": "w05-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Enter the matrix $S$ of the four beams along the rows and columns.",
        "expected": [
         [
@@ -4835,9 +4654,6 @@
          "1"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The left column of the slice contains $\\mu_1$ and $\\mu_3$."
        ],
@@ -4860,11 +4676,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Row reduce $S$ from Step 1. What is its rank?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Subtract the first row from the third, and look for a row of zeros at the end."
        ],
@@ -4880,11 +4694,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does $S$ have no inverse?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare your rank with the size of $S$."
        ],
@@ -4898,11 +4710,9 @@
        "label": "b"
       },
       {
+       "kind": "choice",
        "prompt": "Which change $(\\mu_1,\\mu_2,\\mu_3,\\mu_4)$ to the slice leaves all four readings of Step 1 the same?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "The change must add up to 0 along each row and each column of the slice."
        ],
@@ -4916,11 +4726,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why does the diagonal beam detect the checkerboard $(1,-1,-1,1)$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Add the changes in the two pixels that it crosses."
        ],
@@ -4934,11 +4742,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "Use all five [[data]] to find the slice, in cm⁻¹.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Write the other three unknowns in terms of $\\mu_1$. You should find $\\mu_4=0.21+\\mu_1$.",
         "The diagonal gives $\\mu_1+\\mu_4=0.59$."
@@ -4973,11 +4779,9 @@
        "label": "b"
       },
       {
+       "kind": "choice",
        "prompt": "Which extra beam would have told the scanner of Step 1 nothing new?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which of these beams reads 0 on the checkerboard?"
        ],
@@ -5109,7 +4913,6 @@
       }
      ],
      "closing": "A determinant turned three measured edges into a volume, and the volume into a density that a scale can check. It does not depend on which cell you choose, and neither does the crystal.",
-     "model": "The cell edges, angle, volume, number of formula units, density, and atomic weights are published; describing the crystal by one perfect, repeating cell is the model.",
      "sources": [
       "cod_gypsum",
       "garcia_naica",
@@ -5128,10 +4931,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Cristales_cueva_de_Naica.JPG"
      },
-     "extension": false,
      "id": "w06-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter the matrix with columns $\\mathbf a$, $\\mathbf b$, and $\\mathbf c$, in Å.",
        "expected": [
         [
@@ -5150,9 +4953,6 @@
          "6.533*sin(118.60*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "$\\cos118.60^\\circ$ is negative, because $\\mathbf c$ leans back."
        ],
@@ -5173,11 +4973,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your matrix from Step 1 to find the volume of the cell.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The product is $a\\,b\\,(c\\sin\\beta)$."
        ],
@@ -5194,11 +4992,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your volume from Step 2 and the [[data]] to find the density that the cell predicts.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Convert the volume first: 1 Å³ $=10^{-24}$ cm³."
        ],
@@ -5214,11 +5010,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\mathbf a$ and $\\mathbf c$ from Step 1 to find the new angle between $\\mathbf a$ and $\\mathbf c'$, in degrees.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\mathbf c'\\approx(8.21,\\,0,\\,5.74)$, and $\\mathbf a$ points along the $x$-axis."
        ],
@@ -5235,11 +5029,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why do the two cells have the same volume?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which component of $\\mathbf c$ is the height of the box? Does it change?"
        ],
@@ -5352,7 +5144,6 @@
       }
      ],
      "closing": "A nonzero determinant says that two colors are enough. A large one says that they are good enough for a noisy finger. Real devices also isolate the pulse and are calibrated against blood samples.",
-     "model": "The extinction coefficients and typical hemoglobin content are published; an ideal two-substance absorber with a known path length, and the readings, are the model.",
      "sources": [
       "omlc_hb"
      ],
@@ -5369,10 +5160,10 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Pulox_Pulse_Oximeter.JPG"
      },
-     "extension": false,
      "id": "w06-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] and the readings to enter the augmented matrix $[\\,E\\mid\\mathbf b\\,]$.",
        "expected": [
         [
@@ -5386,9 +5177,6 @@
          "2.787"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The first row is the red light, 660 nm."
        ],
@@ -5408,11 +5196,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Find $\\det E$ from your matrix in Step 1, in millions.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$319.6(693.44)-3226.56(1214)$, divided by 1,000,000."
        ],
@@ -5428,11 +5214,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use Step 1 and Step 2 to find both concentrations, in thousandths of a mole per liter (mmol/l).",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$x_O=\\det\\begin{bmatrix}0.946&3226.56\\\\2.787&693.44\\end{bmatrix}\\Big/\\det E$.",
         "$x_D=\\det\\begin{bmatrix}319.6&0.946\\\\1214&2.787\\end{bmatrix}\\Big/\\det E$."
@@ -5456,11 +5240,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your concentrations from Step 3 to find $S$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide 2.256 by $2.256+0.070$."
        ],
@@ -5477,11 +5259,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Nobody knows exactly how much blood the light crosses. If both readings were twice as large, why would $S$ stay the same?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does doubling $\\mathbf b$ do to the solution of $E\\mathbf x=\\mathbf b$?"
        ],
@@ -5495,11 +5275,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find the determinant for 800 nm and 940 nm, in millions.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The first row of the new matrix is $(816,\\,761.72)$."
        ],
@@ -5515,11 +5293,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does the same small error in a reading do more harm here?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Look at Cramer’s rule: where does the determinant appear?"
        ],
@@ -5630,7 +5406,6 @@
       }
      ],
      "closing": "A flat map cannot show this area, but the determinant finds it in space, where nothing is distorted. The same formula measures any triangle on any globe.",
-     "model": "The corners’ coordinates and Earth’s radius are published; a spherical Earth and triangles with great-circle sides are the model.",
      "sources": [
       "britannica_polynesia",
       "wiki_coords",
@@ -5649,10 +5424,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Hokule%27aSailing2009.jpg"
      },
-     "extension": false,
      "id": "w06-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter the unit vector $\\mathbf a$ of Auckland.",
        "expected": [
         [
@@ -5661,9 +5436,6 @@
          "-sin(36.8492*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The latitude is $-36.8492^\\circ$, and the longitude is positive."
        ],
@@ -5681,11 +5453,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\mathbf h$, $\\mathbf r$, and your $\\mathbf a$ from Step 1 to find the determinant.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Compute $\\mathbf h\\cdot(\\mathbf r\\times\\mathbf a)$, which is the same number."
        ],
@@ -5701,11 +5471,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "What changes if you list the cities in the order $\\mathbf r,\\mathbf h,\\mathbf a$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does swapping two columns do?"
        ],
@@ -5719,11 +5487,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the vectors from Step 1 and the determinant from Step 2 to find these two numbers.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The three dot products are about 0.38, 0.45, and 0.44.",
         "Work in radians: $\\Omega=2\\arctan(\\ldots)$."
@@ -5746,11 +5512,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\Omega$ from Step 3 and Earth’s radius in the [[data]] to find the area and its share of the globe.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "With $R=6.371$ thousand km, $R^2$ comes out in millions of km².",
         "The share is $\\Omega/(4\\pi)$."
@@ -5775,11 +5539,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why does the formula in Step 3 give area 0 in this case?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What is the volume of a box whose edges lie in one plane?"
        ],
@@ -5924,7 +5686,6 @@
       }
      ],
      "closing": "The codewords are a null space, so a check result never depends on the message. It points straight to the error. Memory chips still use codes that grew out of this one.",
-     "model": "The check positions and the decoding rule are published by Hamming; arithmetic modulo 2 is exact; a channel that flips at most one bit per word is the model.",
      "sources": [
       "hamming1950"
      ],
@@ -5941,10 +5702,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:AT%26T_Murray_Hill.jpg"
      },
-     "extension": false,
      "id": "w07-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter $H$, with one row for each check.",
        "expected": [
         [
@@ -5975,9 +5736,6 @@
          "1"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Put a 1 where the check covers the position, and a 0 elsewhere."
        ],
@@ -6002,11 +5760,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $H$ from Step 1 to find the rank, the dimension of the null space, and the number of codewords.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Each free bit can be 0 or 1, so each one doubles the number of codewords."
        ],
@@ -6034,11 +5790,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why does $H\\mathbf r$ depend only on $j$, and not on which codeword was sent?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does Step 1 say about $H\\mathbf w$?"
        ],
@@ -6052,6 +5806,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Enter the results of the three checks, using $H$ from Step 1.",
        "expected": [
         [
@@ -6060,9 +5815,6 @@
          "1"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Check 2 adds the bits in positions 2, 3, 6, and 7 of 0111110."
        ],
@@ -6079,11 +5831,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "Which position holds the error?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Which column of $H$ equals your result?"
        ],
@@ -6099,11 +5849,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Which position will the receiver change, wrongly? Use $H$ from Step 1.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Add the two columns, and find the sum among the columns of $H$."
        ],
@@ -6203,7 +5951,6 @@
       }
      ],
      "closing": "A tide curve is a vector. Its basis comes from astronomy, its coordinates come from one harbor, and twelve of them predict that harbor’s water for years.",
-     "model": "The amplitudes, phases, and speeds are published by NOAA; keeping only constituents and measuring time from the epoch of the local phases are simplifications.",
      "sources": [
       "noaa_harcon"
      ],
@@ -6220,10 +5967,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Monterey_Bay_Coast_(7161010684).jpg"
      },
-     "extension": false,
      "id": "w07-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter the four coordinates of the tide, in meters.",
        "expected": [
         [
@@ -6233,9 +5980,6 @@
          "0.366*sin(99.3*pi/180)"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The first one is $0.491\\cos309.4^\\circ$."
        ],
@@ -6253,11 +5997,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Suppose $a\\cos\\omega t+b\\sin\\omega t=0$ for every $t$. Why must $a$ and $b$ both be 0?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Choose times at which one of the two functions is 0."
        ],
@@ -6271,11 +6013,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "What is the dimension of the space of all tide curves built from NOAA’s six constituents in the [[data]]?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Waves with different speeds are independent."
        ],
@@ -6291,11 +6031,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find what each constituent adds at $t=12$, and the predicted height.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "For M2, the angle is $28.984104(12)-309.4\\approx38.4^\\circ$."
        ],
@@ -6323,11 +6061,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the speeds in the [[data]] to find how many days pass between spring tides.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Divide $360^\\circ$ by the difference of the speeds. That gives hours."
        ],
@@ -6344,11 +6080,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "For a few hours, $\\cos28.984t$ and $\\cos30t$ look the same. Are they independent functions?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What do the two waves look like one week later?"
        ],
@@ -6447,7 +6181,6 @@
       }
      ],
      "closing": "The null space found the cycle, and a combination of rows found a conservation law. This is why the world stopped producing the gases that carry chlorine up there, and why the ozone layer still needs decades to recover.",
-     "model": "The reactions and their net effect are published by NOAA; treating each reaction as an exact vector of whole molecules is the model.",
      "sources": [
       "noaa_ozone_q8"
      ],
@@ -6464,10 +6197,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:Ozone_Hole_Over_Antarctica_Reaches_Annual_Maximum_(24270792702).jpg"
      },
-     "extension": false,
      "id": "w07-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the four reactions in the [[data]] to enter the matrix $C$ for the molecules that contain chlorine.",
        "expected": [
         [
@@ -6495,9 +6228,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Reaction 2 uses one $\\mathrm{(ClO)_2}$ and makes one ClOO and one Cl."
        ],
@@ -6520,6 +6250,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Row reduce $C$ from Step 1, and enter the null vector with $x_1=1$.",
        "expected": [
         [
@@ -6529,9 +6260,6 @@
          "2"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The second row says $-2x_1+x_4=0$."
        ],
@@ -6549,11 +6277,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the null vector from Step 2 to find the change in each molecule over one cycle.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The change in ozone is $-x_4$, and the change in oxygen is $x_3+x_4$."
        ],
@@ -6575,11 +6301,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why can a single chlorine atom destroy thousands of ozone molecules?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does the equation in Step 2 say about chlorine after one full cycle?"
        ],
@@ -6593,11 +6317,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use Step 2 and the rank theorem to find the rank of $C$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\operatorname{rank}C+\\dim\\operatorname{Nul}C=4$."
        ],
@@ -6613,11 +6335,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "If the counts of Cl, ClO, and $\\mathrm{(ClO)_2}$ all come back to their starting values, why must ClOO come back as well?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Where could a missing ClOO have put its chlorine atom?"
        ],
@@ -6755,7 +6475,6 @@
       }
      ],
      "closing": "The eigenvectors gave the patterns, and the eigenvalues their frequencies. The antisymmetric stretch absorbs infrared light strongly. The symmetric one absorbs none, because its motion keeps the molecule’s charges balanced.",
-     "model": "The vibrational frequencies and atomic weights are published; masses on springs moving along a line are the model.",
      "sources": [
       "cccbdb_co2",
       "ciaaw"
@@ -6773,10 +6492,10 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Carbon_dioxide_3D_ball.png"
      },
-     "extension": false,
      "id": "w08-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Enter $K$, with $k=1$.",
        "expected": [
         [
@@ -6795,9 +6514,6 @@
          "1"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The third atom is the mirror image of the first."
        ],
@@ -6818,11 +6534,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Multiply $K$ from Step 1 by the pattern $(1,0,-1)$, and use $m_O$ in the [[data]] to find its eigenvalue.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$K(1,0,-1)=(1,0,-1)$, and this must equal $\\lambda M(1,0,-1)$."
        ],
@@ -6839,11 +6553,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "The pattern $(1,1,1)$ has eigenvalue 0. Why?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compute $K(1,1,1)$, and picture the motion."
        ],
@@ -6857,11 +6569,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the masses in the [[data]] to find $c$ and the eigenvalue.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$c=-2m_O/m_C$. The carbon moves farther, because it is lighter than the two oxygens together."
        ],
@@ -6884,11 +6594,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\lambda_2$ and $\\lambda_3$ from Step 2 and Step 3, and the symmetric frequency in the [[data]], to predict the antisymmetric one.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The ratio is $\\sqrt{1+2m_O/m_C}$."
        ],
@@ -7008,7 +6716,6 @@
       }
      ],
      "closing": "One number, the largest eigenvalue, says whether a population lives or dies out. The study’s advice was to protect the large juveniles and subadults, not only the nests, and such trapdoors are now required in many shrimp nets.",
-     "model": "The stage matrix and the stable stage distribution are published by Crowder et al.; a constant matrix with no year-to-year variation is the model.",
      "sources": [
       "crowder1994"
      ],
@@ -7025,15 +6732,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"
      },
-     "extension": false,
      "id": "w08-p2",
      "questions": [
       {
+       "kind": "choice",
        "prompt": "In the matrix in the [[data]], what does the entry 0.047 say?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "It stands in column 2 and row 3."
        ],
@@ -7047,11 +6751,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $A$ and $\\mathbf w$ from the [[data]] to find the second entry of $A\\mathbf w$, and the factor $\\lambda$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The second row gives $0.675(0.2385)+0.703(0.6478)$. Divide it by 0.6478."
        ],
@@ -7075,11 +6777,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\lambda$ from Step 2 to find the yearly decline and the time until half of the turtles are gone.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Solve $\\lambda^t=0.5$ with logarithms."
        ],
@@ -7103,11 +6803,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "By what factor does the ratio of the second part to the main part shrink in 20 years? Use the two sizes above.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Each year the ratio is multiplied by $0.746/0.952$."
        ],
@@ -7124,11 +6822,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does the mix approach $\\mathbf w$ from almost every start?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What happens to the other parts, compared with the main one?"
        ],
@@ -7142,11 +6838,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the growth rate with devices in the [[data]] to find the new eigenvalue and the time to double.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Growth of 3.6% multiplies the population by 1.036."
        ],
@@ -7284,15 +6978,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:3310.calcite_(Iceland_Spar)_birefringence.jpg"
      },
-     "extension": false,
      "id": "w08-p3",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use $E$ from the [[data]] to find both coefficients.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\det E=2.3434(2.6138)-(-0.2342)^2$."
        ],
@@ -7316,11 +7007,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Solve the equation with the coefficients from Step 1, and take square roots.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\lambda=\\tfrac12\\big(4.9572\\pm\\sqrt{4.9572^2-4(6.0703)}\\big)$."
        ],
@@ -7358,11 +7047,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\lambda_2$ from Step 2 to find the angle between the optic axis and the $x$-axis, in degrees.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The tangent of the angle is $v_2/v_1$."
        ],
@@ -7379,11 +7066,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why must the other polarization be at $90^\\circ$ to this one?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What is special about the off-diagonal entries of $E$?"
        ],
@@ -7397,11 +7082,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the angle from Step 3 to find the share of the beam along the optic axis.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The coefficient is the dot product of $\\mathbf e_1$ with the unit vector at that angle."
        ],
@@ -7417,11 +7100,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Which of your results stay the same when the slice is turned?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does Step 1 say about the trace and the determinant?"
        ],
@@ -7558,7 +7239,6 @@
       }
      ],
      "closing": "The ranking is an eigenvector with eigenvalue 1. The next eigenvalue in size sets how fast repeated clicking finds it.",
-     "model": "The formula and the damping factor are published by Brin and Page; the four-page web is an illustrative model.",
      "sources": [
       "brin_page"
      ],
@@ -7575,10 +7255,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Gates_Computer_Science_Building_(2025)-L1007406.jpg"
      },
-     "extension": false,
      "id": "w09-p1",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the four pages above to enter $L$.",
        "expected": [
         [
@@ -7606,9 +7286,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Page D has one link, to C. No page links to D."
        ],
@@ -7631,11 +7308,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the row of D in Step 1 to find the PageRank of D.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The row of D in $L$ is zero, so only jumps are left."
        ],
@@ -7652,11 +7327,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Write the equation for $x_C$, and solve for the three shares, using $x_D$ from Step 2.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$x_C=0.0375+0.85\\big(\\tfrac12x_A+x_B+x_D\\big)$.",
         "The four shares must add up to 1."
@@ -7688,11 +7361,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "A and B each have one incoming link. Why does A rank so much higher than B?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Who links to A, and who links to B? How many links does each of them have?"
        ],
@@ -7706,11 +7377,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Find the size $|\\mu|$ of these roots, and the factor $0.85|\\mu|$ by which a difference shrinks at each click.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The roots are $\\tfrac12(-1\\pm i)$, and $|a+bi|=\\sqrt{a^2+b^2}$."
        ],
@@ -7732,11 +7401,9 @@
        "label": "a"
       },
       {
+       "kind": "fields",
        "prompt": "After how many clicks is a difference below 1% of its first size?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Find the first whole number $k$ with $0.601^k<0.01$."
        ],
@@ -7848,7 +7515,6 @@
       }
      ],
      "closing": "The rule has two eigenvalues, and one of them wins. That is why the same ratio appears in so many places: the rule decides it, not the starting numbers.",
-     "model": "The sunflower counts are published; the recurrence is exact; the fixed-angle model of seed placement is a classic idealization.",
      "sources": [
       "swinton2016",
       "uom_turing"
@@ -7866,10 +7532,10 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Close-up_sunflower_head,_New_Mexico,_U.S.jpg"
      },
-     "extension": false,
      "id": "w09-p2",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Enter the matrix $A$ that turns $(F_n,F_{n-1})$ into $(F_{n+1},F_n)$, using the rule in the assumptions.",
        "expected": [
         [
@@ -7881,9 +7547,6 @@
          "0"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The second row copies the first entry."
        ],
@@ -7896,11 +7559,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Solve $\\det(A-\\lambda I)=0$ with $A$ from Step 1.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The equation is $\\lambda^2-\\lambda-1=0$."
        ],
@@ -7924,11 +7585,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\varphi$ and $\\psi$ from Step 2 to find $c_1$ and $c_2$, and then $F_{12}$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The second entry gives $c_1+c_2=0$. The first gives $c_1(\\varphi-\\psi)=1$.",
         "Check $F_{12}$ by adding 55 and 89."
@@ -7959,11 +7618,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Suppose you start with 1 and 3 instead, but keep the rule. Why does $F_{n+1}/F_n$ still approach $\\varphi$?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Which matrix produces the new sequence?"
        ],
@@ -7977,11 +7634,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $\\varphi$ from Step 2 to find this angle.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$1/\\varphi=\\varphi-1\\approx0.618$."
        ],
@@ -8094,7 +7749,6 @@
       }
      ],
      "closing": "The eigenvalues say how fast each mode drains, and the start says how much of each mode there is. In the end the slow mode is all that remains, so Lake Michigan decides how long both lakes stay polluted.",
-     "model": "The retention times are published; a well-mixed, persistent pollutant leaving each lake at the rate 1/(retention time) is the model.",
      "sources": [
       "eccc_gl",
       "glerl_gl"
@@ -8112,10 +7766,10 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:ISS067-E-14016_Lake_Michigan%E2%80%93Huron.jpg"
      },
-     "extension": false,
      "id": "w09-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the retention times in the [[data]] to enter the matrix $A$ that turns $(m_k,h_k)$ into $(m_{k+1},h_{k+1})$.",
        "expected": [
         [
@@ -8127,9 +7781,6 @@
          "21/22"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Michigan keeps $1-\\tfrac{1}{99}$ of its pollutant and sends $\\tfrac{1}{99}$ to Huron."
        ],
@@ -8148,11 +7799,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $A$ from Step 1 to find the $r$ for which $(1,r)$ is an eigenvector with eigenvalue $\\tfrac{98}{99}$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The second row says $\\tfrac{1}{99}+\\tfrac{21}{22}r=\\tfrac{98}{99}r$."
        ],
@@ -8169,11 +7818,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the two modes from Step 2 to find the shares in both lakes after 20 years.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$h_k=\\tfrac27\\Big[\\big(\\tfrac{98}{99}\\big)^k-\\big(\\tfrac{21}{22}\\big)^k\\Big]$."
        ],
@@ -8197,11 +7844,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "For which $k$ are gain and loss equal?",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$1-q^k=\\tfrac79$, so $q^k=\\tfrac29$. Take logarithms."
        ],
@@ -8218,11 +7863,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why does Huron’s share go down after that, although Michigan keeps sending pollutant?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Compare $\\tfrac{1}{99}m_k$ with $\\tfrac{1}{22}h_k$ after that year."
        ],
@@ -8236,11 +7879,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use the eigenvalue of this mode in Step 2 to find when half of the pollutant is gone.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Solve $\\big(\\tfrac{21}{22}\\big)^k=0.5$."
        ],
@@ -8395,7 +8036,6 @@
       }
      ],
      "closing": "Least squares found the exponent in the data. The line reaches far beyond them because a law of physics stands behind it: Newton later derived it from gravity.",
-     "model": "The distances and periods are published by NASA; a straight line on log–log axes fitted by least squares is the model.",
      "sources": [
       "nasa_planets"
      ],
@@ -8412,15 +8052,12 @@
       "licenseUrl": "",
       "page": "https://commons.wikimedia.org/wiki/File:The_Solar_System_Montage_-_GPN-2000-000454.jpg"
      },
-     "extension": false,
      "id": "w10-p1",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find $x$ and $y$ for Mars.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$x=\\log_{10}228.0$."
        ],
@@ -8444,11 +8081,9 @@
        "label": ""
       },
       {
+       "kind": "choice",
        "prompt": "Why is the error vector perpendicular to the plane at the closest point?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Picture a point above a table. Which point of the table is closest to it?"
        ],
@@ -8462,6 +8097,7 @@
        "label": ""
       },
       {
+       "kind": "matrix",
        "prompt": "Use the four sums to enter $[\\,A^TA\\mid A^T\\mathbf y\\,]$.",
        "expected": [
         [
@@ -8475,9 +8111,6 @@
          "17.36345"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "The second column of $A$ is six 1’s. Its dot product with itself is 6."
        ],
@@ -8494,11 +8127,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Solve the system from Step 3.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "By Cramer’s rule, $m=\\dfrac{6(43.71071)-14.37697(17.36345)}{6(35.85465)-14.37697^2}$."
        ],
@@ -8522,11 +8153,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use your line from Step 4 to predict the period of Uranus from its distance in the [[data]].",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Compute $y=m\\log_{10}2867.0+c$, and then $10^y$."
        ],
@@ -8625,7 +8254,6 @@
       }
      ],
      "closing": "Three projections turned twelve numbers into an average of 23.5 °C, a swing of 6.4 °C, and a peak in midsummer. Splitting data into perpendicular waves is the idea of Fourier analysis.",
-     "model": "The monthly normals are published by the HKO; one annual cosine wave fitted by least squares is the model.",
      "sources": [
       "hko_normals"
      ],
@@ -8642,15 +8270,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
       "page": "https://commons.wikimedia.org/wiki/File:Front_View_-_TST_Observatory,_HK_-_2007-03-25.jpg"
      },
-     "extension": false,
      "id": "w10-p2",
      "questions": [
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find $a_0$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$\\mathbf y\\cdot\\mathbf 1$ is the sum of the twelve months, and $\\mathbf 1\\cdot\\mathbf 1=12$."
        ],
@@ -8666,11 +8291,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the [[data]] to find $a_1=\\dfrac{\\mathbf y\\cdot\\mathbf c}{6}$ and $b_1=\\dfrac{\\mathbf y\\cdot\\mathbf s}{6}$.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Months half a year apart have opposite cosines and sines. So work with the six differences, such as January minus July, $16.5-28.9$.",
         "The cosines for January to June are $1,\\tfrac{\\sqrt3}2,\\tfrac12,0,-\\tfrac12,-\\tfrac{\\sqrt3}2$."
@@ -8693,11 +8316,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why can you find each coefficient by itself, without solving a system?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What are the entries of $A^TA$ if $A=[\\,\\mathbf 1\\ \\mathbf c\\ \\mathbf s\\,]$?"
        ],
@@ -8711,11 +8332,9 @@
        "label": "b"
       },
       {
+       "kind": "fields",
        "prompt": "Use $a_1$ and $b_1$ from Step 2 to find $R$ and the peak in months after January.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Both coordinates are negative, so $\\theta_0$ lies between $180^\\circ$ and $270^\\circ$. Divide it by $30^\\circ$ per month."
        ],
@@ -8738,11 +8357,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "October is at $270^\\circ$. Use the coefficients from Step 1 and Step 2 to find its fitted temperature and its residual.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "At $270^\\circ$ the cosine is 0 and the sine is $-1$."
        ],
@@ -8766,11 +8383,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "A second, half-year wave would capture this. Its vectors are perpendicular to $\\mathbf 1$, $\\mathbf c$, and $\\mathbf s$. What happens to $a_0$, $a_1$, and $b_1$ when you add it?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Look at the formula for $a_1$. Does it involve the new vectors?"
        ],
@@ -8881,7 +8496,6 @@
       }
      ],
      "closing": "The null space showed what the games can never tell, and least squares found the best answer to the rest. With so few games the ratings are rough: one more goal in one game moves two of them by a quarter of a goal.",
-     "model": "The six results are published; equal home and away conditions and ratings that add to zero are modeling choices.",
      "sources": [
       "wiki_wc22c"
      ],
@@ -8898,10 +8512,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Education_city_stadium_2022.jpg"
      },
-     "extension": false,
      "id": "w10-p3",
      "questions": [
       {
+       "kind": "matrix",
        "prompt": "Use the [[data]] to enter $[\\,A\\mid\\mathbf b\\,]$, one row for each game in the order listed.",
        "expected": [
         [
@@ -8947,9 +8561,6 @@
          "-1"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "In the fifth game, Poland is listed first and lost by 2 goals."
        ],
@@ -8975,11 +8586,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the rank theorem to find the rank of $A$ from Step 1.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "$A$ has four columns, and its null space has dimension 1."
        ],
@@ -8995,11 +8604,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Why do the games alone not determine the ratings?",
        "expected": "1",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "What does the vector $(1,1,1,1)$ in the null space mean?"
        ],
@@ -9013,6 +8620,7 @@
        "label": "b"
       },
       {
+       "kind": "matrix",
        "prompt": "Use Step 1 to enter $A^T\\mathbf b$.",
        "expected": [
         [
@@ -9022,9 +8630,6 @@
          "-2"
         ]
        ],
-       "units": "",
-       "kind": "matrix",
-       "tolerance": 1e-05,
        "hints": [
         "Argentina: $1(-1)+1(2)+(-1)(-2)$."
        ],
@@ -9042,11 +8647,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use $A^T\\mathbf b$ from Step 3 to find the four ratings, in goals.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "Each row becomes $4r=$ the goal difference of the team."
        ],
@@ -9080,11 +8683,9 @@
        "label": ""
       },
       {
+       "kind": "fields",
        "prompt": "Use the ratings from Step 4 to find the predicted goal difference of Argentina against Saudi Arabia, and the residual.",
        "expected": null,
-       "units": "",
-       "kind": "fields",
-       "tolerance": 1e-05,
        "hints": [
         "The actual goal difference was $-1$."
        ],
@@ -9106,11 +8707,9 @@
        "label": "a"
       },
       {
+       "kind": "choice",
        "prompt": "Another website sets Saudi Arabia’s rating to 0 instead. What changes?",
        "expected": "2",
-       "units": "",
-       "kind": "choice",
-       "tolerance": 1e-05,
        "hints": [
         "Both sets of ratings fit equally well. How can they differ, by Step 2?"
        ],

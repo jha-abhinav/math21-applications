@@ -95,23 +95,6 @@ def numeric(expr):
     return float(N(sympify(str(expr).replace("^", "**"), locals={"log": log, "pi": pi, "sqrt": sqrt, "exp": exp,
              "sin": sin, "cos": cos, "tan": tan, "asin": asin, "acos": acos, "atan": atan}), 15))
 
-def fmt(v):
-    a = abs(v)
-    if a == 0: return "0"
-    if a >= 1000: s = f"{v:,.1f}" if a < 1e5 else f"{v:,.0f}"
-    elif a >= 1: s = f"{v:.4g}" if a < 100 else f"{v:.2f}"
-    else: s = f"{v:.3g}"
-    s = s.rstrip("0").rstrip(".") if "." in s and "e" not in s else s
-    return s.replace("-", "−")
-
-def final_answer(q):
-    if q["kind"] == "choice":
-        return rich(q["options"][int(q["expected"])])
-    if q["kind"] == "vector":
-        return "⟨" + ", ".join(fmt(numeric(e)) for e in q["expected"]) + "⟩" + (" " + esc(q["units"]) if q["units"] else "")
-    v = numeric(q["expected"])
-    return ("≈ " if abs(v - round(v, 4)) > 1e-9 else "") + fmt(v) + (" " + esc(q["units"]) if q["units"] else "")
-
 # ----------------------------------------------------------------- page chrome
 def version():
     h = hashlib.sha1()
@@ -130,8 +113,7 @@ def head(title):
             f'<title>{esc(title)}</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
             f'<link rel="stylesheet" href="assets/style.css?v={v}"><script src="assets/layout.js?v={v}"></script>'
             f'<script src="assets/workbook.js?v={v}" defer></script><script src="assets/checker.js?v={v}" defer></script>'
-            f'<script src="assets/app.js?v={v}" defer></script><script src="assets/vendor/mathlive/mathlive.min.js?v={v}" defer></script>'
-            f'<script src="assets/mathfield.js?v={v}" defer></script><script src="assets/mathjax-config.js?v={v}" defer></script>'
+            f'<script src="assets/app.js?v={v}" defer></script><script src="assets/mathjax-config.js?v={v}" defer></script>'
             f'<script src="assets/vendor/mathjax/startup.js?v={v}" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a>'
             f'<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">λ</span>'
             f'<span>{TITLE}<small>{COURSE}</small></span></a><nav aria-label="Main navigation"><a href="index.html">All weeks</a>'
@@ -152,13 +134,6 @@ def source_card(key, tag="article"):
 
 # ----------------------------------------------------------------- week page
 ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</summary><ul class="format-list">'
-    '<li>Type numbers or formulas: fractions, decimals, pi, e, sqrt(...), sin(...), cos(...), exp(...), log(...) (natural log). Use ^ for powers and radians inside trig functions; separate vector components with commas.</li>'
-    '<li>Any equivalent form is accepted: 3/2, 1.5, and 6/4 are all the same answer.</li>'
-    '<li>Decimals must be correct to two decimal places (answers smaller than 0.1 need two significant digits), unless the answer box names another precision, such as the nearest whole number for large answers. Exact forms such as 46656/pi are always fine.</li>'
-    '<li>LaTeX such as \\frac{1}{2}, \\sqrt{2}, and \\pi also works. Units are shown beside each box; leave them out of your answer.</li></ul>'
-    '<p>Hints and solutions are built into the page, and nothing you type is sent anywhere: your answers and notes stay in this browser. This is an ungraded practice site.</p></details>')
-
-STEP_ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</summary><ul class="format-list">'
     '<li>Type numbers or formulas, such as 3/2, 1.5, sqrt(2), or (5 - 2c)/3. Leave out units.</li>'
     '<li>Round decimals to two places, unless the box says otherwise.</li>'
     '<li>In a matrix, write 0 for a missing term. A row that stands for an equation may be multiplied by any nonzero number.</li></ul>'
@@ -200,18 +175,8 @@ def question_html(q):
         h += f'<fieldset class="choices"><legend class="sr-only">Choose an answer for {name}</legend>'
         h += "".join(f'<label><input type="radio" name="{qid}" value="{i}"><span>{rich(o)}</span></label>' for i, o in enumerate(q["options"]))
         h += "</fieldset>"
-    elif q["kind"] == "matrix":
-        h += matrix_html(q)
-    elif q["kind"] == "fields":
-        h += fields_html(q)
     else:
-        ph = "Comma-separated expressions" if q["kind"] == "vector" else "e.g. 3/2, pi/4, sqrt(2)"
-        if "decimals" in q:
-            ph += " · checked " + PRECISION[q["decimals"]]
-        unit = f'<span class="answer-unit">{esc(q["units"])}</span>' if q["units"] else ""
-        h += (f'<label class="sr-only" for="answer-{qid}">Final answer for {name}</label><div class="answer-input-wrap">'
-              f'<input id="answer-{qid}" name="{qid}" type="text" autocomplete="off" spellcheck="false" placeholder="{ph}" aria-describedby="format-{qid} feedback-{qid}">{unit}</div>'
-              f'<span class="format-note" id="format-{qid}">{ph}</span>')
+        h += matrix_html(q) if q["kind"] == "matrix" else fields_html(q)
     h += (f'<div class="answer-actions"><button class="button check-button" type="submit">Check answer</button>'
           f'<button class="hint-button" type="button" data-hint="{qid}" aria-controls="hints-{qid}" aria-expanded="false">Need a hint?</button></div>'
           f'<p class="feedback" id="feedback-{qid}" role="status" aria-live="polite"></p></form>'
@@ -259,7 +224,7 @@ def problem_head(p, i):
             f'<span class="tag ">Core</span></div><h2>{esc(p["title"])}</h2><p class="eyebrow place-line">{esc(p["place"])}</p>'
             f'{photo_html(p)}<div class="problem-context">{rich(p["context"])}</div>')
 
-def problem_steps_html(p, i):
+def problem_html(p, i):
     """A problem as one line of reasoning: context, data and assumptions, then the steps in order."""
     ms = p["modelSpec"]
     src_links = " · ".join(f'<a href="#source-{k}">{esc(SOURCES[k]["title"])}</a>' for k in p["sources"])
@@ -271,37 +236,8 @@ def problem_steps_html(p, i):
          + "".join(step_html(p, s, j) for j, s in enumerate(p["steps"], 1))
          + f'<section class="closing"><h3>What you have found</h3><p>{rich(p["closing"])}</p></section></article>')
 
-def problem_html(p, i):
-    if "steps" in p:
-        return problem_steps_html(p, i)
-    ms = p["modelSpec"]
-    src_links = " · ".join(f'<a href="#source-{k}">{esc(SOURCES[k]["title"])}</a>' for k in p["sources"])
-    lis = lambda xs: "".join(f"<li>{rich(x)}</li>" for x in xs)
-    h = (problem_head(p, i) +
-         f'<section class="model-panel" aria-label="Building the model"><h3 class="model-title">Building the model</h3><div class="model-grid">'
-         f'<div class="model-step model-data"><h4><span aria-hidden="true">1</span>From the real world</h4><ul>{lis(ms["data"])}</ul><p class="source-links">Source: {src_links}</p></div>'
-         f'<div class="model-step model-assume"><h4><span aria-hidden="true">2</span>We assume</h4><ul>{lis(ms["assume"])}</ul></div>'
-         f'<div class="model-step model-math"><h4><span aria-hidden="true">3</span>So the model is</h4><ul>{lis(ms["model"])}</ul></div></div>'
-         f'{figure_html(p)}</section>'
-         f'<div class="paper-prompt"><span class="eyebrow">First, on paper</span><p class="paper-note">With your group, on paper or a shared whiteboard, work down this list before typing any answers. '
-         f'Items marked “Before (b)” set up that part; “After (c)” items check it.</p><ol class="work-steps">{lis(p["work"])}</ol></div>')
-    h += "".join(question_html(q) for q in p["questions"])
-    finals = "".join(f'<li><strong>{q["label"]}.</strong> {final_answer(q)}</li>' for q in p["questions"])
-    h += (f'<details class="full-solution" data-solution="{p["id"]}"><summary>View full solution <span aria-hidden="true">+</span></summary><div class="solution-body">'
-          f'<p class="eyebrow">Follow the reasoning</p><ol class="solution-steps">{lis(p["solution"])}</ol>'
-          f'<div class="result-box"><h3>Final answers</h3><ul>{finals}</ul></div>'
-          f'<div class="discussion-answer"><h3>Discussion</h3><p>{rich(p["discussionSolution"])}</p></div></div></details>'
-          f'<div class="reflection"><strong>Think it through</strong><p>{rich(p["reflection"])}</p><label class="sr-only" for="reflection-{p["id"]}">Your reflection</label>'
-          f'<textarea id="reflection-{p["id"]}" data-reflection="{p["id"]}" rows="2" placeholder="Optional notes for your discussion…"></textarea>'
-          f'<small>Saved on this browser · Discussion prompt, not automatically graded</small></div></article>')
-    return h
-
 def week_page(w, prev_n, next_n):
     n = w["week"]; nq = sum(len(p["questions"]) for p in w["problems"])
-    steps = any("steps" in p for p in w["problems"])
-    side_note = ("<strong>One step at a time.</strong><p>Work it on paper, check it, then go on.</p>" if steps else
-                 "<strong>Work on paper first.</strong><p>Answer checks verify final expressions, not the reasoning that earns full credit.</p>")
-    answer_help = STEP_ANSWER_HELP if steps else ANSWER_HELP
     side = "".join(f'<a href="week-{x["week"]:02d}.html" {"aria-current=\"page\"" if x["week"] == n else ""}><span>{x["week"]:02d}</span>{esc(x["title"])}</a>' for x in DATA["weeks"])
     theory = ('<h2 class="ref-heading">Read the theory</h2><p><a href="https://understandinglinearalgebra.org/"><cite>Understanding Linear Algebra</cite></a> '
               'by David Austin (free, CC BY 4.0)</p><ul>'
@@ -309,7 +245,7 @@ def week_page(w, prev_n, next_n):
     h = head(f"Week {n} · {w['title']} · {TITLE}")
     h += (f'<div class="learning-layout"><aside class="week-sidebar" id="week-sidebar"><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="week-sidebar" aria-expanded="true"><span aria-hidden="true">«</span> Hide weeks</button>'
           f'<a class="back-link" href="index.html">← The collection</a><p class="eyebrow">Your field guide</p><nav aria-label="Weeks">{side}</nav>'
-          f'<div class="sidebar-note">{side_note}</div></aside>'
+          f'<div class="sidebar-note"><strong>One step at a time.</strong><p>Work it on paper, check it, then go on.</p></div></aside>'
           f'<main id="main" class="week-main" data-current-week="{n}"><button class="sidebar-reopen" type="button" data-sidebar-toggle aria-controls="week-sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> Show weeks</button>'
           f'<section class="week-intro"><p class="eyebrow">Application Worksheets / Week {n:02d}</p><h1>{esc(w["title"])}</h1><p class="week-subtitle">{esc(w["subtitle"])}</p>'
           f'<div class="week-tools"><a class="button primary" href="downloads/application_worksheet_week_{n:02d}.pdf" download>Worksheet PDF ↓</a>'
@@ -319,7 +255,7 @@ def week_page(w, prev_n, next_n):
           f'<section class="week-idea" aria-labelledby="idea-{n}"><h2 class="ref-heading" id="idea-{n}">The idea this week</h2><p>{rich(w["overview"])}</p></section>'
           f'<section class="weekly-reference" aria-label="Skills and key facts for this week"><div class="ref-grid"><div><h2 class="ref-heading">Skills this week</h2><ul>'
           + "".join(f"<li>{rich(s)}</li>" for s in w["skills"]) + '</ul></div><div><h2 class="ref-heading">Key facts</h2><div class="formula-list">'
-          + "".join(f"<p>{rich(f)}</p>" for f in w["formulas"]) + f'</div></div></div>{theory}</section>{answer_help}</section>')
+          + "".join(f"<p>{rich(f)}</p>" for f in w["formulas"]) + f'</div></div></div>{theory}</section>{ANSWER_HELP}</section>')
     h += "".join(problem_html(p, i) for i, p in enumerate(w["problems"], 1))
     h += ('<section class="week-sources"><p class="eyebrow">Field notes</p><h2>Where the numbers come from</h2><p>Each card lists the published values this week’s problems use, '
           'with a link to the original source and a CSV download. Everything else in a problem is a labeled assumption.</p>'
@@ -344,12 +280,12 @@ def index_page():
           f'<figure class="field-art world-art"><img src="assets/world-map.svg?v={VER}" alt="World map with a dot for each place the problems visit, from the Polynesian Triangle to Jaipur, and from the Atacama Desert to Paris">'
           f'<figcaption>Where the problems take place · land outlines: Natural Earth (public domain)</figcaption></figure></section>'
           f'<section class="collection-section" id="collection"><div class="section-heading"><div><p class="eyebrow">The collection</p><h2>One topic a week, three problems each.</h2></div>'
-          f'<p>Every problem is core. Work on paper first, then check your final answers, ask for a hint, or open the full solution.</p></div><div class="week-grid">{cards}</div></section>'
+          f'<p>Every problem is core. Work each step on paper, check it, and go on.</p></div><div class="week-grid">{cards}</div></section>'
           f'<section class="collection-section" id="theory"><h2>Read the theory</h2><p>Explore the free textbook <a href="https://understandinglinearalgebra.org/"><cite>Understanding Linear Algebra</cite></a> '
           f'by David Austin (CC BY 4.0). Each worksheet links to its own sections beside its key facts.</p></section>'
-          f'<section class="how-strip"><div><span>01</span><h3>Read the field notes</h3><p>Each problem separates the published numbers from the simplifications the model makes.</p></div>'
-          f'<div><span>02</span><h3>Build the mathematics</h3><p>Sketch, predict, and set up the system, the matrix, or the projection on paper or a shared whiteboard.</p></div>'
-          f'<div><span>03</span><h3>Check and reflect</h3><p>Check each final answer, compare with the worked solution, and discuss what the model leaves out.</p></div></section></main>')
+          f'<section class="how-strip"><div><span>01</span><h3>Start from real numbers</h3><p>Each problem lists its published values with their sources, and says what it assumes.</p></div>'
+          f'<div><span>02</span><h3>Take one step at a time</h3><p>Each step gives one idea twice: as the field sees it, and as linear algebra. Work it on paper.</p></div>'
+          f'<div><span>03</span><h3>Check, then go on</h3><p>Every step has its own check, a hint, and a worked version. The last lines say what you have found.</p></div></section></main>')
     return h + FOOT
 
 def image_credits_html():
@@ -368,7 +304,7 @@ def sources_page():
     h += ('<main id="main" class="sources-main"><p class="eyebrow">Evidence before equations</p><h1>Data with a clear provenance.</h1>'
           '<p class="lead">Measured numbers anchor the questions. Simple models make the linear algebra visible.</p><div class="provenance-grid">'
           '<article><h2>Published values</h2><p>Measurements, dimensions, formulas, and specifications come from government agencies, official sites, manufacturers, and peer-reviewed papers. Secondary sources are labeled. Each card shows the values used and links to the original.</p></article>'
-          '<article><h2>Teaching assumptions</h2><p>Idealized shapes, profiles, and fields are listed under “We assume” in each problem. They are teaching models, not observations or engineering advice.</p></article>'
+          '<article><h2>Teaching assumptions</h2><p>Simplifications are listed under “Assumptions” in each problem, and invented numbers are labeled as invented. They are teaching models, not observations or engineering advice.</p></article>'
           '<article><h2>Exact mathematics</h2><p>An answer can be exact for the model while the model is only an approximation of the real thing. Every checked answer is re-derived independently in SymPy.</p></article></div>'
           f'<p>Source pages were consulted on {ACCESSED} (December 2026). Published values are snapshots; no live data are used.</p>'
           '<div class="conversion-note"><h2>Shared conversions</h2><p>1 Å = 10⁻¹⁰ m, so 1 Å³ = 10⁻²⁴ cm³ · 1 mmol = 10⁻³ mol · Avogadro constant 6.02214076 × 10²³ mol⁻¹ · 1 km³ = 10¹² L · 1 ha = 10,000 m²</p>'
@@ -376,7 +312,7 @@ def sources_page():
     h += "".join(source_card(k) for k in sorted(SOURCES, key=lambda k: SOURCES[k]["title"].lower()))
     h += image_credits_html()
     h += ('<section class="source-card"><h2>How the tools work</h2><p>The answer checker evaluates expressions numerically in the browser (no network requests): equivalent forms such as 3/2 and 1.5 pass, '
-          'decimals are checked to two decimal places unless a part names another precision, and vector components are checked one by one. Hints are written by hand, not generated. Progress is stored only in this browser’s local storage.</p></section></main>')
+          'decimals are checked to two places unless a box names another precision, and a matrix or a list of boxes is checked as a whole. Progress is stored only in this browser’s local storage.</p></section></main>')
     return h + FOOT
 
 ACK_WRITING = [
@@ -403,7 +339,6 @@ def ack_page():
           f'<section class="source-card"><h2>Data</h2><p>Every published value is credited on its problem and on the <a href="sources.html">Data &amp; sources</a> page.</p><ul class="ack-list">{src}</ul></section>'
           '<section class="source-card"><h2>Photographs</h2><p>27 photographs come from Wikimedia Commons under public-domain or Creative Commons licenses. Each is credited under its problem and in the <a href="sources.html#image-credits">image credits</a>. Thank you to the photographers, and to NASA, NOAA, and the other public agencies that release their images freely.</p></section>'
           '<section class="source-card"><h2>Software</h2><ul class="ack-list"><li><a href="https://www.mathjax.org/">MathJax 3</a> <span class="ack-who">· Apache License 2.0</span><br><span class="ack-what">Typesets every formula, from a bundled local copy.</span></li>'
-          '<li><a href="https://github.com/arnog/mathlive">MathLive</a> <span class="ack-who">· Arno Gourdol · MIT License</span><br><span class="ack-what">The visual math editor in each answer box.</span></li>'
           '<li><a href="https://www.naturalearthdata.com/">Natural Earth</a> <span class="ack-who">· Public domain</span><br><span class="ack-what">Land outlines for the home-page map.</span></li>'
           '<li><a href="https://commons.wikimedia.org/">Wikimedia Commons</a> <span class="ack-who">· The Wikimedia Foundation and the individual photographers credited on the sources page</span><br><span class="ack-what">Openly licensed and public-domain photographs.</span></li>'
           '<li><a href="https://www.sympy.org/">Python, SymPy, NumPy, and Matplotlib</a> <span class="ack-who">· Their open-source communities</span><br><span class="ack-what">Independent derivation of every checked answer and every model figure.</span></li>'
@@ -430,7 +365,7 @@ def data_sources_md():
     return "".join(out)
 
 def skill_md():
-    out = ["# Skill coverage\n\nEach week’s skills (from the UCSC catalog description and recent public Math 21 course pages and syllabi) and where every skill is practiced: in a numbered step, or (weeks not yet written in steps) in a checked part (a, b, c) or a whiteboard checklist item.\n"]
+    out = ["# Skill coverage\n\nEach week’s skills (from the UCSC catalog description and recent public Math 21 course pages and syllabi) and where every skill is practiced: problem (p) and step.\n"]
     for w in DATA["weeks"]:
         out.append(f"\n## Week {w['week']}: {w['title']}\n\n| Skill | Practiced in |\n|---|---|\n")
         for i, s in enumerate(w["skills"]):

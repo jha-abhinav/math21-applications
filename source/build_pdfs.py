@@ -15,7 +15,7 @@ PNG = HERE / "figures_png"
 DATA = json.loads((ROOT / "workbook.json").read_text())
 SOURCES = DATA["sources"]
 sys.path.insert(0, str(HERE))
-from build import numeric, fmt, data_name  # noqa: E402
+from build import data_name  # noqa: E402
 
 SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
            "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
@@ -32,13 +32,6 @@ def tex(s):
 
 def items(xs, env="itemize"):
     return f"\\begin{{{env}}}\n" + "".join(f"\\item {tex(x)}\n" for x in xs) + f"\\end{{{env}}}\n"
-
-def answer(q):
-    if q["kind"] == "choice":
-        return tex(q["options"][int(q["expected"])])
-    if q["kind"] == "vector":
-        return r"$\langle$" + ", ".join(fmt(numeric(e)).replace("−", "-") for e in q["expected"]) + r"$\rangle$ " + tex(q["units"])
-    return fmt(numeric(q["expected"])).replace("−", "-") + " " + tex(q["units"])
 
 PRE = r"""\documentclass[10.5pt]{article}
 \usepackage[margin=2cm,top=1.7cm,bottom=2cm]{geometry}
@@ -79,10 +72,8 @@ def blank(q):
         return r"\begin{itemize}[label=$\square$]" + "".join(r"\item " + tex(o) + "\n" for o in q["options"]) + r"\end{itemize}" + "\n"
     if q["kind"] == "matrix":
         return matrix_blank(q)
-    if q["kind"] == "fields":
-        sep = r"\par\medskip " if any("at" in f for f in q["fields"]) else r"\hspace{2em} "  # formulas get a line each
-        return r"\par\smallskip{\raggedright " + sep.join(r"\mbox{" + tex(f["lead"]) + "~" + (r"\underline{\hspace{6cm}}" if "at" in f else BLANK) + "~" + tex(f["units"]) + "}" for f in q["fields"]) + r"\par}" + "\n"
-    return r"\par\smallskip Answer: " + BLANK + "~" + tex(q["units"]) + r"\par" + "\n"
+    sep = r"\par\medskip " if any("at" in f for f in q["fields"]) else r"\hspace{2em} "  # formulas get a line each
+    return r"\par\smallskip{\raggedright " + sep.join(r"\mbox{" + tex(f["lead"]) + "~" + (r"\underline{\hspace{6cm}}" if "at" in f else BLANK) + "~" + tex(f["units"]) + "}" for f in q["fields"]) + r"\par}" + "\n"
 
 def picture(p):
     return (r"\begin{center}\includegraphics[width=0.86\linewidth,height=6.3cm,keepaspectratio]{" + p["figure"]["file"] + ".png" + r"}\\[-2pt]"
@@ -118,38 +109,16 @@ def week_tex(w, solutions):
     t += r"\begin{panel}{The idea this week}" + tex(w["overview"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Skills this week}" + items(w["skills"]) + r"\end{panel}" + "\n"
     t += r"\begin{panel}{Key facts}" + items(w["formulas"]) + r"\end{panel}" + "\n"
-    how = ("Work each step on paper, then check it online at" if any("steps" in p for p in w["problems"]) else
-           "Work on paper first. Check your final answers, hints, and full solutions online at")
-    t += (r"\small " + how + r"\\ "
+    t += (r"\small Work each step on paper, then check it online at\\ "
           r"\url{https://jha-abhinav.github.io/math21-applications/week-" + f"{n:02d}" + r".html}.\normalsize" + "\n")
     for i, p in enumerate(w["problems"], 1):
         t += r"\newpage" + "\n" + r"{\sffamily\small\color{teal} PROBLEM " + f"{i:02d}" + " · " + tex(p["region"]).upper() + " · " + tex(p["place"]) + r"}\par"
         t += r"{\Large\color{ink} " + tex(p["title"]) + r"}\par" + "\n" + tex(p["context"]) + "\n\n"
-        if "steps" in p:
-            t += steps_tex(p, solutions)
-            continue
-        ms = p["modelSpec"]
-        t += (r"\begin{panel}{Building the model}\textbf{From the real world}" + items(ms["data"]) + r"\textbf{We assume}" + items(ms["assume"])
-              + r"\textbf{So the model is}" + items(ms["model"]) + r"{\footnotesize Sources: " + tex("; ".join(SOURCES[k]["title"] for k in p["sources"])) + r"}\end{panel}" + "\n")
-        t += picture(p)
-        t += r"\textbf{First, on paper.}" + items(p["work"], "enumerate")
-        for q in p["questions"]:
-            t += r"\par\smallskip\textbf{(" + q["label"] + r")} " + tex(q["prompt"]) + "\n"
-            if q["kind"] == "choice":
-                t += r"\begin{enumerate}[label=(\roman*)]" + "".join(r"\item " + tex(o) + "\n" for o in q["options"]) + r"\end{enumerate}" + "\n"
-            if solutions:
-                t += r"\par\hfill{\color{accent}\textbf{Answer:} " + answer(q) + r"}" + "\n"
-            else:
-                t += r"\par\vspace{2.2cm}\hfill Answer: \rule{4.5cm}{0.4pt}~" + tex(q["units"]) + "\n"
-        t += r"\par\medskip\textbf{Think it through.} " + tex(p["reflection"]) + "\n"
-        if solutions:
-            t += (r"\begin{solbox}" + items(p["solution"], "enumerate") + r"\textbf{Discussion.} " + tex(p["discussionSolution"]) + r"\end{solbox}" + "\n")
-        else:
-            t += r"\par\vspace{2cm}" + "\n"
-    if not solutions and any("steps" in p for p in w["problems"]):
+        t += steps_tex(p, solutions)
+    if not solutions:
         t += r"\newpage{\Large\color{ink} Pictures to compare with}\par\small Turn here only after the step named with each picture.\normalsize" + "\n"
         for i, p in enumerate(w["problems"], 1):
-            for j, s in enumerate(p.get("steps", []), 1):
+            for j, s in enumerate(p["steps"], 1):
                 if s["picture"]:
                     t += r"\par\medskip\needspace{8.5cm}\textbf{Problem " + str(i) + ", after Step " + str(j) + "}" + picture(p)
     t += r"\newpage{\Large\color{ink} Where the numbers come from}\par\small" + "\n"

@@ -29,7 +29,6 @@ P(
  region="Asia", place="Cauvery delta, Tamil Nadu, India", lat=10.79, lon=79.14,
  views=("In the field", "In the matrix"),
  context="An agronomist works from a nutrient requirement to a blend: so much nitrogen (N), phosphate (P₂O₅), and potash (K₂O) per hectare, supplied by the products a shop sells. Each bag states its *grade*, the percentages of these three nutrients, in that order. For rice in the Cauvery delta, which blends of four products supply exactly what Tamil Nadu Agricultural University recommends?",
- model="The recommendation and the four grades are published; treating the grades as exact percentages and ignoring losses in the field are modeling choices.",
  sources=["tnau_rice", "vt_grades", "mcf_102626"],
  modelSpec={
   "data": [
@@ -110,7 +109,6 @@ P(
  region="Global", place="ICAO Carbon Emissions Calculator", lat=None, lon=None,
  views=("In the reaction", "In the matrix"),
  context="An *emission factor* gives the mass of CO₂ released for each kilogram of fuel burned. The International Civil Aviation Organization (ICAO) uses a single one in its emissions calculator for flights. A chemist can predict such a number from the reaction itself, starting from a balanced equation. How close does the prediction come?",
- model="ICAO’s constant and the atomic weights are published; treating jet fuel as pure dodecane, C₁₂H₂₆, burned completely is the model.",
  sources=["icao_v3", "ciaaw"],
  modelSpec={
   "data": [
@@ -189,7 +187,6 @@ P(
  region="Africa", place="Nile basin, South Sudan and Sudan", lat=15.6, lon=32.5,
  views=("On the river", "In the matrix"),
  context="A hydrologist reads a river through its *water budget*, which sets inflow against outflow. In this record of the Nile, two entries are missing. The Sobat is *ungauged*: no gauge in the record measures it. Evaporation from the Sudd, a vast swamp in South Sudan, is not measured directly either. What can the gauges still tell us about these two flows?",
- model="The mean annual flows are published by the FAO; treating them as exact and lumping all losses into two unknowns are modeling choices.",
  sources=["fao_nile"],
  modelSpec={
   "data": [

@@ -639,18 +639,14 @@ def matches(q, dv):
     """Does an independently derived value agree with the stored answer, as the site would read it?"""
     if q["kind"] == "choice":
         return str(dv) == str(q["expected"])
-    if q["kind"] == "vector":
-        return all(same(a_, b_) for a_, b_ in zip(dv, q["expected"], strict=True))
     if q["kind"] == "matrix":
         want = q["expected"]
         return dv.shape == (len(want), len(want[0])) and all(same(dv[i, j], want[i][j]) for i in range(dv.rows) for j in range(dv.cols))
-    if q["kind"] == "fields":
-        for a_, f_ in zip(dv, q["fields"], strict=True):
-            for point in f_.get("at", [{}]):  # a formula is compared at each of its sample points
-                if not same(sympify(a_).subs({v: point[v.name] for v in sympify(a_).free_symbols}), f_["expected"], point):
-                    return False
-        return True
-    return same(dv, q["expected"])
+    for a_, f_ in zip(dv, q["fields"], strict=True):
+        for point in f_.get("at", [{}]):  # a formula is compared at each of its sample points
+            if not same(sympify(a_).subs({v: point[v.name] for v in sympify(a_).free_symbols}), f_["expected"], point):
+                return False
+    return True
 
 def main():
     seen = set()
