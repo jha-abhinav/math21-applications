@@ -60,10 +60,10 @@ Each week’s skills (from the UCSC catalog description and recent public Math 2
 
 | Skill | Practiced in |
 |---|---|
-| Check whether a vector is an eigenvector, and find eigenvalues from the characteristic equation $\det(A-\lambda I)=0$ | p2 (a), p3 (a); p1 checklist |
-| Find a basis for each eigenspace as the null space of $A-\lambda I$ | p1 (b), p3 (b) |
-| Interpret eigenvalues and eigenvectors in applications: modes of vibration, long-run growth rates, and principal directions | p1 (a)(c), p2 (b)(c), p3 (c) |
-| Use the special properties of triangular and symmetric matrices, and estimate a dominant eigenvalue by repeated multiplication | p3 (b); p2 checklist (power method) |
+| Test whether a vector is an eigenvector, and find its eigenvalue | p1 step 2; p2 step 2; p3 steps 1 and 2 |
+| Find eigenvalues from the characteristic equation, and eigenvectors by solving $(A-\lambda I)\mathbf v=\mathbf 0$ | p1 steps 2 and 3; p3 step 3 |
+| Say what eigenvalues and eigenvectors mean in a vibrating, a growing, and an optical system | p1 step 4; p2 steps 3 to 5; p3 step 4 |
+| Use the special properties of symmetric matrices, and the dominance of the largest eigenvalue | p2 step 4; p3 steps 3 and 5 |
 
 ## Week 9: Web pages, sunflowers, and lakes
 

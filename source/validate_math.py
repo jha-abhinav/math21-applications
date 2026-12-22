@@ -370,22 +370,22 @@ Aco2 = Mm.inv()*Kc
 evs = sorted([simplify(e) for e in Aco2.eigenvals()], key=lambda e: N(e.subs({kk: 1, mo: 16, mc_: 12})))
 assert simplify(evs[0]) == 0
 ratio = sqrt(evs[2]/evs[1]).subs({mo: MO, mc_: MC})
-D["w08-p1-a"] = ratio
+known["w08-p1-a"] = ratio
 cvar = symbols("cvar")
 vec = Matrix([1, cvar, 1])
-D["w08-p1-b"] = solve((Aco2*vec - evs[2]*vec)[0], cvar)[0].subs({mo: MO, mc_: MC})
-D["w08-p1-c"] = 1333*ratio
+known["w08-p1-b"] = solve((Aco2*vec - evs[2]*vec)[0], cvar)[0].subs({mo: MO, mc_: MC})
+known["w08-p1-c"] = 1333*ratio
 At = Matrix([[0, 0, 0, Q(4665, 1000), Q(61896, 1000)], [Q(675, 1000), Q(703, 1000), 0, 0, 0], [0, Q(47, 1000), Q(657, 1000), 0, 0],
              [0, 0, Q(19, 1000), Q(682, 1000), 0], [0, 0, 0, Q(61, 1000), Q(8091, 10000)]])
 wst = Matrix([Q(2385, 10000), Q(6478, 10000), Q(1033, 10000), Q(73, 10000), Q(31, 10000)])
-D["w08-p2-a"] = (At*wst)[1]/wst[1]
+known["w08-p2-a"] = (At*wst)[1]/wst[1]
 lam_ = symbols("lam_")
 cp = At.charpoly(lam_).as_expr()
 real_roots = [rt for rt in Poly(cp, lam_).nroots(n=30) if abs(im(rt)) < 1e-25]
 lamv = max(real_roots)
 assert abs(lamv - 0.95158) < 1e-5
-D["w08-p2-b"] = 100*(1 - lamv)
-D["w08-p2-c"] = log(Q(1, 2))/log(lamv)
+known["w08-p2-b"] = 100*(1 - lamv)
+known["w08-p2-c"] = log(Q(1, 2))/log(lamv)
 vdom = (At - lamv*eye(5))[:4, :].nullspace(simplify=False)[0] if False else None
 import numpy as np
 ev_, evec_ = np.linalg.eig(np.array(At.evalf(), dtype=float))
@@ -393,13 +393,34 @@ k_ = int(np.argmax(ev_.real)); vd = np.abs(evec_[:, k_].real); vd = vd/vd.sum()
 assert max(abs(vd - np.array([0.2385, 0.6478, 0.1033, 0.0073, 0.0031]))) < 2e-4  # Table 3 of Crowder et al.
 Ecal = Matrix([[Q(23434, 10000), Q(-2342, 10000)], [Q(-2342, 10000), Q(26138, 10000)]])
 ecs = sorted(Ecal.eigenvals().keys(), key=lambda e: N(e))
-D["w08-p3-a"] = ecs[1]
+known["w08-p3-a"] = ecs[1]
 v2 = (Ecal - ecs[0]*eye(2)).nullspace()[0]
 ang = atan2(v2[1], v2[0]) / deg
-D["w08-p3-b"] = ang if N(ang) >= 0 else ang + 180
-D["w08-p3-c"] = v2[0]**2 / v2.dot(v2)  # share of x-polarized light along the optic axis
+known["w08-p3-b"] = ang if N(ang) >= 0 else ang + 180
+known["w08-p3-c"] = v2[0]**2 / v2.dot(v2)  # share of x-polarized light along the optic axis
 assert abs(N(sqrt(ecs[1])) - 1.658) < 0.001 and abs(N(sqrt(ecs[0])) - 1.486) < 0.001
-assert abs(N(sqrt(ecs[1]) - sqrt(ecs[0])) - 0.172) < 0.0005 and abs(N(D["w08-p3-c"]) - 0.75) < 0.0005
+assert abs(N(sqrt(ecs[1]) - sqrt(ecs[0])) - 0.172) < 0.0005 and abs(N(known["w08-p3-c"]) - 0.75) < 0.0005
+# -- steps, week 8
+D["w08-p1-s1"] = Matrix([[1, -1, 0], [-1, 2, -1], [0, -1, 1]])
+um = {kk: 1, mo: MO, mc_: MC}
+assert Kc*Matrix([1, 0, -1]) == kk*Matrix([1, 0, -1]) and Kc*Matrix([1, 1, 1]) == zeros(3, 1)
+D["w08-p1-s2a"] = [evs[1].subs(um)]; D["w08-p1-s2b"] = 1
+D["w08-p1-s3"] = [known["w08-p1-b"], evs[2].subs(um)]
+D["w08-p1-s4"] = [known["w08-p1-a"], known["w08-p1-c"]]; assert 0.075 < N(1 - 2349/known["w08-p1-c"]) < 0.085
+D["w08-p2-s1"] = 2; assert At[2, 1] == Q(47, 1000) and abs(1 - At[1, 1] - At[2, 1] - Q(1, 4)) < Q(1, 1000)
+lw = known["w08-p2-a"]; D["w08-p2-s2"] = [(At*wst)[1], lw]
+D["w08-p2-s3"] = [100*(1 - lw), log(Q(1, 2))/log(lw)]; assert abs(lw - lamv) < 1e-4
+sizes = sorted(abs(ev_))[::-1]; assert np_ok([0.952, 0.746], sizes[:2], 5e-4)
+D["w08-p2-s4a"] = [(Q(746, 1000)/Q(952, 1000))**20]; D["w08-p2-s4b"] = 2
+adults = np.linalg.matrix_power(np.array(At.evalf(), dtype=float), 20) @ np.array([0, 0, 0, 0, 1000.])
+assert max(abs(adults/adults.sum() - np.array([0.2385, 0.6478, 0.1033, 0.0073, 0.0031]))) < 0.005  # 1000 adults, 20 years later
+D["w08-p2-s5"] = [Q(1036, 1000), log(2)/log(Q(1036, 1000))]
+D["w08-p3-s1"] = [Ecal.trace(), Ecal.det()]
+D["w08-p3-s2"] = [ecs[1], ecs[0], sqrt(ecs[1]), sqrt(ecs[0])]
+D["w08-p3-s3a"] = [known["w08-p3-b"]]; D["w08-p3-s3b"] = 1
+D["w08-p3-s4"] = [known["w08-p3-c"]]
+D["w08-p3-s5"] = 2
+# -- end steps
 
 # ---------------------------------------------------------------- Week 9
 dd = Q(85, 100)

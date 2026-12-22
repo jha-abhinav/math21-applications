@@ -17,7 +17,7 @@ def text(step):
     return step['scene'] + ' ' + step['algebra']
 def words(text):
     return len(re.sub(r'\$[^$]*\$', 'x', text).split())
-WORDS = {w: float(n) for n, w in enumerate('one two three four five six seven eight nine ten'.split(), 1)}
+WORDS = {w: float(n) for n, w in enumerate('one two three four five six seven eight nine ten'.split(), 1)} | {'half': 0.5}
 def numbers(text):
     return {n for w, n in WORDS.items() if re.search(rf'\b{w}\b', text, re.I)} | {float(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', re.sub(r'(?<=\d)(\{,\}|,)(?=\d{3})', '', text))}
 def unshown(p, s, alone=False):

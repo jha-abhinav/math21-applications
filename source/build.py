@@ -164,7 +164,7 @@ STEP_ANSWER_HELP = ('<details class="answer-help"><summary>Entering answers</sum
     '<li>In a matrix, write 0 for a missing term. A row that stands for an equation may be multiplied by any nonzero number.</li></ul>'
     '<p>Your answers stay in this browser.</p></details>')
 
-PRECISION = {3: "to three decimal places", 2: "to two decimal places", 1: "to one decimal place", 0: "to the nearest whole number", -1: "to the nearest 10", -2: "to the nearest 100"}
+PRECISION = {4: "to four decimal places", 3: "to three decimal places", 2: "to two decimal places", 1: "to one decimal place", 0: "to the nearest whole number", -1: "to the nearest 10", -2: "to the nearest 100"}
 
 def cell_html(label, **attrs):
     extra = "".join(f' {k}="{attr(v)}"' for k, v in attrs.items())
@@ -444,7 +444,7 @@ SKILL_MAP = {
  5: ["p1 steps 1 and 2; p2 steps 1 and 2", "p1 step 3; p2 steps 3 and 4", "p3 steps 2 and 3", "p1 step 4; p3 steps 3 to 5"],
  6: ["p1 step 2; p2 steps 2 and 5; p3 step 2", "p1 steps 2 and 3; p3 steps 2 to 4", "p1 step 4; p3 step 2", "p2 steps 3 to 5"],
  7: ["p1 steps 1 and 2; p3 step 2", "p1 step 2; p2 step 2; p3 step 4", "p2 steps 1 to 3", "p1 steps 3 to 5; p3 steps 2 to 4"],
- 8: ["p2 (a), p3 (a); p1 checklist", "p1 (b), p3 (b)", "p1 (a)(c), p2 (b)(c), p3 (c)", "p3 (b); p2 checklist (power method)"],
+ 8: ["p1 step 2; p2 step 2; p3 steps 1 and 2", "p1 steps 2 and 3; p3 step 3", "p1 step 4; p2 steps 3 to 5; p3 step 4", "p2 step 4; p3 steps 3 and 5"],
  9: ["p2 (b); p2 checklist", "p3 (a)(b)(c)", "p1 (a)(b)", "p1 (c), p2 (a)(c)"],
  10: ["p2 (a)(b)(c)", "p1 (a)(b), p3 (b)(c)", "p1 (a)(b)(c)", "p3 (a)(b)"],
 }

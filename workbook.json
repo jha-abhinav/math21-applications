@@ -6610,18 +6610,18 @@
    "week": 8,
    "title": "Molecules, turtles, and Viking crystals",
    "subtitle": "The Eigen of Innocence",
-   "overview": "An eigenvector of a square matrix $A$ is a nonzero vector that $A$ only stretches: $A\\mathbf v=\\lambda\\mathbf v$, with the stretch factor $\\lambda$ called the eigenvalue. Eigenvectors are the directions in which a complicated linear map only stretches, and in applications they are the natural ‘modes’ of a system. A vibrating carbon dioxide molecule moves in patterns that keep their shape while oscillating, and those patterns are eigenvectors of its spring matrix. A turtle population, projected year by year with a stage matrix, settles into a fixed mix of stages that shrinks or grows by the same factor every year: the dominant eigenvector and eigenvalue. And a calcite crystal splits light into two beams polarized along the eigenvectors of its optical matrix. To find eigenvalues, solve the characteristic equation $\\det(A-\\lambda I)=0$; to find eigenvectors, find the null space of $A-\\lambda I$ for each eigenvalue. Symmetric matrices, like the crystal’s, always have real eigenvalues and perpendicular eigenvectors.",
+   "overview": "Most vectors change direction when a matrix acts on them. An eigenvector does not: the matrix only stretches it, by a factor called the eigenvalue. Finding these directions takes a complicated system apart into simple ones. This week they are the ways a molecule can vibrate, the mix of ages that a turtle population settles into, and the two polarizations into which a crystal splits light.",
    "skills": [
-    "Check whether a vector is an eigenvector, and find eigenvalues from the characteristic equation $\\det(A-\\lambda I)=0$",
-    "Find a basis for each eigenspace as the null space of $A-\\lambda I$",
-    "Interpret eigenvalues and eigenvectors in applications: modes of vibration, long-run growth rates, and principal directions",
-    "Use the special properties of triangular and symmetric matrices, and estimate a dominant eigenvalue by repeated multiplication"
+    "Test whether a vector is an eigenvector, and find its eigenvalue",
+    "Find eigenvalues from the characteristic equation, and eigenvectors by solving $(A-\\lambda I)\\mathbf v=\\mathbf 0$",
+    "Say what eigenvalues and eigenvectors mean in a vibrating, a growing, and an optical system",
+    "Use the special properties of symmetric matrices, and the dominance of the largest eigenvalue"
    ],
    "formulas": [
-    "$A\\mathbf v=\\lambda\\mathbf v$ with $\\mathbf v\\neq\\mathbf 0$; $\\lambda$ is an eigenvalue exactly when $\\det(A-\\lambda I)=0$, and its eigenspace is $\\operatorname{Nul}(A-\\lambda I)$",
-    "For $2\\times2$: $\\lambda^2-(\\operatorname{tr}A)\\lambda+\\det A=0$, so $\\lambda=\\tfrac12\\big(\\operatorname{tr}A\\pm\\sqrt{(\\operatorname{tr}A)^2-4\\det A}\\big)$",
-    "The eigenvalues of a triangular matrix are its diagonal entries; a symmetric matrix has real eigenvalues, and its eigenvectors for different eigenvalues are perpendicular",
-    "Power method: if $A$ has an eigenvalue $\\lambda_1$ strictly larger in size than all the others, then $A^k\\mathbf x$ lines up with its eigenvector for every starting $\\mathbf x$ with a nonzero component along that eigenvector, and $\\|A^{k+1}\\mathbf x\\|/\\|A^k\\mathbf x\\|\\to|\\lambda_1|$"
+    "$A\\mathbf v=\\lambda\\mathbf v$ with $\\mathbf v\\neq\\mathbf 0$; $\\lambda$ is an eigenvalue exactly when $\\det(A-\\lambda I)=0$",
+    "For a $2\\times2$ matrix, $\\lambda^2-(\\operatorname{tr}A)\\lambda+\\det A=0$, where the *trace* $\\operatorname{tr}A$ is the sum of the diagonal entries",
+    "If $\\mathbf x=c_1\\mathbf v_1+\\dots+c_n\\mathbf v_n$ with eigenvectors $\\mathbf v_i$, then $A^t\\mathbf x=c_1\\lambda_1^t\\mathbf v_1+\\dots+c_n\\lambda_n^t\\mathbf v_n$",
+    "A symmetric matrix has real eigenvalues, and its eigenvectors for different eigenvalues are perpendicular"
    ],
    "theory": [
     [
@@ -6651,86 +6651,87 @@
      "place": "Carbon dioxide molecule (NIST data)",
      "lat": null,
      "lon": null,
-     "context": "Carbon dioxide absorbs infrared light at the frequencies at which its molecules naturally vibrate. Measured by spectroscopy, a CO₂ molecule stretches symmetrically at 1333 cm⁻¹ and antisymmetrically at 2349 cm⁻¹ (it also bends, at 667 cm⁻¹). A simple model treats the molecule as three masses in a line, oxygen–carbon–oxygen, joined by two identical springs. Newton’s law then becomes a matrix equation, and the molecule’s natural patterns of motion, its normal modes, are eigenvectors: each keeps its shape while it oscillates. What frequency ratio does the model predict, how does the carbon atom move in the antisymmetric mode, and how close does the model come to the measured frequency?",
+     "views": [
+      "In the molecule",
+      "In the matrix"
+     ],
+     "context": "Carbon dioxide warms the planet because it absorbs infrared light, and it absorbs at the frequencies at which its atoms vibrate. A chemist describes the motion by *normal modes*: patterns in which every atom moves at the same frequency, so the pattern keeps its shape. Which patterns does carbon dioxide have, and can a model of balls and springs predict their frequencies?",
+     "modelSpec": {
+      "data": [
+       "Atomic weights: carbon $m_C=12.011$, oxygen $m_O=15.999$",
+       "Measured stretching vibrations: symmetric at 1333 cm⁻¹, antisymmetric at 2349 cm⁻¹",
+       "Spectroscopists state a frequency in cm⁻¹, the number of waves of light per centimeter."
+      ],
+      "assume": [
+       "The atoms O, C, O are balls on a line, joined by two equal springs of stiffness $k$. Bending is left out.",
+       "$x_1,x_2,x_3$ are their displacements along the line. In calculations, measure so that $k=1$."
+      ]
+     },
+     "steps": [
+      {
+       "title": "The springs make a matrix",
+       "scene": "A stretched spring pulls its two ends together. The first oxygen feels one spring, the carbon feels two.",
+       "algebra": "The pull back on the first oxygen is $k(x_1-x_2)$, and on the carbon it is $k(x_2-x_1)+k(x_2-x_3)$. Collect the coefficients of the three pulls in a matrix $K$.",
+       "worked": [
+        "$K=\\begin{bmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{bmatrix}$. It is symmetric, because a spring pulls equally hard on both ends."
+       ],
+       "picture": false,
+       "space": 2.0,
+       "id": "w08-p1-s1",
+       "checks": [
+        "w08-p1-s1"
+       ]
+      },
+      {
+       "title": "A mode is an eigenvector",
+       "scene": "In a mode, the pull on each atom is proportional to its own mass and displacement, so all atoms swing in step.",
+       "algebra": "In symbols, $K\\mathbf v=\\lambda M\\mathbf v$, where $M$ has the masses on its diagonal. So $\\mathbf v$ is an *eigenvector* of $M^{-1}K$, and its *eigenvalue* $\\lambda$ is the square of the frequency.",
+       "worked": [
+        "$K(1,0,-1)=(1,0,-1)$, so $1=\\lambda_2 m_O$ and $\\lambda_2=1/15.999\\approx0.0625$. The oxygens move apart and together while the carbon rests: the symmetric stretch. The pattern $(1,1,1)$ is no vibration at all. The molecule just drifts."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w08-p1-s2",
+       "checks": [
+        "w08-p1-s2a",
+        "w08-p1-s2b"
+       ]
+      },
+      {
+       "title": "The carbon balances the oxygens",
+       "scene": "In the antisymmetric stretch, both oxygens move one way and the carbon moves the other. No outside force acts, so the center of mass stays put.",
+       "algebra": "So the pattern is $(1,c,1)$ with $m_O+m_Cc+m_O=0$. The first row of $K\\mathbf v=\\lambda M\\mathbf v$ then gives $1-c=\\lambda m_O$.",
+       "worked": [
+        "$c=-31.998/12.011\\approx-2.66$, so the carbon moves 2.66 times as far as each oxygen, in the opposite direction. Then $\\lambda_3=(1+2.664)/15.999\\approx0.229$."
+       ],
+       "picture": true,
+       "space": 2.6,
+       "id": "w08-p1-s3",
+       "checks": [
+        "w08-p1-s3"
+       ]
+      },
+      {
+       "title": "Compare with the spectrum",
+       "scene": "The stiffness $k$ of the bond is hard to know. A ratio of two frequencies avoids it, and a spectrometer measures that ratio.",
+       "algebra": "Frequencies are square roots of eigenvalues, and $k$ multiplies every eigenvalue. So the ratio is $\\sqrt{\\lambda_3/\\lambda_2}$, whatever $k$ is.",
+       "worked": [
+        "The ratio is $\\sqrt{3.664}\\approx1.914$, so the model predicts $1333(1.914)\\approx2552$ cm⁻¹. The measured value is 2349, about 8% lower. The patterns are right, but two separate springs are too simple: in the real molecule, stretching one bond changes the other."
+       ],
+       "picture": false,
+       "space": 2.4,
+       "id": "w08-p1-s4",
+       "checks": [
+        "w08-p1-s4"
+       ]
+      }
+     ],
+     "closing": "The eigenvectors gave the patterns, and the eigenvalues their frequencies. The antisymmetric stretch absorbs infrared light strongly. The symmetric one absorbs none, because its motion keeps the molecule’s charges balanced.",
      "model": "The vibrational frequencies and atomic weights are published; masses on springs moving along a line are the model.",
      "sources": [
       "cccbdb_co2",
       "ciaaw"
      ],
-     "modelSpec": {
-      "data": [
-       "CO₂ fundamentals (NIST CCCBDB): symmetric stretch 1333 cm⁻¹; antisymmetric stretch 2349 cm⁻¹; bend 667 cm⁻¹",
-       "Atomic weights: C 12.011, O 15.999"
-      ],
-      "assume": [
-       "Atoms are point masses that move only along the molecule’s axis, joined by two identical springs of stiffness $k$; bending is ignored.",
-       "Small vibrations obey Hooke’s law, so the equations are linear."
-      ],
-      "model": [
-       "Displacements $\\mathbf x=(x_1,x_2,x_3)$ of O, C, O along the axis; $M\\ddot{\\mathbf x}=-K\\mathbf x$ with $M=\\operatorname{diag}(m_O,m_C,m_O)$ and $K=k\\begin{bmatrix}1&-1&0\\\\-1&2&-1\\\\0&-1&1\\end{bmatrix}$",
-       "A normal mode $\\mathbf x(t)=\\mathbf v\\cos\\omega t$ requires $M^{-1}K\\mathbf v=\\omega^2\\mathbf v$: $\\mathbf v$ is an eigenvector of $A=M^{-1}K$ and $\\omega^2$ its eigenvalue",
-       "A frequency in cm⁻¹ is proportional to $\\omega$"
-      ]
-     },
-     "work": [
-      "Write $A=M^{-1}K$ and check that $(1,1,1)$ is an eigenvector. What is its eigenvalue, and what motion is it?",
-      "Check that $(1,0,-1)$ is an eigenvector and find its eigenvalue. Describe the motion: which atom stays still?",
-      "Before (b): in the antisymmetric mode the two oxygens move together; predict the direction and size of the carbon’s motion from the fact that the center of mass stays put.",
-      "Find the third eigenvalue from the trace of $A$, which equals the sum of the eigenvalues."
-     ],
-     "questions": [
-      {
-       "prompt": "The model’s eigenvalues are $0$, $k/m_O$, and $k(1/m_O+2/m_C)$. Find the predicted ratio of the antisymmetric to the symmetric stretching frequency, $\\sqrt{\\lambda_3/\\lambda_2}$.",
-       "expected": "sqrt(1+2*15.999/12.011)",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "$\\lambda_3/\\lambda_2=\\dfrac{k(1/m_O+2/m_C)}{k/m_O}=1+\\dfrac{2m_O}{m_C}$; the spring constant cancels.",
-        "Frequencies are proportional to $\\omega=\\sqrt\\lambda$. Compare with the measured ratio $2349/1333$."
-       ],
-       "id": "w08-p1-a",
-       "label": "a"
-      },
-      {
-       "prompt": "An eigenvector of the antisymmetric mode is $(1,\\,c,\\,1)$. Find $c$, the carbon’s displacement for each unit displacement of the oxygens.",
-       "expected": "-2*15.999/12.011",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "The center of mass does not move: $m_O(1)+m_Cc+m_O(1)=0$.",
-        "Check by computing $A(1,c,1)$ and comparing it with $\\lambda_3(1,c,1)$."
-       ],
-       "id": "w08-p1-b",
-       "label": "b"
-      },
-      {
-       "prompt": "Use the measured symmetric stretch, 1333 cm⁻¹, and the model’s ratio to predict the antisymmetric stretch, in cm⁻¹.",
-       "expected": "1333*sqrt(1+2*15.999/12.011)",
-       "units": "cm⁻¹",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Multiply 1333 by your answer to (a).",
-        "Compare with the measured 2349 cm⁻¹."
-       ],
-       "decimals": 0,
-       "id": "w08-p1-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Translation: each row of $K$ sums to 0, so $K(1,1,1)=\\mathbf 0$ and $A(1,1,1)=\\mathbf 0$: eigenvalue 0, the whole molecule sliding without stretching either spring.",
-      "Symmetric stretch: $K(1,0,-1)=k(1-0,\\,-1+0+1,\\,0-0-1)=k(1,0,-1)$, and $M^{-1}$ divides the two nonzero entries, which sit at the oxygens, by $m_O$: $A(1,0,-1)=\\tfrac{k}{m_O}(1,0,-1)$, eigenvalue $k/m_O$. The carbon stays still while the oxygens move apart and together.",
-      "Antisymmetric stretch: the diagonal entries of $A=M^{-1}K$ are $k/m_O$, $2k/m_C$, $k/m_O$, and the trace of a matrix equals the sum of its eigenvalues, so $k(2/m_O+2/m_C)=0+k/m_O+\\lambda_3$ and $\\lambda_3=k(1/m_O+2/m_C)$.",
-      "Ratio (a): $\\sqrt{1+2m_O/m_C}=\\sqrt{1+31.998/12.011}=\\sqrt{3.6641}\\approx1.914$.",
-      "Carbon (b): $c=-2m_O/m_C\\approx-2.664$. The carbon moves opposite to the oxygens and 2.66 times as far, keeping the center of mass fixed. Check: the first entry of $A(1,c,1)$ is $\\tfrac{k}{m_O}(1-c)=\\tfrac{k}{m_O}(1+2m_O/m_C)=\\lambda_3\\cdot1$.",
-      "Prediction (c): $1333\\times1.914\\approx2552$ cm⁻¹, against the measured 2349 cm⁻¹, 8.6% too high. The measured ratio is $2349/1333\\approx1.762$.",
-      "Reality check: the model gets the shape of the modes and their order right, and the size of the gap roughly right, but not the exact ratio. Real bonds are not simple springs, and the two C–O bonds also push on each other; two independent springs cannot capture either effect."
-     ],
-     "reflection": "Why must the eigenvectors of $A=M^{-1}K$ for different eigenvalues be ‘perpendicular’ in the sense $\\mathbf v_i^TM\\mathbf v_j=0$ rather than ordinary perpendicular? Check it for $(1,0,-1)$ and $(1,c,1)$.",
-     "discussionSolution": "Because $A$ itself is not symmetric, but $K$ and $M$ are. Eigenvectors of $A$ satisfy $K\\mathbf v=\\lambda M\\mathbf v$. Then $\\mathbf v_i^TK\\mathbf v_j=\\lambda_j\\,\\mathbf v_i^TM\\mathbf v_j$, and, using $K^T=K$ and $M^T=M$, also $\\mathbf v_i^TK\\mathbf v_j=(K\\mathbf v_i)^T\\mathbf v_j=\\lambda_i\\,\\mathbf v_i^TM\\mathbf v_j$. Subtracting gives $(\\lambda_i-\\lambda_j)\\mathbf v_i^TM\\mathbf v_j=0$, so $\\mathbf v_i^TM\\mathbf v_j=0$ when $\\lambda_i\\neq\\lambda_j$. Check: $(1,0,-1)^TM(1,c,1)=m_O+0-m_O=0$. With the masses weighted in, the modes are independent motions that do not exchange energy.",
      "figure": {
       "file": "w08-p1",
       "alt": "The three normal modes of the model CO2 molecule drawn as arrows on three dots, oxygen, carbon, oxygen: translation with three equal arrows; the symmetric stretch with the oxygens moving apart and the carbon still; and the antisymmetric stretch with both oxygens moving one way and the carbon moving the other way by a larger amount. The measured frequencies 1333 and 2349 per centimeter label the two stretches.",
@@ -6745,7 +6746,143 @@
       "page": "https://commons.wikimedia.org/wiki/File:Carbon_dioxide_3D_ball.png"
      },
      "extension": false,
-     "id": "w08-p1"
+     "id": "w08-p1",
+     "questions": [
+      {
+       "prompt": "Enter $K$, with $k=1$.",
+       "expected": [
+        [
+         "1",
+         "-1",
+         "0"
+        ],
+        [
+         "-1",
+         "2",
+         "-1"
+        ],
+        [
+         "0",
+         "-1",
+         "1"
+        ]
+       ],
+       "units": "",
+       "kind": "matrix",
+       "tolerance": 1e-05,
+       "hints": [
+        "The third atom is the mirror image of the first."
+       ],
+       "cols": [
+        "$x_1$",
+        "$x_2$",
+        "$x_3$"
+       ],
+       "rows": [
+        "O",
+        "C",
+        "O"
+       ],
+       "bar": null,
+       "compare": "entries",
+       "note": "",
+       "id": "w08-p1-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Multiply $K$ from Step 1 by the pattern $(1,0,-1)$, and use $m_O$ in the [[data]] to find its eigenvalue.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "$K(1,0,-1)=(1,0,-1)$, and this must equal $\\lambda M(1,0,-1)$."
+       ],
+       "fields": [
+        {
+         "name": "λ₂",
+         "lead": "$\\lambda_2=$",
+         "expected": "1/15.999",
+         "units": "",
+         "decimals": 4
+        }
+       ],
+       "id": "w08-p1-s2a",
+       "label": "a"
+      },
+      {
+       "prompt": "The pattern $(1,1,1)$ has eigenvalue 0. Why?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "Compute $K(1,1,1)$, and picture the motion."
+       ],
+       "options": [
+        "The carbon atom does not move",
+        "All atoms move together, so no spring is stretched and nothing pulls back",
+        "Its entries are all positive",
+        "The three masses add up to 0"
+       ],
+       "id": "w08-p1-s2b",
+       "label": "b"
+      },
+      {
+       "prompt": "Use the masses in the [[data]] to find $c$ and the eigenvalue.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "$c=-2m_O/m_C$. The carbon moves farther, because it is lighter than the two oxygens together."
+       ],
+       "fields": [
+        {
+         "name": "c",
+         "lead": "$c=$",
+         "expected": "-2*15.999/12.011",
+         "units": ""
+        },
+        {
+         "name": "λ₃",
+         "lead": "$\\lambda_3=$",
+         "expected": "(1+2*15.999/12.011)/15.999",
+         "units": "",
+         "decimals": 3
+        }
+       ],
+       "id": "w08-p1-s3",
+       "label": ""
+      },
+      {
+       "prompt": "Use $\\lambda_2$ and $\\lambda_3$ from Step 2 and Step 3, and the symmetric frequency in the [[data]], to predict the antisymmetric one.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The ratio is $\\sqrt{1+2m_O/m_C}$."
+       ],
+       "fields": [
+        {
+         "name": "the ratio",
+         "lead": "Ratio:",
+         "expected": "sqrt(1+2*15.999/12.011)",
+         "units": ""
+        },
+        {
+         "name": "the frequency",
+         "lead": "Frequency:",
+         "expected": "1333*sqrt(1+2*15.999/12.011)",
+         "units": "cm⁻¹",
+         "decimals": 0
+        }
+       ],
+       "id": "w08-p1-s4",
+       "label": ""
+      }
+     ]
     },
     {
      "title": "Can loggerhead sea turtles recover?",
@@ -6753,81 +6890,100 @@
      "place": "Atlantic loggerhead turtles, southeastern United States",
      "lat": 31.0,
      "lon": -80.5,
-     "context": "Loggerhead sea turtles live for decades, and the large juveniles and subadults at sea are often caught in shrimp trawls. In 1994, Larry Crowder and colleagues modeled the southeastern U.S. population with five life stages, from eggs and hatchlings to breeding adults. Their matrix says how many turtles in each stage survive, grow into the next stage, or reproduce each year. Multiplying by the matrix moves the population one year forward. After many years the population settles into a fixed mix of stages that changes by the same factor every year: an eigenvector and its eigenvalue. Is the published stage mix an eigenvector, is the population shrinking or growing, and how fast?",
+     "views": [
+      "At sea",
+      "In the matrix"
+     ],
+     "context": "Loggerhead turtles take decades to grow up, and in the 1990s many of the larger ones drowned in shrimp nets off the southeastern United States. In 1994 the ecologist Larry Crowder and his colleagues sorted the population into stages of life and measured how turtles pass from one stage to the next. Where was the population heading, and what would save it?",
+     "modelSpec": {
+      "data": [
+       "Stages: eggs and hatchlings, small juveniles, large juveniles, subadults, adults. Only females are counted.",
+       "Yearly matrix: $A=\\begin{bmatrix}0&0&0&4.665&61.896\\\\0.675&0.703&0&0&0\\\\0&0.047&0.657&0&0\\\\0&0&0.019&0.682&0\\\\0&0&0&0.061&0.8091\\end{bmatrix}$",
+       "Stable mix of stages: $\\mathbf w=(0.2385,\\,0.6478,\\,0.1033,\\,0.0073,\\,0.0031)$",
+       "With devices that let turtles escape from nets in season, the study predicts growth of 3.6% per year"
+      ],
+      "assume": [
+       "The matrix is the same every year."
+      ]
+     },
+     "steps": [
+      {
+       "title": "Each column tells one stage’s year",
+       "scene": "In a year, a turtle dies, stays in its stage, moves up to the next one, or, if it is old enough, lays eggs.",
+       "algebra": "Column $j$ says where the turtles of stage $j$ are a year later. If $\\mathbf n$ lists this year’s numbers, then $A\\mathbf n$ lists next year’s.",
+       "worked": [
+        "Column 2 is where small juveniles start, and row 3 is where they arrive. The 0.703 above it is the chance to survive but stay small. The rest, 25%, die."
+       ],
+       "picture": false,
+       "space": 1.4,
+       "id": "w08-p2-s1",
+       "checks": [
+        "w08-p2-s1"
+       ]
+      },
+      {
+       "title": "The stable mix is an eigenvector",
+       "scene": "After many years, the shares of the five stages stop changing. The total may still rise or fall, but every stage rises or falls by the same factor.",
+       "algebra": "This says that $A\\mathbf w=\\lambda\\mathbf w$. To find $\\lambda$, compare any entry of $A\\mathbf w$ with the same entry of $\\mathbf w$.",
+       "worked": [
+        "The entry is 0.6164, and $\\lambda\\approx0.6164/0.6478\\approx0.952$. The other four entries give nearly the same factor. They are not identical, because the published shares are rounded."
+       ],
+       "picture": false,
+       "space": 2.4,
+       "id": "w08-p2-s2",
+       "checks": [
+        "w08-p2-s2"
+       ]
+      },
+      {
+       "title": "What the eigenvalue predicts",
+       "scene": "A conservation biologist wants to know how much time is left.",
+       "algebra": "Once the mix is stable, each year multiplies the population by $\\lambda$, so after $t$ years it is multiplied by $\\lambda^t$.",
+       "worked": [
+        "$100(1-0.952)\\approx4.8\\%$ per year, close to the 4.96% in the study. Then $t=\\ln0.5/\\ln0.9515\\approx14$ years. A turtle that hatches now may find half of the population gone before it is grown."
+       ],
+       "picture": false,
+       "space": 2.2,
+       "id": "w08-p2-s3",
+       "checks": [
+        "w08-p2-s3"
+       ]
+      },
+      {
+       "title": "Why the starting mix does not matter",
+       "scene": "Release 1000 adults and no young, and after about twenty years the shares of the stages are again those of $\\mathbf w$.",
+       "algebra": "Write the starting vector as a sum of eigenvectors. Each year multiplies each part by its own eigenvalue. Here the largest is 0.952, and the others have size at most 0.746.",
+       "worked": [
+        "$(0.746/0.952)^{20}\\approx0.008$, so less than one percent of the difference is left. What remains is a multiple of $\\mathbf w$. That is how computers find a dominant eigenvector: they multiply again and again."
+       ],
+       "picture": true,
+       "space": 2.4,
+       "id": "w08-p2-s4",
+       "checks": [
+        "w08-p2-s4a",
+        "w08-p2-s4b"
+       ]
+      },
+      {
+       "title": "What recovery means",
+       "scene": "A *turtle excluder device* is a trapdoor in the net. It raises the survival of the larger turtles, which changes entries of $A$.",
+       "algebra": "The population recovers exactly when the largest eigenvalue exceeds 1.",
+       "worked": [
+        "$\\lambda=1.036$, and $t=\\ln2/\\ln1.036\\approx20$ years. Changing the eigenvalue from 0.952 to 1.036 is the difference between extinction and recovery."
+       ],
+       "picture": false,
+       "space": 2.0,
+       "id": "w08-p2-s5",
+       "checks": [
+        "w08-p2-s5"
+       ]
+      }
+     ],
+     "closing": "One number, the largest eigenvalue, says whether a population lives or dies out. The study’s advice was to protect the large juveniles and subadults, not only the nests, and such trapdoors are now required in many shrimp nets.",
      "model": "The stage matrix and the stable stage distribution are published by Crowder et al.; a constant matrix with no year-to-year variation is the model.",
      "sources": [
       "crowder1994"
      ],
-     "modelSpec": {
-      "data": [
-       "Stage matrix (Crowder et al., 1994): $A=\\begin{bmatrix}0&0&0&4.665&61.896\\\\0.675&0.703&0&0&0\\\\0&0.047&0.657&0&0\\\\0&0&0.019&0.682&0\\\\0&0&0&0.061&0.8091\\end{bmatrix}$",
-       "Stages: eggs/hatchlings, small juveniles, large juveniles, subadults, adults",
-       "Published stable stage distribution: $\\mathbf w=(0.2385,\\,0.6478,\\,0.1033,\\,0.0073,\\,0.0031)$; reported decline 4.96% per year"
-      ],
-      "assume": [
-       "The same matrix applies every year; random variation and density effects are ignored."
-      ],
-      "model": [
-       "$\\mathbf n_{t+1}=A\\mathbf n_t$, where $\\mathbf n_t$ counts the females in each stage in year $t$",
-       "A dominant eigenvalue $\\lambda$ with eigenvector $\\mathbf v$: in the long run $\\mathbf n_t\\approx c\\lambda^t\\mathbf v$"
-      ]
-     },
-     "work": [
-      "Explain what the entries 0.703, 0.047, and 61.896 mean for a turtle.",
-      "Compute $A\\mathbf w$ and compare each entry with the corresponding entry of $\\mathbf w$.",
-      "Before (b): from your comparison, predict whether the population grows or shrinks, and roughly how fast.",
-      "Estimate the dominant eigenvalue by the power method: start from 1000 adults and multiply by $A$ repeatedly (use technology), watching the ratio from one year to the next."
-     ],
-     "questions": [
-      {
-       "prompt": "Compute the second entry of $A\\mathbf w$ divided by the second entry of $\\mathbf w$, where $\\mathbf w$ is the published stable stage distribution.",
-       "expected": "(0.675*0.2385+0.703*0.6478)/0.6478",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Row 2 of $A$ times $\\mathbf w$ is $0.675(0.2385)+0.703(0.6478)$.",
-        "If $\\mathbf w$ is an eigenvector, every entry of $A\\mathbf w$ is $\\lambda$ times the matching entry of $\\mathbf w$."
-       ],
-       "id": "w08-p2-a",
-       "label": "a"
-      },
-      {
-       "prompt": "Use technology to find the dominant eigenvalue $\\lambda$ of $A$ (an eigenvalue command, or the power method). By what percentage does the population shrink each year, $100(1-\\lambda)$?",
-       "expected": "100*(1-0.9515817368321541)",
-       "units": "%",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "With the power method, multiply a starting vector by $A$ many times; the ratio of the totals in successive years settles at $\\lambda$. Starting from $\\mathbf w$ makes it settle quickly.",
-        "Your answer to (a) is already close to $\\lambda$, but the answer here needs $\\lambda$ to four decimal places. Then compare with the paper’s reported 4.96% per year."
-       ],
-       "id": "w08-p2-b",
-       "label": "b"
-      },
-      {
-       "prompt": "At that rate, how many years does it take the population to fall to half its size?",
-       "expected": "log(0.5)/log(0.9515817368321541)",
-       "units": "years",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "Solve $\\lambda^t=\\tfrac12$ for $t$.",
-        "$t=\\ln0.5/\\ln\\lambda$. Size check: a decline of about 5% a year halves a population in a little under 14 years."
-       ],
-       "id": "w08-p2-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Entries: 0.703 is the chance that a small juvenile survives and stays a small juvenile, and 0.047 the chance that it survives and grows into a large juvenile. The entry 61.896 is the expected number of eggs and hatchlings an adult produces in a year (all counts are of females).",
-      "Eigenvector check (a): $A\\mathbf w\\approx(0.2259,\\,0.6164,\\,0.0983,\\,0.0069,\\,0.0030)$, and the ratios to $\\mathbf w$ are $0.947,\\ 0.9515,\\ 0.952,\\ 0.951,\\ 0.953$, all nearly equal. So $\\mathbf w$ is an eigenvector up to the rounding of its four-digit entries, with eigenvalue about $0.95$. Computing the eigenvector directly gives $(0.2385,0.6477,0.1033,0.0073,0.0031)$, the published distribution.",
-      "Decline (b): an eigenvalue command, or the power method started from $\\mathbf w$, gives $\\lambda\\approx0.95158$, so the population shrinks by about $4.84\\%$ per year. That is close to the paper’s reported 4.96%; the printed entries are rounded to three or four digits, which may account for part of the small difference. The prediction holds: every ratio in (a) is below 1.",
-      "Halving time (c): $t=\\ln0.5/\\ln0.95158\\approx13.97$ years. Starting from 1000 adults, the power method’s year-to-year ratio settles at 0.9516 after a few decades, once the initial mix has given way to the stable one.",
-      "Reality check: 89% of the stable population is eggs, hatchlings, and small juveniles, while adults are only 0.3%, matching the long, slow life of a sea turtle. The model’s power is in comparison: the paper uses it to estimate the effect of turtle excluder devices in shrimp trawls, which raise the survival of large juveniles, subadults, and adults. It finds that seasonal rules could turn the decline into growth of about 3.6% per year."
-     ],
-     "reflection": "Why does almost any starting population, even 1000 adults and nothing else, end up in the same mix of stages? What would make this fail?",
-     "discussionSolution": "Write the starting vector in terms of eigenvectors: $\\mathbf n_0=c_1\\mathbf v_1+c_2\\mathbf v_2+\\dots$. After $t$ years it is $c_1\\lambda_1^t\\mathbf v_1+c_2\\lambda_2^t\\mathbf v_2+\\dots$, and because $|\\lambda_1|$ is strictly larger than every other $|\\lambda_i|$, the first term dominates: the mix approaches $\\mathbf v_1$. This fails only if $c_1=0$ or if another eigenvalue had the same size as $\\lambda_1$. Neither happens here. Every stage can reach every other, and some stages stay put with positive probability. By the Perron–Frobenius theorem, $\\lambda_1$ is then strictly the largest in size and has a left eigenvector with all entries positive. The coefficient $c_1$ is proportional to that vector’s dot product with $\\mathbf n_0$, which is positive for any population with no negative counts.",
      "figure": {
       "file": "w08-p2",
       "alt": "Left: the share of the population in each of the five stages over 60 years, starting from 1000 adults, settling to the stable distribution of about 24, 65, 10, 0.7, and 0.3 percent. Right: the total population on a logarithmic scale, which after the first decades falls along a straight line: the same factor every year.",
@@ -6842,7 +6998,150 @@
       "page": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"
      },
      "extension": false,
-     "id": "w08-p2"
+     "id": "w08-p2",
+     "questions": [
+      {
+       "prompt": "In the matrix in the [[data]], what does the entry 0.047 say?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "It stands in column 2 and row 3."
+       ],
+       "options": [
+        "4.7% of all turtles are large juveniles",
+        "4.7% of the small juveniles die each year",
+        "A small juvenile has a 4.7% chance to be a large juvenile next year",
+        "A large juvenile has a 4.7% chance to become an adult"
+       ],
+       "id": "w08-p2-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Use $A$ and $\\mathbf w$ from the [[data]] to find the second entry of $A\\mathbf w$, and the factor $\\lambda$.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The second row gives $0.675(0.2385)+0.703(0.6478)$. Divide it by 0.6478."
+       ],
+       "fields": [
+        {
+         "name": "the second entry",
+         "lead": "Second entry:",
+         "expected": "0.675*0.2385+0.703*0.6478",
+         "units": "",
+         "decimals": 3
+        },
+        {
+         "name": "λ",
+         "lead": "$\\lambda=$",
+         "expected": "(0.675*0.2385+0.703*0.6478)/0.6478",
+         "units": "",
+         "decimals": 3
+        }
+       ],
+       "id": "w08-p2-s2",
+       "label": ""
+      },
+      {
+       "prompt": "Use $\\lambda$ from Step 2 to find the yearly decline and the time until half of the turtles are gone.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Solve $\\lambda^t=0.5$ with logarithms."
+       ],
+       "fields": [
+        {
+         "name": "the decline",
+         "lead": "Decline:",
+         "expected": "100*(1-(0.675*0.2385+0.703*0.6478)/0.6478)",
+         "units": "%",
+         "decimals": 1
+        },
+        {
+         "name": "the time",
+         "lead": "Time to half:",
+         "expected": "log(0.5)/log((0.675*0.2385+0.703*0.6478)/0.6478)",
+         "units": "years",
+         "decimals": 0
+        }
+       ],
+       "id": "w08-p2-s3",
+       "label": ""
+      },
+      {
+       "prompt": "By what factor does the ratio of the second part to the main part shrink in 20 years? Use the two sizes above.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Each year the ratio is multiplied by $0.746/0.952$."
+       ],
+       "fields": [
+        {
+         "name": "the factor",
+         "lead": "Factor:",
+         "expected": "(0.746/0.952)^20",
+         "units": "",
+         "decimals": 4
+        }
+       ],
+       "id": "w08-p2-s4a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why does the mix approach $\\mathbf w$ from almost every start?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "What happens to the other parts, compared with the main one?"
+       ],
+       "options": [
+        "All eigenvalues are smaller than 1",
+        "$\\mathbf w$ has the largest entries",
+        "The part with the largest eigenvalue outlasts all the others",
+        "Adults live longest"
+       ],
+       "id": "w08-p2-s4b",
+       "label": "b"
+      },
+      {
+       "prompt": "Use the growth rate with devices in the [[data]] to find the new eigenvalue and the time to double.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "Growth of 3.6% multiplies the population by 1.036."
+       ],
+       "fields": [
+        {
+         "name": "λ",
+         "lead": "$\\lambda=$",
+         "expected": "1+3.6/100",
+         "units": "",
+         "decimals": 3
+        },
+        {
+         "name": "the time",
+         "lead": "Time to double:",
+         "expected": "log(2)/log(1+3.6/100)",
+         "units": "years",
+         "decimals": 0
+        }
+       ],
+       "id": "w08-p2-s5",
+       "label": ""
+      }
+     ]
     },
     {
      "title": "Iceland spar and the Viking sunstone",
@@ -6850,86 +7149,100 @@
      "place": "Helgustaðir, Iceland (Iceland spar)",
      "lat": 65.03,
      "lon": -13.93,
-     "context": "Iceland spar, a clear form of calcite, splits a beam of light in two, so anything seen through it appears doubled. The two beams are polarized in perpendicular directions and travel at different speeds, so the crystal has two refractive indices. In 2011, research published in the Proceedings of the Royal Society A suggested that Vikings may have used Iceland spar to navigate at sea, as the ‘sunstone’ of the Icelandic sagas. Inside the crystal, a symmetric matrix links light’s electric field to the material’s response, and the two special directions are its eigenvectors, perpendicular because the matrix is symmetric. Given the matrix measured in a rotated frame, what are the indices, in which direction does the crystal’s optic axis lie, and how does polarized light split between the two beams?",
+     "views": [
+      "In the crystal",
+      "In the matrix"
+     ],
+     "data_name": "starting values",
+     "context": "Put a clear piece of Iceland spar on a page, and every letter appears twice. The crystal splits light into two beams with perpendicular *polarizations*, the directions in which the light swings, and bends each beam differently. Researchers have proposed that such a crystal was the “sunstone” with which Vikings found the Sun behind clouds. How does a matrix contain two beams?",
+     "modelSpec": {
+      "data": [
+       "A thin slice, measured in the directions of the lab, has the optical matrix $E=\\begin{bmatrix}2.3434&-0.2342\\\\-0.2342&2.6138\\end{bmatrix}$",
+       "The two refractive indices of calcite, the mineral of Iceland spar, differ by 0.172 (Mindat)"
+      ],
+      "assume": [
+       "The matrix is built from the published indices for a slice cut along the crystal’s axis and turned by an unknown angle."
+      ]
+     },
+     "steps": [
+      {
+       "title": "Two numbers that no rotation changes",
+       "scene": "The lab’s directions are not the crystal’s own, so the entries of $E$ depend on how the slice was laid down. The crystal’s own properties cannot.",
+       "algebra": "Its eigenvalues solve $\\lambda^2-(\\operatorname{tr}E)\\lambda+\\det E=0$. Trace and determinant stay the same when the slice is turned.",
+       "worked": [
+        "$\\operatorname{tr}E=4.9572$ and $\\det E=6.1252-0.0548\\approx6.0703$. Keep four decimals, because the next step subtracts nearly equal numbers."
+       ],
+       "picture": false,
+       "space": 1.8,
+       "id": "w08-p3-s1",
+       "checks": [
+        "w08-p3-s1"
+       ]
+      },
+      {
+       "title": "The eigenvalues are the two indices, squared",
+       "scene": "The *refractive index* says how much a material slows light. Iceland spar has two, one for each beam.",
+       "algebra": "In the crystal’s own directions $E$ is diagonal, with the squares of the indices on the diagonal. Those squares are the eigenvalues of $E$.",
+       "worked": [
+        "$\\lambda=\\tfrac12(4.9572\\pm0.5408)$, so $\\lambda_1\\approx2.749$ and $\\lambda_2\\approx2.208$. The indices are 1.658 and 1.486. Their difference is 0.172, the published value, and this large gap is what separates the two images."
+       ],
+       "picture": false,
+       "space": 2.8,
+       "id": "w08-p3-s2",
+       "checks": [
+        "w08-p3-s2"
+       ]
+      },
+      {
+       "title": "The eigenvectors are the two polarizations",
+       "scene": "The direction that goes with the smaller index is the crystal’s *optic axis*. Finding it shows how the slice was turned.",
+       "algebra": "An eigenvector for $\\lambda_2$ solves $(E-\\lambda_2I)\\mathbf v=\\mathbf 0$. The first row is $(2.3434-\\lambda_2)v_1-0.2342v_2=0$.",
+       "worked": [
+        "$v_2/v_1=(2.3434-2.2082)/0.2342\\approx0.577$, so the angle is $30^\\circ$. The other eigenvector lies at $120^\\circ$. The symmetry of the matrix is the reason why the two images have perpendicular polarizations."
+       ],
+       "picture": false,
+       "space": 2.6,
+       "id": "w08-p3-s3",
+       "checks": [
+        "w08-p3-s3a",
+        "w08-p3-s3b"
+       ]
+      },
+      {
+       "title": "How the light divides",
+       "scene": "Send in light that swings along the $x$-axis. Each beam takes the part that swings along its own direction.",
+       "algebra": "With unit eigenvectors $\\mathbf u_1,\\mathbf u_2$, write $\\mathbf e_1=c_1\\mathbf u_1+c_2\\mathbf u_2$. The beams carry the shares $c_1^2$ and $c_2^2$ of the light, and these add up to 1.",
+       "worked": [
+        "The coefficient is $\\cos30^\\circ\\approx0.866$, and its square is 0.75. So one image carries three quarters of the light and the other one quarter."
+       ],
+       "picture": true,
+       "space": 2.2,
+       "id": "w08-p3-s4",
+       "checks": [
+        "w08-p3-s4"
+       ]
+      },
+      {
+       "title": "Turn the crystal",
+       "scene": "A navigator turns the crystal and watches the two images change in brightness. The light of the sky is polarized in a direction that depends on where the Sun is.",
+       "algebra": "Turning the slice by a rotation $R$ replaces $E$ by $RER^T$.",
+       "worked": [
+        "Trace and determinant do not change, so neither do the eigenvalues or the indices. The eigenvectors turn with the crystal, and the shares change with them. That change is the signal that a navigator would read."
+       ],
+       "picture": false,
+       "space": 1.4,
+       "id": "w08-p3-s5",
+       "checks": [
+        "w08-p3-s5"
+       ]
+      }
+     ],
+     "closing": "The entries of $E$ described one way of laying down the slice. Its eigenvalues and eigenvectors describe the crystal itself.",
      "model": "The refractive indices of calcite are published; describing light crossing a thin slice by a $2\\times2$ symmetric matrix in that slice’s plane is the model.",
      "sources": [
       "mindat_calcite",
       "rs_sunstone"
      ],
-     "modelSpec": {
-      "data": [
-       "Calcite (Iceland spar): two refractive indices, $n_\\omega$ and $n_\\varepsilon$ (values on the source card); maximum birefringence $n_\\omega-n_\\varepsilon=0.172$ (Mindat)",
-       "Royal Society, 2011: Iceland spar could well be the material of the sagas’ ‘sunstone’"
-      ],
-      "assume": [
-       "Light crosses a thin slice cut parallel to the crystal’s optic axis; in the slice’s plane, the material is described by the symmetric matrix $E$ whose eigenvalues are the squares of the two refractive indices.",
-       "$E$ is given in lab coordinates, rounded to four decimals: $E=\\begin{bmatrix}2.3434&-0.2342\\\\-0.2342&2.6138\\end{bmatrix}$."
-      ],
-      "model": [
-       "Eigenvalues of $E$: $\\lambda=n^2$; unit eigenvectors: the two polarization directions",
-       "The eigenvector for $n_\\varepsilon^2$ (the smaller eigenvalue) points along the optic axis; the one for $n_\\omega^2$ is perpendicular to it",
-       "Light polarized along a unit vector $\\mathbf p$ splits between the two beams: writing $\\mathbf p=c_1\\mathbf u_1+c_2\\mathbf u_2$ in the basis of unit eigenvectors, the beams carry the shares $c_1^2$ and $c_2^2$ of its intensity"
-      ]
-     },
-     "work": [
-      "Write the characteristic equation $\\lambda^2-(\\operatorname{tr}E)\\lambda+\\det E=0$ and solve it.",
-      "Before (b): predict how many degrees apart the two eigenvectors are, without computing them.",
-      "Find an eigenvector for each eigenvalue by solving $(E-\\lambda I)\\mathbf v=\\mathbf 0$, and check that they are perpendicular.",
-      "After (a): take square roots of both eigenvalues, compare them with Mindat’s indices and birefringence on the source card, and explain any difference in the fourth decimal."
-     ],
-     "questions": [
-      {
-       "prompt": "Find the larger eigenvalue of $E$.",
-       "expected": "((2.3434+2.6138)+sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "$\\operatorname{tr}E=4.9572$ and $\\det E=2.3434(2.6138)-0.2342^2$.",
-        "Use the quadratic formula. Size check: its square root is a refractive index, between 1.4 and 1.7."
-       ],
-       "decimals": 3,
-       "id": "w08-p3-a",
-       "label": "a"
-      },
-      {
-       "prompt": "Find the angle, in degrees between 0 and 180, that the eigenvector for the smaller eigenvalue (the optic axis) makes with the positive $x$-axis.",
-       "expected": "atan((2.3434-((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)/0.2342)*180/pi",
-       "units": "degrees",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "For the smaller eigenvalue $\\lambda_2$, the first row of $(E-\\lambda_2I)\\mathbf v=\\mathbf 0$ is $(2.3434-\\lambda_2)v_1-0.2342v_2=0$.",
-        "So $v_2/v_1=(2.3434-\\lambda_2)/0.2342$; the angle is the arctangent of that ratio."
-       ],
-       "decimals": 1,
-       "id": "w08-p3-b",
-       "label": "b"
-      },
-      {
-       "prompt": "Light polarized along the $x$-axis, $\\mathbf p=\\mathbf e_1$, enters the slice. What share of its intensity goes into the beam polarized along the optic axis?",
-       "expected": "1/(1+((2.3434-((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)/0.2342)^2)",
-       "units": "",
-       "kind": "number",
-       "tolerance": 1e-05,
-       "hints": [
-        "The unit eigenvectors are perpendicular, so the coordinate of $\\mathbf e_1$ along the unit optic-axis vector $\\mathbf u$ is the dot product $\\mathbf e_1\\cdot\\mathbf u$, the first entry of $\\mathbf u$.",
-        "With the optic axis at angle $\\theta$ from the $x$-axis, $\\mathbf u=(\\cos\\theta,\\sin\\theta)$, so the share is $\\cos^2\\theta$; the two shares add to 1."
-       ],
-       "id": "w08-p3-c",
-       "label": "c"
-      }
-     ],
-     "solution": [
-      "Characteristic equation: $\\operatorname{tr}E=4.9572$ and $\\det E=6.12518-0.05485=6.07033$, so $\\lambda=\\tfrac12\\big(4.9572\\pm\\sqrt{24.5738-24.2813}\\big)=\\tfrac12(4.9572\\pm0.5408)$.",
-      "Eigenvalues (a): $\\lambda_1\\approx2.7490$ and $\\lambda_2\\approx2.2082$, both positive, as squares of refractive indices must be.",
-      "Optic axis (b): for $\\lambda_2$, $v_2/v_1=(2.3434-2.2082)/0.2342\\approx0.5774=\\tan30.0^\\circ$, so the optic axis lies at $30.0^\\circ$ from the $x$-axis. The other eigenvector is at $120^\\circ$: the prediction of $90^\\circ$ apart holds, because $E$ is symmetric.",
-      "Indices: $\\sqrt{2.7490}\\approx1.6580$ and $\\sqrt{2.2082}\\approx1.4860$ match Mindat’s $n_\\omega=1.658$ and $n_\\varepsilon=1.486$, and their difference, $0.172$, is Mindat’s maximum birefringence.",
-      "Splitting the light (c): the unit eigenvectors are $\\mathbf u=(\\cos30.0^\\circ,\\sin30.0^\\circ)$ along the optic axis and $\\mathbf u_\\perp=(-\\sin30.0^\\circ,\\cos30.0^\\circ)$. Since they are perpendicular unit vectors, $\\mathbf e_1=(\\mathbf e_1\\cdot\\mathbf u)\\mathbf u+(\\mathbf e_1\\cdot\\mathbf u_\\perp)\\mathbf u_\\perp=0.866\\,\\mathbf u-0.500\\,\\mathbf u_\\perp$, so the optic-axis beam carries $\\cos^2 30.0^\\circ\\approx0.750$ of the intensity and the other beam $0.250$.",
-      "Reality check: the indices agree with the published values to the precision of the rounded matrix, and the eigenvectors are perpendicular as they must be for a symmetric matrix. The two perpendicular polarizations are why a crystal of Iceland spar shows two images that change brightness as it is turned in polarized skylight, the effect a navigator would use."
-     ],
-     "reflection": "If the matrix were measured in a frame rotated by a different angle, with the polarizer still along the new $x$-axis, which of your three answers would change and which would stay the same? Why?",
-     "discussionSolution": "The eigenvalue in (a) stays the same; the angle in (b) and the share in (c) change. Rotating the frame replaces $E$ by $RER^T$ with $R$ a rotation, a similar matrix with the same trace, determinant, and characteristic equation, hence the same eigenvalues, the same indices, and the same birefringence. The eigenvectors rotate with the frame, so the optic axis’s angle from the new $x$-axis changes, and with it the share $\\cos^2\\theta$ of $x$-polarized light. That dependence on angle is what makes the two images change brightness as the crystal turns.",
      "figure": {
       "file": "w08-p3",
       "alt": "The ellipse x transpose E x = 1 in the plane, tilted so that its long and short axes lie along the two perpendicular eigenvectors of E, with the optic axis (the eigenvector of the smaller eigenvalue, along the long axis) drawn as an arrow and the perpendicular polarization drawn as a second arrow.",
@@ -6944,7 +7257,156 @@
       "page": "https://commons.wikimedia.org/wiki/File:3310.calcite_(Iceland_Spar)_birefringence.jpg"
      },
      "extension": false,
-     "id": "w08-p3"
+     "id": "w08-p3",
+     "questions": [
+      {
+       "prompt": "Use $E$ from the [[data]] to find both coefficients.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "$\\det E=2.3434(2.6138)-(-0.2342)^2$."
+       ],
+       "fields": [
+        {
+         "name": "the trace",
+         "lead": "$\\operatorname{tr}E=$",
+         "expected": "2.3434+2.6138",
+         "units": "",
+         "decimals": 4
+        },
+        {
+         "name": "the determinant",
+         "lead": "$\\det E=$",
+         "expected": "2.3434*2.6138-0.2342^2",
+         "units": "",
+         "decimals": 4
+        }
+       ],
+       "id": "w08-p3-s1",
+       "label": ""
+      },
+      {
+       "prompt": "Solve the equation with the coefficients from Step 1, and take square roots.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "$\\lambda=\\tfrac12\\big(4.9572\\pm\\sqrt{4.9572^2-4(6.0703)}\\big)$."
+       ],
+       "fields": [
+        {
+         "name": "the larger eigenvalue",
+         "lead": "$\\lambda_1=$",
+         "expected": "((2.3434+2.6138)+sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2",
+         "units": "",
+         "decimals": 3
+        },
+        {
+         "name": "the smaller eigenvalue",
+         "lead": "$\\lambda_2=$",
+         "expected": "((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2",
+         "units": "",
+         "decimals": 3
+        },
+        {
+         "name": "the larger index",
+         "lead": "$n_1=$",
+         "expected": "sqrt(((2.3434+2.6138)+sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)",
+         "units": "",
+         "decimals": 3
+        },
+        {
+         "name": "the smaller index",
+         "lead": "$n_2=$",
+         "expected": "sqrt(((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)",
+         "units": "",
+         "decimals": 3
+        }
+       ],
+       "id": "w08-p3-s2",
+       "label": ""
+      },
+      {
+       "prompt": "Use $\\lambda_2$ from Step 2 to find the angle between the optic axis and the $x$-axis, in degrees.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The tangent of the angle is $v_2/v_1$."
+       ],
+       "fields": [
+        {
+         "name": "the angle",
+         "lead": "Angle:",
+         "expected": "atan((2.3434-((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)/0.2342)*180/pi",
+         "units": "°",
+         "decimals": 0
+        }
+       ],
+       "id": "w08-p3-s3a",
+       "label": "a"
+      },
+      {
+       "prompt": "Why must the other polarization be at $90^\\circ$ to this one?",
+       "expected": "1",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "What is special about the off-diagonal entries of $E$?"
+       ],
+       "options": [
+        "Light always has two polarizations",
+        "$E$ is symmetric, so eigenvectors for different eigenvalues are perpendicular",
+        "Both eigenvalues are positive",
+        "The slice is thin"
+       ],
+       "id": "w08-p3-s3b",
+       "label": "b"
+      },
+      {
+       "prompt": "Use the angle from Step 3 to find the share of the beam along the optic axis.",
+       "expected": null,
+       "units": "",
+       "kind": "fields",
+       "tolerance": 1e-05,
+       "hints": [
+        "The coefficient is the dot product of $\\mathbf e_1$ with the unit vector at that angle."
+       ],
+       "fields": [
+        {
+         "name": "the share",
+         "lead": "Share:",
+         "expected": "1/(1+((2.3434-((2.3434+2.6138)-sqrt((2.3434+2.6138)^2-4*(2.3434*2.6138-0.2342^2)))/2)/0.2342)^2)",
+         "units": ""
+        }
+       ],
+       "id": "w08-p3-s4",
+       "label": ""
+      },
+      {
+       "prompt": "Which of your results stay the same when the slice is turned?",
+       "expected": "2",
+       "units": "",
+       "kind": "choice",
+       "tolerance": 1e-05,
+       "hints": [
+        "What does Step 1 say about the trace and the determinant?"
+       ],
+       "options": [
+        "The angle in Step 3",
+        "The share in Step 4",
+        "The two indices in Step 2",
+        "All of them"
+       ],
+       "id": "w08-p3-s5",
+       "label": ""
+      }
+     ]
     }
    ]
   },
